@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#d96543" />
   <title>오늘 점심 뭐 먹지?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23d96543'/%3E%3Cpath d='M44 36c0-6 5-10 5-16M64 36c0-6 5-10 5-16M84 36c0-6 5-10 5-16' stroke='%23fff5e6' stroke-width='6' stroke-linecap='round' fill='none'/%3E%3Cpath d='M26 62h76a4 4 0 0 1 4 4c0 22-18 38-42 38H54c-24 0-42-16-42-38a4 4 0 0 1 4-4Z' fill='%23fff5e6'/%3E%3Cpath d='M44 104h40' stroke='%23fff5e6' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23d96543'/%3E%3Cpath d='M44 36c0-6 5-10 5-16M64 36c0-6 5-10 5-16M84 36c0-6 5-10 5-16' stroke='%23fff5e6' stroke-width='6' stroke-linecap='round' fill='none'/%3E%3Cpath d='M26 62h76a4 4 0 0 1 4 4c0 22-18 38-42 38H54c-24 0-42-16-42-38a4 4 0 0 1 4-4Z' fill='%23fff5e6'/%3E%3Cpath d='M44 104h40' stroke='%23fff5e6' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
@@ -598,7 +601,6 @@
         </button>
       </div>
 
-      <!-- 메뉴가 뽑히면 바로 함께 표시되는 식당 추천 박스 -->
       <div class="rec-box" id="recBox" style="display:none;">
         <div class="rec-head">
           <span class="rec-title" id="recTitle">
@@ -694,7 +696,6 @@
       { id: "m16", name: "토스트 · 브런치 플레이트", cat: "가벼운식사", search: "브런치", tip: "기분 전환이 필요할 때 카페식 점심" }
     ];
 
-    // 실제 영업 확인된 경주 식당 초기 데이터 (용황·황성·동천 중심 + 주요 권역)
     const INITIAL_PLACES = [
       { id: 101, area: "용황동", cat: "한식·백반", name: "포춘백반 경주본점", memo: "연탄 양념등심 백반 정식" },
       { id: 102, area: "용황동", cat: "한식·백반", name: "샤브20 경주점", memo: "샤브샤브·월남쌈 점심" },
@@ -809,13 +810,11 @@
       const allPlaces = loadPlaces();
       const focus = AREA_FOCUS[selectedArea] || AREA_FOCUS["전체"];
 
-      // 1순위: 선택한 동네 + 뽑힌 메뉴 종류가 정확히 일치하는 식당
       const exactMatches = allPlaces.filter(p =>
         (selectedArea === "전체" || p.area === selectedArea) &&
         p.cat === pickedMenu.cat
       );
 
-      // 2순위: 선택한 동네에 등록된 다른 식당 (해당 메뉴 종류 식당이 아직 없을 때)
       const areaFallbackMatches = (exactMatches.length === 0 && selectedArea !== "전체")
         ? allPlaces.filter(p => p.area === selectedArea)
         : [];
@@ -888,7 +887,6 @@
       }
     }
 
-    // 동네 버튼 클릭 → 메뉴와 해당 동네 식당 즉시 함께 출력
     document.getElementById("areaChips").addEventListener("click", (e) => {
       const btn = e.target.closest(".chip");
       if (!btn) return;
@@ -903,7 +901,6 @@
       pickMenuAndShop();
     });
 
-    // 종류 버튼 클릭 → 해당 종류의 메뉴와 식당 즉시 함께 출력
     document.getElementById("catChips").addEventListener("click", (e) => {
       const btn = e.target.closest(".chip");
       if (!btn) return;
