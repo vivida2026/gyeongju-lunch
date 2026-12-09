@@ -6,24 +6,24 @@
   <title>경주에서 점심 뭐 먹지?</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-page: #fdf8f3;
       --bg-card: #ffffff;
-      --bg-soft: #f8efe6;
-      --primary: #d95d39;
-      --primary-deep: #b84423;
-      --primary-soft: #fdebe4;
+      --bg-soft: #f9f1e8;
+      --primary: #d96543;
+      --primary-deep: #b8492a;
+      --primary-soft: #fdece6;
       --gold: #d98a2b;
-      --gold-soft: #fff4e2;
-      --olive: #3e6b4c;
-      --olive-soft: #e6f0e9;
-      --text-main: #241c17;
-      --text-sub: #5c4e44;
-      --text-muted: #8a796d;
-      --border: #ecdccf;
-      --shadow: 0 10px 26px rgba(184, 68, 35, 0.08);
+      --gold-soft: #fff5e6;
+      --olive: #437051;
+      --olive-soft: #e8f2eb;
+      --text-main: #2a211b;
+      --text-sub: #5e5047;
+      --text-muted: #8c7b70;
+      --border: #eedfd3;
+      --shadow: 0 10px 26px rgba(184, 73, 42, 0.08);
     }
 
     * {
@@ -33,15 +33,15 @@
     }
 
     body {
-      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: "Gowun Dodum", -apple-system, BlinkMacSystemFont, sans-serif;
       background:
-        radial-gradient(circle at top right, rgba(217, 138, 43, 0.12), transparent 45%),
-        radial-gradient(circle at top left, rgba(217, 93, 57, 0.1), transparent 45%),
+        radial-gradient(circle at top right, rgba(217, 138, 43, 0.13), transparent 45%),
+        radial-gradient(circle at top left, rgba(217, 101, 67, 0.11), transparent 45%),
         var(--bg-page);
       color: var(--text-main);
-      line-height: 1.6;
+      line-height: 1.65;
       min-height: 100vh;
-      padding: 22px 16px 64px;
+      padding: 24px 16px 64px;
     }
 
     .wrap {
@@ -58,28 +58,27 @@
     }
 
     .eyebrow {
-      font-size: 11px;
-      font-weight: 800;
+      font-size: 11.5px;
       letter-spacing: 0.12em;
       color: var(--primary);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     h1 {
-      font-size: 25px;
-      font-weight: 800;
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 28px;
+      font-weight: 400;
       color: var(--text-main);
       line-height: 1.25;
     }
 
     .log-open-btn {
-      border: 1px solid #e4c7b5;
+      border: 1px solid #e6cbb9;
       background: #ffffff;
       color: var(--primary-deep);
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 13px;
+      font-size: 14px;
+      padding: 8px 14px;
       border-radius: 999px;
       cursor: pointer;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
@@ -90,15 +89,14 @@
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 20px;
       margin-bottom: 16px;
       box-shadow: var(--shadow);
     }
 
     .section-label {
-      font-size: 12.5px;
-      font-weight: 700;
+      font-size: 14px;
       color: var(--text-sub);
       margin-bottom: 10px;
       display: flex;
@@ -122,9 +120,8 @@
       background: var(--bg-soft);
       color: var(--text-sub);
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 12px;
+      font-size: 14px;
+      padding: 7px 13px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -134,21 +131,21 @@
       background: var(--primary);
       border-color: var(--primary);
       color: #ffffff;
-      box-shadow: 0 4px 10px rgba(217, 93, 57, 0.24);
+      box-shadow: 0 4px 10px rgba(217, 101, 67, 0.24);
     }
 
     .chip.cat.active {
       background: var(--olive);
       border-color: var(--olive);
       color: #ffffff;
-      box-shadow: 0 4px 10px rgba(62, 107, 76, 0.22);
+      box-shadow: 0 4px 10px rgba(67, 112, 81, 0.22);
     }
 
     .result-card {
       background: linear-gradient(145deg, #ffffff 0%, var(--gold-soft) 100%);
-      border: 1px solid #f0d3aa;
+      border: 1px solid #f0d5b0;
       border-top: 5px solid var(--primary);
-      border-radius: 24px;
+      border-radius: 26px;
       padding: 24px 20px;
       text-align: center;
       margin-bottom: 16px;
@@ -166,42 +163,40 @@
     .badge-area {
       background: var(--primary-soft);
       color: var(--primary-deep);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 11px;
+      font-size: 13px;
+      padding: 4px 12px;
       border-radius: 999px;
     }
 
     .badge-cat {
       background: var(--olive-soft);
       color: var(--olive);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 11px;
+      font-size: 13px;
+      padding: 4px 12px;
       border-radius: 999px;
     }
 
     .menu-name {
-      font-size: 28px;
-      font-weight: 800;
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 30px;
+      font-weight: 400;
       color: var(--text-main);
       margin-bottom: 6px;
-      letter-spacing: -0.02em;
-      min-height: 42px;
+      min-height: 44px;
     }
 
     .menu-tip {
-      font-size: 14px;
+      font-size: 15px;
       color: var(--text-sub);
       margin-bottom: 18px;
-      min-height: 22px;
+      min-height: 24px;
     }
 
     .rec-box {
       background: #ffffff;
-      border: 1px solid #edd6bc;
-      border-radius: 16px;
-      padding: 14px;
+      border: 1px solid #edd8c0;
+      border-radius: 18px;
+      padding: 15px;
       margin-bottom: 18px;
       text-align: left;
     }
@@ -211,11 +206,202 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
 
     .rec-title {
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 15.5px;
+      font-weight: 400;
+      color: var(--primary-deep);
+    }
+
+    .rec-note {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .rec-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: var(--bg-soft);
+      margin-bottom: 7px;
+    }
+
+    .rec-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .rec-shop-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .rec-shop-sub {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .rec-map-btn {
+      flex-shrink: 0;
+      border: 1px solid #cfe0d4;
+      background: var(--olive-soft);
+      color: var(--olive);
+      font-size: 13px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+
+    .pick-btn {
+      width: 100%;
+      border: 0;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
+      color: #ffffff;
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 19px;
+      font-weight: 400;
+      padding: 15px 20px;
+      border-radius: 18px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(217, 101, 67, 0.3);
+      transition: transform 0.12s ease;
+    }
+
+    .pick-btn:active {
+      transform: scale(0.98);
+    }
+
+    .sub-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .sub-btn {
+      flex: 1;
+      border: 1px solid #e2cbb8;
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .sub-btn:hover {
+      background: var(--bg-soft);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .input-field,
+    .select-field {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14.5px;
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .full-row {
+      margin-bottom: 8px;
+    }
+
+    .save-place-btn {
+      width: 100%;
+      border: 0;
+      background: var(--olive);
+      color: #ffffff;
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      padding: 12px;
+      border-radius: 13px;
+      cursor: pointer;
+    }
+
+    .place-item {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: 15px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .place-meta {
       font-size: 12.5px;
-      font-weight: 800;
-      color:
+      color: var(--primary);
+    }
+
+    .place-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .place-memo {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .del-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .empty-msg {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-muted);
+      padding: 12px 0 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">GYEONGJU LUNCH PICKER</div>
+        <h1>🍚 경주에서 점심 뭐 먹지?</h1>
+      </div>
+      <button type="button" class="log-open-btn" id="scrollLogBtn">📒 내 식당 수첩</button>
+    </header>
+
+    <section class="card">
+      <div class="section-label">📍 경주 동네 선택</div>
+      <div class="chip-group" id="areaChips">
+        <button type="button" class="chip active" data-area="전체">전체</button>
+        <button type="button" class="chip" data-area="성건동">성건동</button>
+        <button type="button" class="chip" data-area="황성동">황성동</button>
+        <button type="button" class="chip
