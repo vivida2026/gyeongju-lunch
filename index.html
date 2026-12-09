@@ -1,147 +1,211 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>오늘 점심 뭐 먹지?</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-page: #fdf8f3;
-      --bg-card: #ffffff;
-      --bg-soft: #f9f1e8;
-      --primary: #d96543;
-      --primary-deep: #b8492a;
-      --primary-soft: #fdece6;
-      --gold: #d98a2b;
-      --gold-soft: #fff5e6;
-      --olive: #437051;
-      --olive-soft: #e8f2eb;
-      --text-main: #2a211b;
-      --text-sub: #5e5047;
-      --text-muted: #8c7b70;
-      --border: #eedfd3;
-      --shadow: 0 10px 26px rgba(184, 73, 42, 0.08);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "Gowun Dodum", -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at top right, rgba(217, 138, 43, 0.13), transparent 45%),
-        radial-gradient(circle at top left, rgba(217, 101, 67, 0.11), transparent 45%),
-        var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.65;
-      min-height: 100vh;
-      padding: 24px 16px 64px;
-    }
-    .wrap { max-width: 640px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
-    .eyebrow { font-size: 11.5px; letter-spacing: 0.12em; color: var(--primary); margin-bottom: 4px; }
-    h1 { font-family: "Jua", "Gowun Dodum", sans-serif; font-size: 28px; font-weight: 400; color: var(--text-main); line-height: 1.25; }
-    .log-open-btn {
-      border: 1px solid #e6cbb9; background: #ffffff; color: var(--primary-deep);
-      font-family: inherit; font-size: 14px; padding: 8px 14px; border-radius: 999px;
-      cursor: pointer; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04); flex-shrink: 0; margin-top: 4px;
-    }
-    .card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px;
-      padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow);
-    }
-    .section-label { font-size: 14px; color: var(--text-sub); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
-    .chip-group { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
-    .chip-group:last-child { margin-bottom: 0; }
-    .chip {
-      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-sub);
-      font-family: inherit; font-size: 14px; padding: 7px 13px; border-radius: 999px;
-      cursor: pointer; transition: all 0.15s ease;
-    }
-    .chip.active { background: var(--primary); border-color: var(--primary); color: #ffffff; box-shadow: 0 4px 10px rgba(217, 101, 67, 0.24); }
-    .chip.cat.active { background: var(--olive); border-color: var(--olive); color: #ffffff; box-shadow: 0 4px 10px rgba(67, 112, 81, 0.22); }
-    .result-card {
-      background: linear-gradient(145deg, #ffffff 0%, var(--gold-soft) 100%);
-      border: 1px solid #f0d5b0; border-top: 5px solid var(--primary); border-radius: 26px;
-      padding: 24px 20px; text-align: center; margin-bottom: 16px;
-      box-shadow: 0 12px 28px rgba(217, 138, 43, 0.12);
-    }
-    .result-badges { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-    .badge-area { background: var(--primary-soft); color: var(--primary-deep); font-size: 13px; padding: 4px 12px; border-radius: 999px; }
-    .badge-cat { background: var(--olive-soft); color: var(--olive); font-size: 13px; padding: 4px 12px; border-radius: 999px; }
-    .menu-name { font-family: "Jua", "Gowun Dodum", sans-serif; font-size: 30px; font-weight: 400; color: var(--text-main); margin-bottom: 6px; min-height: 44px; }
-    .menu-tip { font-size: 15px; color: var(--text-sub); margin-bottom: 18px; min-height: 24px; }
-    .rec-box { background: #ffffff; border: 1px solid #edd8c0; border-radius: 18px; padding: 15px; margin-bottom: 18px; text-align: left; }
-    .rec-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-    .rec-title { font-family: "Jua", "Gowun Dodum", sans-serif; font-size: 15.5px; font-weight: 400; color: var(--primary-deep); }
-    .rec-note { font-size: 12px; color: var(--text-muted); }
-    .rec-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 13px; background: var(--bg-soft); margin-bottom: 7px; }
-    .rec-item:last-child { margin-bottom: 0; }
-    .rec-shop-name { font-size: 15px; font-weight: 700; color: var(--text-main); }
-    .rec-shop-sub { font-size: 13px; color: var(--text-sub); }
-    .rec-map-btn { flex-shrink: 0; border: 1px solid #cfe0d4; background: var(--olive-soft); color: var(--olive); font-size: 13px; padding: 6px 11px; border-radius: 10px; text-decoration: none; }
-    .pick-btn {
-      width: 100%; border: 0; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
-      color: #ffffff; font-family: "Jua", "Gowun Dodum", sans-serif; font-size: 19px; font-weight: 400;
-      padding: 15px 20px; border-radius: 18px; cursor: pointer; box-shadow: 0 8px 20px rgba(217, 101, 67, 0.3);
-    }
-    .pick-btn:active { transform: scale(0.98); }
-    .sub-actions { display: flex; gap: 8px; margin-top: 10px; }
-    .sub-btn {
-      flex: 1; border: 1px solid #e2cbb8; background: #ffffff; color: var(--text-main);
-      font-family: inherit; font-size: 14px; padding: 10px 12px; border-radius: 13px;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-    }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-    .input-field, .select-field {
-      width: 100%; border: 1px solid var(--border); background: #ffffff; color: var(--text-main);
-      font-family: inherit; font-size: 14.5px; padding: 10px 12px; border-radius: 12px;
-    }
-    .full-row { margin-bottom: 8px; }
-    .save-place-btn {
-      width: 100%; border: 0; background: var(--olive); color: #ffffff;
-      font-family: "Jua", "Gowun Dodum", sans-serif; font-size: 16px; font-weight: 400;
-      padding: 12px; border-radius: 13px; cursor: pointer;
-    }
-    .place-item {
-      border: 1px solid var(--border); background: var(--bg-soft); border-radius: 15px;
-      padding: 12px 14px; margin-top: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
-    }
-    .place-meta { font-size: 12.5px; color: var(--primary); }
-    .place-title { font-size: 15.5px; font-weight: 700; color: var(--text-main); }
-    .place-memo { font-size: 13.5px; color: var(--text-sub); margin-top: 2px; }
-    .del-btn { border: 0; background: transparent; color: var(--text-muted); font-family: inherit; font-size: 13px; cursor: pointer; padding: 4px; }
-    .empty-msg { text-align: center; font-size: 14px; color: var(--text-muted); padding: 12px 0 4px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오늘 점심 뭐 먹지?</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Gowun Dodum",sans-serif;background:#fdf8f3;color:#2a211b;padding:22px 16px 60px;line-height:1.6}
+  .wrap{max-width:620px;margin:0 auto}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+  h1{font-family:"Jua",sans-serif;font-size:27px;font-weight:400}
+  .top-btn{border:1px solid #e6cbb9;background:#fff;color:#b8492a;font-family:inherit;font-size:14px;padding:8px 14px;border-radius:99px;cursor:pointer}
+  .card{background:#fff;border:1px solid #eedfd3;border-radius:22px;padding:18px;margin-bottom:15px;box-shadow:0 8px 22px rgba(184,73,42,.07)}
+  .label{font-size:14px;color:#5e5047;margin-bottom:9px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+  .chips:last-child{margin-bottom:0}
+  .chip{border:1px solid #eedfd3;background:#f9f1e8;color:#5e5047;font-family:inherit;font-size:14px;padding:7px 13px;border-radius:99px;cursor:pointer}
+  .chip.on{background:#d96543;border-color:#d96543;color:#fff}
+  .chip.cat.on{background:#437051;border-color:#437051;color:#fff}
+  .res{background:linear-gradient(145deg,#fff,#fff5e6);border:1px solid #f0d5b0;border-top:5px solid #d96543;border-radius:24px;padding:22px 18px;text-align:center;margin-bottom:15px}
+  .badges{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
+  .b1{background:#fdece6;color:#b8492a;font-size:13px;padding:3px 11px;border-radius:99px}
+  .b2{background:#e8f2eb;color:#437051;font-size:13px;padding:3px 11px;border-radius:99px}
+  .m-name{font-family:"Jua",sans-serif;font-size:29px;margin-bottom:6px}
+  .m-tip{font-size:14.5px;color:#5e5047;margin-bottom:16px}
+  .rec{background:#fff;border:1px solid #edd8c0;border-radius:16px;padding:14px;margin-bottom:16px;text-align:left;display:none}
+  .rec-t{font-family:"Jua",sans-serif;font-size:15.5px;color:#b8492a;margin-bottom:8px}
+  .rec-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f9f1e8;padding:9px 11px;border-radius:12px;margin-bottom:6px}
+  .rec-row:last-child{margin-bottom:0}
+  .rec-btn{background:#e8f2eb;color:#437051;border:1px solid #cfe0d4;font-size:13px;padding:5px 10px;border-radius:9px;text-decoration:none;flex-shrink:0}
+  .pick{width:100%;border:0;background:#d96543;color:#fff;font-family:"Jua",sans-serif;font-size:19px;padding:14px;border-radius:16px;cursor:pointer}
+  .subs{display:flex;gap:8px;margin-top:10px}
+  .sub{flex:1;border:1px solid #e2cbb8;background:#fff;color:#2a211b;font-family:inherit;font-size:14px;padding:10px;border-radius:12px;cursor:pointer;text-decoration:none;text-align:center}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+  input,select{width:100%;border:1px solid #eedfd3;background:#fff;font-family:inherit;font-size:14px;padding:10px;border-radius:11px}
+  .save{width:100%;border:0;background:#437051;color:#fff;font-family:"Jua",sans-serif;font-size:16px;padding:11px;border-radius:12px;cursor:pointer;margin-top:8px}
+  .item{display:flex;justify-content:space-between;align-items:center;background:#f9f1e8;border:1px solid #eedfd3;border-radius:13px;padding:11px 13px;margin-top:9px}
+  .del{border:0;background:none;color:#8c7b70;font-family:inherit;font-size:13px;cursor:pointer}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div>
-        <div class="eyebrow">GYEONGJU LUNCH PICKER</div>
-        <h1>🍚 오늘 점심 뭐 먹지?</h1>
-      </div>
-      <button type="button" class="log-open-btn" id="scrollLogBtn">📒 내 식당 수첩</button>
-    </header>
+<div class="wrap">
+  <header>
+    <h1>🍚 오늘 점심 뭐 먹지?</h1>
+    <button type="button" class="top-btn" onclick="document.getElementById('log').scrollIntoView({behavior:'smooth'})">📒 내 식당 수첩</button>
+  </header>
 
-    <section class="card">
-      <div class="section-label">📍 경주 동네 선택</div>
-      <div class="chip-group" id="areaChips">
-        <button type="button" class="chip active" data-area="전체">전체</button>
-        <button type="button" class="chip" data-area="성건동">성건동</button>
-        <button type="button" class="chip" data-area="황성동">황성동</button>
-        <button type="button" class="chip" data-area="용황동">용황동</button>
-        <button type="button" class="chip" data-area="동천동">동천동</button>
-        <button type="button" class="chip" data-area="용강동">용강동</button>
-        <button type="button" class="chip" data-area="충효동">충효동</button>
-        <button type="button" class="chip" data-area="석장동">석장동</button>
-        <button type="button" class="chip" data-area="금장">금장</button>
-        <button type="button" class="chip" data-area="현곡">현곡</button>
-        <button type="button" class="chip" data-area="시내(성동·노서)">시내(성동·노서)</button>
-        <button type="button" class="chip" data-area="황남·보문">황남·보문</button>
-      </div>
+  <div class="card">
+    <div class="label">📍 경주 동네 선택</div>
+    <div class="chips" id="areas">
+      <button type="button" class="chip on" onclick="setArea(this,'전체')">전체</button>
+      <button type="button" class="chip" onclick="setArea(this,'성건동')">성건동</button>
+      <button type="button" class="chip" onclick="setArea(this,'황성동')">황성동</button>
+      <button type="button" class="chip" onclick="setArea(this,'용황동')">용황동</button>
+      <button type="button" class="chip" onclick="setArea(this,'동천동')">동천동</button>
+      <button type="button" class="chip" onclick="setArea(this,'용강동')">용강동</button>
+      <button type="button" class="chip" onclick="setArea(this,'충효동')">충효동</button>
+      <button type="button" class="chip" onclick="setArea(this,'석장동')">석장동</button>
+      <button type="button" class="chip" onclick="setArea(this,'금장')">금장</button>
+      <button type="button" class="chip" onclick="setArea(this,'현곡')">현곡</button>
+      <button type="button" class="chip" onclick="setArea(this,'시내(성동·노서)')">시내(성동·노서)</button>
+      <button type="button" class="chip" onclick="setArea(this,'황남·보문')">황남·보문</button>
+    </div>
 
-      <div class="section-label">🥢 오늘 끌리는 종류</div>
-      <div class="chip-group" id="catChips">
-        <button type="button" class="chip cat active" data-cat="전체">전체</button>
-        <button type="button" class="chip cat" data-cat="한식·백반">한식·백반
+    <div class="label">🥢 오늘 끌리는 종류</div>
+    <div class="chips" id="cats">
+      <button type="button" class="chip cat on" onclick="setCat(this,'전체')">전체</button>
+      <button type="button" class="chip cat" onclick="setCat(this,'한식·백반')">한식·백반</button>
+      <button type="button" class="chip cat" onclick="setCat(this,'국물·찌개')">국물·찌개</button>
+      <button type="button" class="chip cat" onclick="setCat(this,'면·분식')">면·분식</button>
+      <button type="button" class="chip cat" onclick="setCat(this,'가벼운 식사')">가벼운 식사</button>
+      <button type="button" class="chip cat" onclick="setCat(this,'돈까스·양식')">돈까스·양식</button>
+    </div>
+  </div>
+
+  <div class="res">
+    <div class="badges">
+      <span class="b1" id="bArea">📍 경주 전체</span>
+      <span class="b2" id="bCat">🥢 전체 메뉴</span>
+    </div>
+    <div class="m-name" id="mName">버튼을 눌러 골라보세요!</div>
+    <div class="m-tip" id="mTip">동네와 메뉴 종류를 고른 뒤 아래 주황색 버튼을 눌러주세요.</div>
+
+    <div class="rec" id="recBox">
+      <div class="rec-t" id="recTitle">🏆 추천 식당</div>
+      <div id="recList"></div>
+    </div>
+
+    <button type="button" class="pick" onclick="pickMenu()">🎲 오늘 점심 메뉴 + 식당 뽑기</button>
+    <div class="subs">
+      <a class="sub" id="mapBtn" href="https://map.naver.com/p/search/경주%20점심%20맛집" target="_blank">🗺️ 네이버 지도 리뷰순 검색</a>
+      <button type="button" class="sub" onclick="toLog()">✍️ 내 수첩에 기록</button>
+    </div>
+  </div>
+
+  <div class="card" id="log">
+    <div class="label">📒 내가 다녀온 경주 식당 기록장 (저장하면 해당 동네 1순위로 떠요!)</div>
+    <div class="grid">
+      <select id="pArea">
+        <option>성건동</option><option>황성동</option><option>용황동</option><option>동천동</option>
+        <option>용강동</option><option>충효동</option><option>석장동</option><option>금장</option>
+        <option>현곡</option><option>시내(성동·노서)</option><option>황남·보문</option>
+      </select>
+      <select id="pCat">
+        <option>한식·백반</option><option>국물·찌개</option><option>면·분식</option>
+        <option>가벼운 식사</option><option>돈까스·양식</option>
+      </select>
+    </div>
+    <div class="grid">
+      <input id="pName" placeholder="식당 이름 (예: 현곡 칼국수)">
+      <input id="pMenu" placeholder="대표 메뉴 (예: 들깨칼국수)">
+    </div>
+    <input id="pMemo" placeholder="한 줄 메모 (예: 주차 편함, 반찬 깔끔함)">
+    <button type="button" class="save" onclick="addPlace()">+ 내 식당 수첩에 저장하기</button>
+    <div id="pList"></div>
+  </div>
+</div>
+
+<script>
+var area = "전체", cat = "전체", last = "";
+var MENUS = [
+  {c:"한식·백반",m:"쌈밥 정식",t:"신선한 쌈 채소와 제육·불고기 한 상",k:"쌈밥",s:[{n:"정록쌈밥",a:"황남·보문",d:"대릉원 인근 쌈밥"},{n:"경주단골식당",a:"충효동",d:"숯불 불고기 쌈밥"}]},
+  {c:"한식·백반",m:"한식 백반 · 정식",t:"정갈한 반찬과 따뜻한 집밥 스타일",k:"한식 정식",s:[{n:"정담",a:"충효동",d:"정담정식·돌솥밥"},{n:"보문뜰",a:"황남·보문",d:"한정식 한 상"}]},
+  {c:"한식·백반",m:"육회비빔밥 · 돌솥비빔밥",t:"고소하고 든든한 경주 대표 한 그릇",k:"비빔밥",s:[{n:"함양집",a:"황남·보문",d:"육회비빔밥·한우물회"},{n:"정담",a:"충효동",d:"육회비빔밥·돌솥밥"}]},
+  {c:"한식·백반",m:"제육볶음 · 불고기 백반",t:"매콤달콤 불고기에 따뜻한 국과 반찬",k:"제육볶음 백반",s:[{n:"경주단골식당",a:"충효동",d:"오징어·돼지불고기"}]},
+  {c:"국물·찌개",m:"돼지국밥 · 한우곰탕",t:"진하고 뜨끈한 사골 국물로 든든하게",k:"국밥",s:[{n:"이가국밥",a:"황성동",d:"돼지국밥·한우곰탕"},{n:"경주단골식당",a:"충효동",d:"돼지국밥·순대국밥"}]},
+  {c:"국물·찌개",m:"순두부찌개",t:"보글보글 몽글한 순두부와 고소한 반찬",k:"순두부찌개",s:[{n:"팔조리맷돌순두부",a:"충효동",d:"맷돌순두부 전문"}]},
+  {c:"국물·찌개",m:"한우국밥 · 육개장",t:"얼큰하고 진한 국물로 오후 기운 충전",k:"한우국밥 육개장",s:[{n:"중앙시장 한우국밥 골목",a:"시내(성동·노서)",d:"한우국밥 노포 골목"},{n:"정담",a:"충효동",d:"한우육개장"}]},
+  {c:"국물·찌개",m:"김치찌개 · 된장찌개 백반",t:"매일 먹어도 질리지 않는 집밥 찌개",k:"김치찌개 된장찌개",s:[]},
+  {c:"면·분식",m:"손칼국수 · 들깨칼국수",t:"쫄깃한 면발과 구수한 국물이 당기는 날",k:"칼국수",s:[{n:"기영이네손칼국수",a:"충효동",d:"손칼국수·고기만두"}]},
+  {c:"면·분식",m:"잔치국수 · 김밥",t:"부담 없이 가볍고 알찬 면·김밥 한 끼",k:"국수 김밥",s:[{n:"교리김밥",a:"황남·보문",d:"달걀지단 김밥·국수"},{n:"아화전통국수",a:"시내(성동·노서)",d:"잔치국수·파전"}]},
+  {c:"면·분식",m:"메밀소바 · 냉면",t:"깔끔한 육수에 시원·담백하게 즐기는 면",k:"소바 냉면",s:[{n:"선도소바",a:"충효동",d:"메밀소바·돈까스"}]},
+  {c:"면·분식",m:"떡볶이 · 라볶이 분식",t:"매콤달콤하게 기분 전환하는 분식 점심",k:"분식 떡볶이",s:[{n:"허밍",a:"충효동",d:"송화도서관 앞 분식"}]},
+  {c:"가벼운 식사",m:"샌드위치 · 브런치 · 스프",t:"식곤증 없이 오후가 가벼워지는 한 끼",k:"브런치 샌드위치",s:[{n:"로만티시",a:"충효동",d:"브런치·카페"}]},
+  {c:"가벼운 식사",m:"포케 · 샐러드볼",t:"신선한 채소와 단백질을 가볍게 채우기",k:"포케 샐러드",s:[]},
+  {c:"가벼운 식사",m:"전복죽 · 소고기야채죽",t:"속을 따뜻하고 편안하게 달래고 싶은 날",k:"죽 전문점",s:[]},
+  {c:"돈까스·양식",m:"돈까스 · 치즈돈까스",t:"바삭한 튀김옷에 소바나 우동을 곁들인 조합",k:"돈까스",s:[{n:"선도소바",a:"충효동",d:"소바·돈까스 세트"},{n:"허밍",a:"충효동",d:"치즈돈까스·분식"}]},
+  {c:"돈까스·양식",m:"파스타 · 리조또",t:"분위기와 맛을 함께 챙기는 양식 점심",k:"파스타",s:[]}
+];
+
+function url(q){return "https://map.naver.com/p/search/"+encodeURIComponent(q);}
+function getList(){try{return JSON.parse(localStorage.getItem("gj_places")||"[]");}catch(e){return [];}}
+
+function setArea(el,v){
+  document.querySelectorAll("#areas .chip").forEach(function(b){b.classList.remove("on");});
+  el.classList.add("on"); area=v;
+  document.getElementById("bArea").textContent=v==="전체"?"📍 경주 전체":"📍 경주 "+v;
+  if(v!=="전체") document.getElementById("pArea").value=v;
+  document.getElementById("mapBtn").href=url((v==="전체"?"경주":"경주 "+v)+" "+(last||"점심 맛집"));
+}
+
+function setCat(el,v){
+  document.querySelectorAll("#cats .chip").forEach(function(b){b.classList.remove("on");});
+  el.classList.add("on"); cat=v;
+  document.getElementById("bCat").textContent=v==="전체"?"🥢 전체 메뉴":"🥢 "+v;
+  if(v!=="전체") document.getElementById("pCat").value=v;
+}
+
+function pickMenu(){
+  var pool=MENUS.filter(function(x){return cat==="전체"||x.c===cat;});
+  var pick=pool[Math.floor(Math.random()*pool.length)];
+  if(pool.length>1 && pick.m===last){
+    var o=pool.filter(function(x){return x.m!==last;});
+    pick=o[Math.floor(Math.random()*o.length)];
+  }
+  last=pick.m;
+  document.getElementById("mName").textContent=pick.m;
+  document.getElementById("mTip").textContent=pick.t;
+  document.getElementById("bCat").textContent="🥢 "+pick.c;
+
+  var aLabel=area==="전체"?"경주 전체":"경주 "+area;
+  document.getElementById("mapBtn").href=url(aLabel+" "+pick.k+" 맛집");
+  document.getElementById("recTitle").textContent="🏆 "+aLabel+" · '"+pick.m+"' 추천 식당";
+
+  var mine=getList().filter(function(p){return (area==="전체"||p.a===area)&&(cat==="전체"||p.c===pick.c);});
+  var built=(area==="전체"?pick.s:pick.s.filter(function(x){return x.a===area;}));
+
+  var html="";
+  mine.forEach(function(p){
+    html+='<div class="rec-row"><div><b>⭐ '+p.n+' (내 수첩)</b><br><small>'+p.a+' · '+p.m+'</small></div><a class="rec-btn" href="'+url("경주 "+p.a+" "+p.n)+'" target="_blank">지도·리뷰</a></div>';
+  });
+  built.forEach(function(s){
+    html+='<div class="rec-row"><div><b>'+s.n+'</b><br><small>'+s.a+' · '+s.d+'</small></div><a class="rec-btn" href="'+url("경주 "+s.a+" "+s.n)+'" target="_blank">지도·리뷰</a></div>';
+  });
+  html+='<div class="rec-row" style="background:#fff8ef"><div><b>🔎 '+aLabel+' \''+pick.k+'\' 리뷰순 보기</b><br><small>네이버 지도에서 [리뷰 많은 순] 눌러 확인</small></div><a class="rec-btn" href="'+url(aLabel+" "+pick.k+" 맛집")+'" target="_blank">리뷰순 열기</a></div>';
+
+  document.getElementById("recList").innerHTML=html;
+  document.getElementById("recBox").style.display="block";
+}
+
+function toLog(){
+  if(last) document.getElementById("pMenu").value=last;
+  document.getElementById("log").scrollIntoView({behavior:"smooth"});
+  document.getElementById("pName").focus();
+}
+
+function addPlace(){
+  var a=document.getElementById("pArea").value, c=document.getElementById("pCat").value;
+  var n=document.getElementById("pName").value.trim(), m=document.getElementById("pMenu").value.trim();
+  var d=document.getElementById("pMemo").value.trim();
+  if(!n||!m){alert("식당 이름과 대표 메뉴를 입력해 주세요!");return;}
+  var list=getList(); list.unshift({a:a,c:c,n:n,m:m,d:d});
+  localStorage.setItem("gj_places",JSON.stringify(list));
+  document.getElementById("pName").value=""; document.getElementById("pMenu").value=""; document.getElementById("pMemo").value="";
+  showPlaces();
+}
+
+function delPlace(i){
+  var list=getList(); list.splice(i,1);
