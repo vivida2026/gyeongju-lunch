@@ -244,7 +244,6 @@
       background: var(--bg-soft);
     }
 
-    /* 내 식당 기록 폼 */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -345,8 +344,13 @@
         <button type="button" class="chip active" data-area="전체">전체</button>
         <button type="button" class="chip" data-area="성건동">성건동</button>
         <button type="button" class="chip" data-area="황성동">황성동</button>
+        <button type="button" class="chip" data-area="용황동">용황동</button>
         <button type="button" class="chip" data-area="동천동">동천동</button>
         <button type="button" class="chip" data-area="용강동">용강동</button>
+        <button type="button" class="chip" data-area="충효동">충효동</button>
+        <button type="button" class="chip" data-area="석장동">석장동</button>
+        <button type="button" class="chip" data-area="금장">금장</button>
+        <button type="button" class="chip" data-area="현곡">현곡</button>
         <button type="button" class="chip" data-area="시내(성동·노서)">시내(성동·노서)</button>
         <button type="button" class="chip" data-area="황남·보문">황남·보문</button>
       </div>
@@ -386,8 +390,13 @@
         <select class="select-field" id="placeArea">
           <option value="성건동">성건동</option>
           <option value="황성동">황성동</option>
+          <option value="용황동">용황동</option>
           <option value="동천동">동천동</option>
           <option value="용강동">용강동</option>
+          <option value="충효동">충효동</option>
+          <option value="석장동">석장동</option>
+          <option value="금장">금장</option>
+          <option value="현곡">현곡</option>
           <option value="시내(성동·노서)">시내(성동·노서)</option>
           <option value="황남·보문">황남·보문</option>
         </select>
@@ -400,7 +409,7 @@
         </select>
       </div>
       <div class="form-grid">
-        <input type="text" class="input-field" id="placeName" placeholder="식당 이름 (예: 황성 칼국수)" />
+        <input type="text" class="input-field" id="placeName" placeholder="식당 이름 (예: 현곡 칼국수)" />
         <input type="text" class="input-field" id="placeMenu" placeholder="대표 메뉴 (예: 들깨칼국수)" />
       </div>
       <div class="full-row">
@@ -466,7 +475,6 @@
     function pickRandomLunch() {
       const saved = getSavedPlaces();
 
-      // 내가 저장한 식당 중 현재 필터에 맞는 항목
       const matchedSaved = saved
         .filter(p => (selectedArea === "전체" || p.area === selectedArea) && (selectedCat === "전체" || p.cat === selectedCat))
         .map(p => ({
@@ -501,7 +509,6 @@
       document.getElementById("resArea").textContent = selectedArea === "전체" ? "📍 경주 전체" : `📍 경주 ${selectedArea}`;
       document.getElementById("resCat").textContent = `🥢 ${chosen.cat}`;
 
-      // 짧은 룰렛 연출
       let count = 0;
       const timer = setInterval(() => {
         const temp = pool[Math.floor(Math.random() * pool.length)];
@@ -545,7 +552,6 @@
       });
     }
 
-    // 동네 칩 이벤트
     document.querySelectorAll("#areaChips .chip").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#areaChips .chip").forEach(b => b.classList.remove("active"));
@@ -559,7 +565,6 @@
       });
     });
 
-    // 종류 칩 이벤트
     document.querySelectorAll("#catChips .chip").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#catChips .chip").forEach(b => b.classList.remove("active"));
