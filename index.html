@@ -153,19 +153,23 @@
       border: 1px solid #f0d5b0;
       border-top: 5px solid var(--primary);
       border-radius: 26px;
-      padding: 22px 18px;
+      padding: 24px 18px;
       text-align: center;
       margin-bottom: 16px;
       box-shadow: 0 12px 28px rgba(217, 138, 43, 0.12);
+    }
+    .result-card.mine-mode {
+      border-top-color: var(--olive);
+      background: linear-gradient(145deg, #ffffff 0%, #f1f7f3 100%);
     }
     .result-badges {
       display: flex;
       justify-content: center;
       gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    .badge-area, .badge-cat {
+    .badge-area, .badge-cat, .badge-mode {
       font-size: 13px;
       padding: 4px 12px;
       border-radius: 999px;
@@ -175,26 +179,29 @@
     }
     .badge-area { background: var(--primary-soft); color: var(--primary-deep); }
     .badge-cat { background: var(--olive-soft); color: var(--olive); }
+    .badge-mode { background: var(--gold-soft); color: var(--gold); border: 1px solid #f0d2a2; }
+
     .menu-name {
       font-family: "Jua", "Gowun Dodum", sans-serif;
-      font-size: 29px;
+      font-size: 31px;
       font-weight: 400;
       color: var(--text-main);
-      margin-bottom: 6px;
-      min-height: 42px;
+      margin-bottom: 8px;
+      min-height: 44px;
+      line-height: 1.3;
     }
     .menu-tip {
-      font-size: 14.5px;
+      font-size: 15px;
       color: var(--text-sub);
-      margin-bottom: 14px;
-      min-height: 22px;
+      margin-bottom: 18px;
+      min-height: 24px;
     }
 
     .quick-actions {
       display: flex;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
     .mini-btn {
@@ -203,7 +210,7 @@
       color: var(--text-sub);
       font-family: inherit;
       font-size: 13px;
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
@@ -213,103 +220,33 @@
     }
     .mini-btn:hover { background: var(--bg-soft); color: var(--text-main); }
 
-    .rec-box {
-      background: #ffffff;
-      border: 1px solid #edd8c0;
-      border-radius: 18px;
-      padding: 15px;
-      margin-bottom: 16px;
-      text-align: left;
-    }
-    .rec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .pick-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
       gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
     }
-    .rec-title {
-      font-family: "Jua", "Gowun Dodum", sans-serif;
-      font-size: 15.5px;
-      font-weight: 400;
-      color: var(--primary-deep);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .rec-note { font-size: 12px; color: var(--text-muted); }
-    .rec-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 13px;
-      background: var(--bg-soft);
-      margin-bottom: 7px;
-    }
-    .rec-item:last-child { margin-bottom: 0; }
-    .rec-item.mine {
-      background: #fff9ef;
-      border: 1px solid #f2dfb9;
-    }
-    .rec-shop-name {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .tag-mine {
-      font-size: 11.5px;
-      font-weight: 400;
-      background: var(--gold-soft);
-      color: var(--gold);
-      border: 1px solid #f0d2a2;
-      padding: 1px 7px;
-      border-radius: 999px;
-    }
-    .tag-area {
-      font-size: 11.5px;
-      font-weight: 400;
-      background: var(--primary-soft);
-      color: var(--primary-deep);
-      padding: 1px 7px;
-      border-radius: 999px;
-    }
-    .rec-shop-sub { font-size: 13px; color: var(--text-sub); margin-top: 2px; }
-    .rec-map-btn {
-      flex-shrink: 0;
-      border: 1px solid #cfe0d4;
-      background: var(--olive-soft);
-      color: var(--olive);
-      font-size: 13px;
-      padding: 7px 12px;
-      border-radius: 10px;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
     .pick-btn {
       width: 100%;
       border: 0;
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
       color: #ffffff;
       font-family: "Jua", "Gowun Dodum", sans-serif;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 400;
-      padding: 15px 20px;
-      border-radius: 18px;
+      padding: 15px 14px;
+      border-radius: 16px;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(217, 101, 67, 0.3);
+      box-shadow: 0 8px 20px rgba(217, 101, 67, 0.28);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       transition: transform 0.12s ease;
+    }
+    .pick-btn.mine-pick {
+      background: linear-gradient(135deg, var(--olive) 0%, #31563d 100%);
+      box-shadow: 0 8px 20px rgba(67, 112, 81, 0.24);
+      font-size: 16.5px;
     }
     .pick-btn:active { transform: scale(0.98); }
 
@@ -364,12 +301,28 @@
       margin-top: 10px;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 10px;
     }
+    .place-info { min-width: 0; flex: 1; }
     .place-meta { font-size: 12.5px; color: var(--primary); }
     .place-title { font-size: 15.5px; font-weight: 700; color: var(--text-main); margin-top: 1px; }
     .place-memo { font-size: 13.5px; color: var(--text-sub); margin-top: 2px; }
+    .place-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .place-map-link {
+      border: 1px solid #cfe0d4;
+      background: var(--olive-soft);
+      color: var(--olive);
+      font-size: 12.5px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
     .del-btn {
       border: 0;
       background: transparent;
@@ -390,7 +343,8 @@
 
     @media (max-width: 480px) {
       h1 { font-size: 24px; }
-      .menu-name { font-size: 25px; }
+      .menu-name { font-size: 26px; }
+      .pick-grid { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -441,11 +395,8 @@
       <line x1="9" y1="3" x2="9" y2="18"/>
       <line x1="15" y1="6" x2="15" y2="21"/>
     </symbol>
-    <symbol id="ico-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/>
-      <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
-      <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/>
-      <path d="M2 7h20"/>
+    <symbol id="ico-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
     </symbol>
   </svg>
 
@@ -470,7 +421,7 @@
           <svg class="icon"><use href="#ico-pin"/></svg>
           <span>경주 동네 선택</span>
         </span>
-        <span class="section-sub">누르면 바로 메뉴·식당 추천</span>
+        <span class="section-sub">선택 후 아래 버튼으로 추천</span>
       </div>
       <div class="chip-group" id="areaChips">
         <button type="button" class="chip active" data-area="전체">전체</button>
@@ -503,7 +454,7 @@
       </div>
     </section>
 
-    <section class="result-card">
+    <section class="result-card" id="resultCard">
       <div class="result-badges">
         <span class="badge-area" id="badgeArea">
           <svg class="icon"><use href="#ico-pin"/></svg>
@@ -513,15 +464,19 @@
           <svg class="icon"><use href="#ico-utensils"/></svg>
           <span>전체 메뉴</span>
         </span>
+        <span class="badge-mode" id="badgeMode" style="display:none;">
+          <svg class="icon"><use href="#ico-star"/></svg>
+          <span>내 수첩 단골집</span>
+        </span>
       </div>
 
-      <div class="menu-name" id="menuName">버튼을 눌러 점심을 골라보세요!</div>
-      <div class="menu-tip" id="menuTip">동네를 누르면 추천 메뉴와 실제 식당이 함께 나옵니다</div>
+      <div class="menu-name" id="menuName">오늘 점심 메뉴를 골라볼까요?</div>
+      <div class="menu-tip" id="menuTip">메뉴 추천을 받거나, 내 수첩에 저장한 단골집 중에서 뽑아보세요</div>
 
       <div class="quick-actions" id="quickActions" style="display:none;">
         <button type="button" class="mini-btn" id="rerollBtn">
           <svg class="icon"><use href="#ico-refresh"/></svg>
-          <span>다른 메뉴 보기</span>
+          <span>다시 뽑기</span>
         </button>
         <button type="button" class="mini-btn" id="skipMenuBtn">
           <svg class="icon"><use href="#ico-skip"/></svg>
@@ -529,25 +484,20 @@
         </button>
         <button type="button" class="mini-btn" id="prefillLogBtn">
           <svg class="icon"><use href="#ico-bookmark"/></svg>
-          <span>수첩에 적기</span>
+          <span>수첩에 추가</span>
         </button>
       </div>
 
-      <div class="rec-box" id="recBox" style="display:none;">
-        <div class="rec-head">
-          <span class="rec-title" id="recTitle">
-            <svg class="icon"><use href="#ico-store"/></svg>
-            <span>추천 식당</span>
-          </span>
-          <span class="rec-note" id="recNote">지도 누르면 해당 가게 바로 검색</span>
-        </div>
-        <div id="recList"></div>
+      <div class="pick-grid">
+        <button type="button" class="pick-btn" id="pickBtn">
+          <svg class="icon"><use href="#ico-dice"/></svg>
+          <span>오늘 점심 골라줘!</span>
+        </button>
+        <button type="button" class="pick-btn mine-pick" id="pickMineBtn">
+          <svg class="icon"><use href="#ico-star"/></svg>
+          <span>내 수첩에서 뽑기</span>
+        </button>
       </div>
-
-      <button type="button" class="pick-btn" id="pickBtn">
-        <svg class="icon"><use href="#ico-dice"/></svg>
-        <span>오늘 점심 골라줘!</span>
-      </button>
 
       <div class="sub-actions">
         <a href="https://map.naver.com" target="_blank" rel="noopener" class="sub-btn" id="naverMapBtn">
@@ -565,7 +515,7 @@
       <div class="section-label">
         <span class="section-label-left">
           <svg class="icon"><use href="#ico-book"/></svg>
-          <span>내 경주 식당 수첩 (직접 저장)</span>
+          <span>내 경주 식당 수첩 (나만의 단골집)</span>
         </span>
         <span class="section-sub" id="placeCount">0곳 저장됨</span>
       </div>
@@ -592,10 +542,10 @@
         </select>
       </div>
       <div class="full-row">
-        <input type="text" class="input-field" id="placeName" placeholder="식당 이름 (예: 다왕갈비탕, 태스시)" />
+        <input type="text" class="input-field" id="placeName" placeholder="식당 이름 (예: 단골 국밥집, 회사 근처 백반집)" />
       </div>
       <div class="full-row">
-        <input type="text" class="input-field" id="placeMemo" placeholder="한줄 메모 (예: 국물 진함, 점심 단골)" />
+        <input type="text" class="input-field" id="placeMemo" placeholder="한줄 메모 (예: 반찬 깔끔함, 주차 편함)" />
       </div>
       <button type="button" class="save-place-btn" id="savePlaceBtn">+ 내 식당 수첩에 저장하기</button>
 
@@ -605,86 +555,29 @@
 
   <script>
     const MENUS = [
-      { id: "m1", name: "돼지국밥 · 순대국밥", cat: "국밥·찌개", search: "돼지국밥", memo: "뜨끈한 국밥 한 그릇" },
-      { id: "m2", name: "김치찌개 · 제육볶음 정식", cat: "국밥·찌개", search: "김치찌개", memo: "찌개·정식 점심" },
-      { id: "m3", name: "순두부찌개 · 돌솥밥", cat: "국밥·찌개", search: "순두부찌개", memo: "순두부찌개·돌솥밥" },
-      { id: "m4", name: "소고기국밥 · 갈비탕", cat: "국밥·찌개", search: "갈비탕", memo: "갈비탕·국밥 한 끼" },
-      { id: "m5", name: "생선구이 백반", cat: "한식·백반", search: "생선구이", memo: "생선구이·백반 정식" },
-      { id: "m6", name: "쌈밥 정식 · 불고기 백반", cat: "한식·백반", search: "쌈밥", memo: "쌈밥·불고기 백반" },
-      { id: "m7", name: "비빔밥 · 돌솥비빔밥", cat: "한식·백반", search: "비빔밥", memo: "비빔밥·한식 정식" },
-      { id: "m8", name: "보리밥 정식 · 된장찌개", cat: "한식·백반", search: "보리밥", memo: "보리밥·된장찌개 한상" },
-      { id: "m9", name: "칼국수 · 수제비", cat: "면·분식", search: "칼국수", memo: "칼국수·수제비" },
-      { id: "m10", name: "잔치국수 · 비빔국수 + 김밥", cat: "면·분식", search: "국수", memo: "국수·김밥·분식" },
-      { id: "m11", name: "밀면 · 냉면", cat: "면·분식", search: "밀면", memo: "밀면·냉면" },
-      { id: "m12", name: "짬뽕 · 짜장면 · 탕수육", cat: "중식·일식", search: "중식당", memo: "짬뽕·짜장면·중식" },
-      { id: "m13", name: "돈까스 · 모밀소바", cat: "중식·일식", search: "돈까스", memo: "돈까스·모밀소바" },
-      { id: "m14", name: "초밥 · 회덮밥 · 우동", cat: "중식·일식", search: "초밥", memo: "초밥·회덮밥·우동" },
-      { id: "m15", name: "샌드위치 · 샐러드 · 커피", cat: "가벼운식사", search: "샌드위치", memo: "샌드위치·샐러드·커피" },
-      { id: "m16", name: "토스트 · 브런치 플레이트", cat: "가벼운식사", search: "브런치", memo: "토스트·브런치" }
+      { id: "m1", name: "돼지국밥 · 순대국밥", cat: "국밥·찌개", search: "돼지국밥", tip: "뜨끈한 국물에 부추 듬뿍 넣어 든든하게 한 끼!" },
+      { id: "m2", name: "김치찌개 · 제육볶음 정식", cat: "국밥·찌개", search: "김치찌개", tip: "실패 없는 직장인 점심의 정석 조합" },
+      { id: "m3", name: "순두부찌개 · 돌솥밥", cat: "국밥·찌개", search: "순두부찌개", tip: "보글보글 끓는 찌개에 누룽지까지 완벽" },
+      { id: "m4", name: "소고기국밥 · 갈비탕", cat: "국밥·찌개", search: "갈비탕", tip: "깊고 진한 국물로 오후 기운 충전" },
+      { id: "m5", name: "생선구이 백반", cat: "한식·백반", search: "생선구이", tip: "노릇하게 구운 생선과 집밥 스타일 반찬" },
+      { id: "m6", name: "쌈밥 정식 · 불고기 백반", cat: "한식·백반", search: "쌈밥", tip: "신선한 쌈 채소와 고기로 건강하고 푸짐하게" },
+      { id: "m7", name: "비빔밥 · 돌솥비빔밥", cat: "한식·백반", search: "비빔밥", tip: "나물 듬뿍 넣고 고추장에 쓱쓱 비벼 먹기" },
+      { id: "m8", name: "보리밥 정식 · 된장찌개", cat: "한식·백반", search: "보리밥", tip: "속 편하고 구수한 한 상 차림" },
+      { id: "m9", name: "칼국수 · 수제비", cat: "면·분식", search: "칼국수", tip: "따뜻하고 시원한 육수 한 그릇" },
+      { id: "m10", name: "잔치국수 · 비빔국수 + 김밥", cat: "면·분식", search: "국수", tip: "부담 없이 빠르고 맛있게 즐기는 분식 조합" },
+      { id: "m11", name: "밀면 · 냉면", cat: "면·분식", search: "밀면", tip: "입맛 없을 때 새콤달콤 시원하게 입맛 돋우기" },
+      { id: "m12", name: "짬뽕 · 짜장면 · 탕수육", cat: "중식·일식", search: "중식당", tip: "불향 가득한 면 요리가 당기는 날" },
+      { id: "m13", name: "돈까스 · 모밀소바", cat: "중식·일식", search: "돈까스", tip: "바삭한 등심 돈까스에 깔끔한 장국 곁들이기" },
+      { id: "m14", name: "초밥 · 회덮밥 · 우동", cat: "중식·일식", search: "초밥", tip: "깔끔하고 정갈하게 즐기는 일식 한 끼" },
+      { id: "m15", name: "샌드위치 · 샐러드 · 커피", cat: "가벼운식사", search: "샌드위치", tip: "점심시간 여유롭게 산책하며 가볍게 먹기" },
+      { id: "m16", name: "토스트 · 브런치 플레이트", cat: "가벼운식사", search: "브런치", tip: "기분 전환이 필요할 때 카페식 점심" }
     ];
-
-    // 실제 영업 이력이 확인된 경주 식당만 수록
-    const VERIFIED_SHOPS = {
-      "성건동": {
-        "한식·백반": [
-          { name: "홍시", query: "경주 성건동 홍시", memo: "불고기한정식·낙지볶음" }
-        ],
-        "면·분식": [
-          { name: "사랑채국시집", query: "경주 성건동 사랑채국시집", memo: "손국시·김치만두" },
-          { name: "중앙분식", query: "경주 성건동 중앙분식", memo: "칼국수·수제비·잔치국수" }
-        ],
-        "중식·일식": [
-          { name: "영양반점앤밀면", query: "경주 성건동 영양반점앤밀면", memo: "짜장·짬뽕·밀면" }
-        ],
-        "가벼운식사": [
-          { name: "슈만과 클라라", query: "경주 성건동 슈만과클라라", memo: "로스터리 카페·커피" },
-          { name: "오마이커스터드", query: "경주 성건동 오마이커스터드", memo: "디저트·카페" },
-          { name: "크레숑", query: "경주 성건동 크레숑", memo: "파스타·피자·브런치" }
-        ]
-      },
-      "황성동": {
-        "한식·백반": [
-          { name: "마장동숯불구이 황성점", query: "경주 마장동숯불구이 황성점", memo: "돼지갈비·생오겹살" },
-          { name: "황성 숯불갈비", query: "경주 황성 숯불갈비", memo: "돼지갈비·된장국수" }
-        ]
-      },
-      "용황동": {
-        "한식·백반": [
-          { name: "샤브20 경주점", query: "경주 샤브20 경주점", memo: "샤브샤브·월남쌈" }
-        ],
-        "국밥·찌개": [
-          { name: "다왕갈비탕 경주직영점", query: "경주 다왕갈비탕 경주직영점", memo: "갈비탕·갈비찜·육전" }
-        ],
-        "중식·일식": [
-          { name: "오유미당 경주용황점", query: "경주 오유미당 경주용황점", memo: "돈카츠·쌀국수" }
-        ]
-      },
-      "동천동": {
-        "한식·백반": [
-          { name: "동천 부경숯불갈비", query: "경주 동천 부경숯불갈비", memo: "갈비찜·갈비탕·된장찌개" },
-          { name: "홍은식당", query: "경주 동천동 홍은식당", memo: "동천동 한식당" }
-        ],
-        "국밥·찌개": [
-          { name: "경상도추어탕", query: "경주 동천동 경상도추어탕", memo: "추어정식·추어튀김" }
-        ],
-        "가벼운식사": [
-          { name: "벤자마스카페", query: "경주 벤자마스카페", memo: "브런치·베이커리 카페" }
-        ]
-      },
-      "용강동": {
-        "면·분식": [
-          { name: "우리밀면", query: "경주 용강동 우리밀면", memo: "물밀면·비빔밀면·찐만두" }
-        ],
-        "중식·일식": [
-          { name: "용문각", query: "경주 용강동 용문각", memo: "짬뽕·간짜장·탕수육" },
-          { name: "태스시", query: "경주 용강동 태스시", memo: "특선초밥·수제돈카츠" }
-        ]
-      }
-    };
 
     let selectedArea = "전체";
     let selectedCat = "전체";
-    let currentPicked = null;
+    let lastMode = "menu"; // "menu" | "mine"
+    let currentMenu = null;
+    let currentMinePlace = null;
     const skippedIds = new Set();
     const STORAGE_KEY = "gyeongju_lunch_places_v1";
 
@@ -709,7 +602,17 @@
         `<svg class="icon"><use href="#ico-utensils"/></svg><span>${catText}</span>`;
     }
 
+    function setMapUrls(queryText) {
+      const q = encodeURIComponent(queryText);
+      document.getElementById("naverMapBtn").href = `https://map.naver.com/p/search/${q}`;
+      document.getElementById("kakaoMapBtn").href = `https://map.kakao.com/?q=${q}`;
+    }
+
+    // 1. 일반 점심 메뉴 추천
     function pickRandomMenu() {
+      lastMode = "menu";
+      currentMinePlace = null;
+
       let pool = MENUS.filter(m =>
         (selectedCat === "전체" || m.cat === selectedCat) && !skippedIds.has(m.id)
       );
@@ -720,123 +623,68 @@
         pool = catPool;
       }
 
-      const candidates = pool.length > 1 && currentPicked
-        ? pool.filter(m => m.id !== currentPicked.id)
+      const candidates = pool.length > 1 && currentMenu
+        ? pool.filter(m => m.id !== currentMenu.id)
         : pool;
 
       const picked = candidates[Math.floor(Math.random() * candidates.length)];
-      currentPicked = picked;
+      currentMenu = picked;
+
+      const card = document.getElementById("resultCard");
+      card.classList.remove("mine-mode");
+      document.getElementById("badgeMode").style.display = "none";
 
       document.getElementById("menuName").textContent = picked.name;
-      document.getElementById("menuTip").textContent = `${picked.cat} · ${picked.memo}`;
+      document.getElementById("menuTip").textContent = picked.tip;
       document.getElementById("quickActions").style.display = "flex";
+      document.getElementById("skipMenuBtn").style.display = "inline-flex";
 
-      updateMapButtons(picked);
-      renderRecommendations(picked);
+      const areaPrefix = selectedArea === "전체" ? "경주" : `경주 ${selectedArea}`;
+      setMapUrls(`${areaPrefix} ${picked.search}`);
     }
 
-    function updateMapButtons(picked) {
-      const areaQuery = selectedArea === "전체" ? "경주" : `경주 ${selectedArea}`;
-      const keyword = encodeURIComponent(`${areaQuery} ${picked.search}`);
-      document.getElementById("naverMapBtn").href = `https://map.naver.com/p/search/${keyword}`;
-      document.getElementById("kakaoMapBtn").href = `https://map.kakao.com/?q=${keyword}`;
-    }
-
-    function renderRecommendations(pickedMenu) {
-      const allPlaces = loadPlaces();
-
-      // 1. 내 식당 수첩에서 현재 동네 + 메뉴 종류가 맞는 식당 이름 우선
-      const matchedMine = allPlaces
-        .filter(p =>
-          (selectedArea === "전체" || p.area === selectedArea) &&
-          p.cat === pickedMenu.cat
-        )
-        .map(p => ({
-          area: p.area,
-          name: p.name,
-          memo: p.memo || pickedMenu.memo,
-          query: `경주 ${p.area} ${p.name}`,
-          isMine: true,
-          isSearchFallback: false
-        }));
-
-      // 2. 실제 영업 확인된 식당 목록에서 매칭
-      let matchedVerified = [];
-      if (selectedArea === "전체") {
-        const areas = Object.keys(VERIFIED_SHOPS).sort(() => Math.random() - 0.5);
-        for (const areaName of areas) {
-          const shops = (VERIFIED_SHOPS[areaName] && VERIFIED_SHOPS[areaName][pickedMenu.cat]) || [];
-          if (shops.length > 0) {
-            const pickShop = shops[Math.floor(Math.random() * shops.length)];
-            matchedVerified.push({
-              area: areaName,
-              name: pickShop.name,
-              memo: `${areaName} · ${pickShop.memo}`,
-              query: pickShop.query,
-              isMine: false,
-              isSearchFallback: false
-            });
-          }
-          if (matchedVerified.length >= 2) break;
-        }
-      } else {
-        const shops = (VERIFIED_SHOPS[selectedArea] && VERIFIED_SHOPS[selectedArea][pickedMenu.cat]) || [];
-        const shuffled = [...shops].sort(() => Math.random() - 0.5);
-        matchedVerified = shuffled.slice(0, 2).map(shop => ({
-          area: selectedArea,
-          name: shop.name,
-          memo: `${selectedArea} · ${shop.memo}`,
-          query: shop.query,
-          isMine: false,
-          isSearchFallback: false
-        }));
+    // 2. 내 식당 수첩에서 랜덤 추천
+    function pickFromMyBook() {
+      const all = loadPlaces();
+      if (all.length === 0) {
+        alert("아직 내 식당 수첩에 저장된 가게가 없어요. 아래 수첩에 단골집을 먼저 등록해 주세요!");
+        document.getElementById("logSection").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("placeName").focus();
+        return;
       }
 
-      let displayItems = [...matchedMine, ...matchedVerified].slice(0, 3);
+      let pool = all.filter(p =>
+        (selectedArea === "전체" || p.area === selectedArea) &&
+        (selectedCat === "전체" || p.cat === selectedCat)
+      );
 
-      // 등록된 가게가 아직 없는 동네·메뉴 조합은 지어내지 않고 지도에서 주변 가게 바로 검색
-      if (displayItems.length === 0) {
-        const areaText = selectedArea === "전체" ? "경주" : `경주 ${selectedArea}`;
-        displayItems = [{
-          area: selectedArea,
-          name: `${areaText} "${pickedMenu.search}" 주변 식당 찾기`,
-          memo: "네이버 지도에서 영업 중인 식당 목록이 바로 열립니다",
-          query: `${areaText} ${pickedMenu.search}`,
-          isMine: false,
-          isSearchFallback: true
-        }];
+      if (pool.length === 0) {
+        alert(`선택하신 조건(${selectedArea} · ${selectedCat})에 맞는 저장 식당이 없어요. '전체'로 두고 뽑거나 수첩에 추가해 보세요!`);
+        return;
       }
 
-      const recBox = document.getElementById("recBox");
-      const recTitle = document.getElementById("recTitle");
-      const recNote = document.getElementById("recNote");
-      const recList = document.getElementById("recList");
+      const candidates = pool.length > 1 && currentMinePlace
+        ? pool.filter(p => p.id !== currentMinePlace.id)
+        : pool;
 
-      recBox.style.display = "block";
-      recTitle.innerHTML = `<svg class="icon"><use href="#ico-store"/></svg><span>추천 식당 (${pickedMenu.cat})</span>`;
-      recNote.textContent = matchedMine.length > 0 ? "내 수첩 단골집 우선" : "지도 누르면 가게 위치 확인";
+      const picked = candidates[Math.floor(Math.random() * candidates.length)];
+      currentMinePlace = picked;
+      lastMode = "mine";
 
-      recList.innerHTML = displayItems.map(item => {
-        const q = encodeURIComponent(item.query);
-        const badgeHtml = item.isMine
-          ? `<span class="tag-mine">내 수첩</span>`
-          : `<span class="tag-area">${item.area}</span>`;
-        const btnLabel = item.isSearchFallback ? "지도 검색" : "지도";
-        return `
-          <div class="rec-item ${item.isMine ? "mine" : ""}">
-            <div>
-              <div class="rec-shop-name">
-                ${badgeHtml}
-                <span>${item.name}</span>
-              </div>
-              <div class="rec-shop-sub">${item.memo}</div>
-            </div>
-            <a class="rec-map-btn" href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener">${btnLabel}</a>
-          </div>
-        `;
-      }).join("");
+      const card = document.getElementById("resultCard");
+      card.classList.add("mine-mode");
+      document.getElementById("badgeMode").style.display = "inline-flex";
+
+      document.getElementById("menuName").textContent = picked.name;
+      document.getElementById("menuTip").textContent =
+        `${picked.area} · ${picked.cat}${picked.memo ? ` — ${picked.memo}` : ""}`;
+      document.getElementById("quickActions").style.display = "flex";
+      document.getElementById("skipMenuBtn").style.display = "none";
+
+      setMapUrls(`경주 ${picked.area} ${picked.name}`);
     }
 
+    // 동네 칩 클릭
     document.getElementById("areaChips").addEventListener("click", (e) => {
       const btn = e.target.closest(".chip");
       if (!btn) return;
@@ -847,9 +695,13 @@
         document.getElementById("placeArea").value = selectedArea;
       }
       updateBadges();
-      pickRandomMenu();
+      if (lastMode === "menu" && currentMenu) {
+        const areaPrefix = selectedArea === "전체" ? "경주" : `경주 ${selectedArea}`;
+        setMapUrls(`${areaPrefix} ${currentMenu.search}`);
+      }
     });
 
+    // 종류 칩 클릭
     document.getElementById("catChips").addEventListener("click", (e) => {
       const btn = e.target.closest(".chip");
       if (!btn) return;
@@ -864,24 +716,31 @@
     });
 
     document.getElementById("pickBtn").addEventListener("click", pickRandomMenu);
-    document.getElementById("rerollBtn").addEventListener("click", pickRandomMenu);
+    document.getElementById("pickMineBtn").addEventListener("click", pickFromMyBook);
+
+    document.getElementById("rerollBtn").addEventListener("click", () => {
+      if (lastMode === "mine") {
+        pickFromMyBook();
+      } else {
+        pickRandomMenu();
+      }
+    });
 
     document.getElementById("skipMenuBtn").addEventListener("click", () => {
-      if (!currentPicked) return;
-      skippedIds.add(currentPicked.id);
+      if (!currentMenu) return;
+      skippedIds.add(currentMenu.id);
       pickRandomMenu();
     });
 
     document.getElementById("prefillLogBtn").addEventListener("click", () => {
-      if (!currentPicked) return;
       if (selectedArea !== "전체") {
         document.getElementById("placeArea").value = selectedArea;
       }
-      document.getElementById("placeCat").value = currentPicked.cat;
-      const nameInput = document.getElementById("placeName");
-      nameInput.value = "";
+      if (currentMenu) {
+        document.getElementById("placeCat").value = currentMenu.cat;
+      }
       document.getElementById("logSection").scrollIntoView({ behavior: "smooth" });
-      nameInput.focus();
+      document.getElementById("placeName").focus();
     });
 
     document.getElementById("scrollLogBtn").addEventListener("click", () => {
@@ -907,9 +766,6 @@
       document.getElementById("placeName").value = "";
       document.getElementById("placeMemo").value = "";
       renderPlaceList();
-      if (currentPicked) {
-        renderRecommendations(currentPicked);
-      }
     });
 
     function renderPlaceList() {
@@ -918,29 +774,32 @@
       document.getElementById("placeCount").textContent = `${list.length}곳 저장됨`;
 
       if (list.length === 0) {
-        container.innerHTML = `<div class="empty-msg">아직 저장된 식당이 없어요. 단골집 이름을 추가해 두면 해당 메뉴가 뽑힐 때 가장 먼저 보여드려요!</div>`;
+        container.innerHTML = `<div class="empty-msg">아직 저장된 식당이 없어요. 단골집을 한 곳씩 적어두면 '내 수첩에서 뽑기'로 바로 고를 수 있어요!</div>`;
         return;
       }
 
-      container.innerHTML = list.map(item => `
-        <div class="place-item">
-          <div>
-            <div class="place-meta">${item.area} · ${item.cat}</div>
-            <div class="place-title">${item.name}</div>
-            ${item.memo ? `<div class="place-memo">${item.memo}</div>` : ""}
+      container.innerHTML = list.map(item => {
+        const q = encodeURIComponent(`경주 ${item.area} ${item.name}`);
+        return `
+          <div class="place-item">
+            <div class="place-info">
+              <div class="place-meta">${item.area} · ${item.cat}</div>
+              <div class="place-title">${item.name}</div>
+              ${item.memo ? `<div class="place-memo">${item.memo}</div>` : ""}
+            </div>
+            <div class="place-actions">
+              <a class="place-map-link" href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener">지도</a>
+              <button type="button" class="del-btn" onclick="deletePlace(${item.id})">삭제</button>
+            </div>
           </div>
-          <button type="button" class="del-btn" onclick="deletePlace(${item.id})">삭제</button>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     window.deletePlace = function(id) {
       const updated = loadPlaces().filter(item => item.id !== id);
       savePlaces(updated);
       renderPlaceList();
-      if (currentPicked) {
-        renderRecommendations(currentPicked);
-      }
     };
 
     renderPlaceList();
