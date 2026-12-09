@@ -23,8 +23,8 @@
   .badges{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
   .b1{background:#fdece6;color:#b8492a;font-size:13px;padding:3px 11px;border-radius:99px}
   .b2{background:#e8f2eb;color:#437051;font-size:13px;padding:3px 11px;border-radius:99px}
-  .m-name{font-family:"Jua",sans-serif;font-size:29px;margin-bottom:6px}
-  .m-tip{font-size:14.5px;color:#5e5047;margin-bottom:16px}
+  .m-name{font-family:"Jua",sans-serif;font-size:29px;margin-bottom:6px;word-break:keep-all}
+  .m-tip{font-size:14.5px;color:#5e5047;margin-bottom:16px;word-break:keep-all}
   .rec{background:#fff;border:1px solid #edd8c0;border-radius:16px;padding:14px;margin-bottom:16px;text-align:left;display:none}
   .rec-t{font-family:"Jua",sans-serif;font-size:15.5px;color:#b8492a;margin-bottom:8px}
   .rec-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f9f1e8;padding:9px 11px;border-radius:12px;margin-bottom:6px}
@@ -36,8 +36,9 @@
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
   input,select{width:100%;border:1px solid #eedfd3;background:#fff;font-family:inherit;font-size:14px;padding:10px;border-radius:11px}
   .save{width:100%;border:0;background:#437051;color:#fff;font-family:"Jua",sans-serif;font-size:16px;padding:11px;border-radius:12px;cursor:pointer;margin-top:8px}
-  .item{display:flex;justify-content:space-between;align-items:center;background:#f9f1e8;border:1px solid #eedfd3;border-radius:13px;padding:11px 13px;margin-top:9px}
-  .del{border:0;background:none;color:#8c7b70;font-family:inherit;font-size:13px;cursor:pointer}
+  .item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f9f1e8;border:1px solid #eedfd3;border-radius:13px;padding:11px 13px;margin-top:9px}
+  .item-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+  .del{border:0;background:none;color:#8c7b70;font-family:inherit;font-size:13px;cursor:pointer;padding:4px 6px}
 </style>
 </head>
 <body>
@@ -53,169 +54,4 @@
       <button type="button" class="chip on" onclick="setArea(this,'전체')">전체</button>
       <button type="button" class="chip" onclick="setArea(this,'성건동')">성건동</button>
       <button type="button" class="chip" onclick="setArea(this,'황성동')">황성동</button>
-      <button type="button" class="chip" onclick="setArea(this,'용황동')">용황동</button>
-      <button type="button" class="chip" onclick="setArea(this,'동천동')">동천동</button>
-      <button type="button" class="chip" onclick="setArea(this,'용강동')">용강동</button>
-      <button type="button" class="chip" onclick="setArea(this,'충효동')">충효동</button>
-      <button type="button" class="chip" onclick="setArea(this,'석장동')">석장동</button>
-      <button type="button" class="chip" onclick="setArea(this,'금장')">금장</button>
-      <button type="button" class="chip" onclick="setArea(this,'현곡')">현곡</button>
-      <button type="button" class="chip" onclick="setArea(this,'시내(성동·노서)')">시내(성동·노서)</button>
-      <button type="button" class="chip" onclick="setArea(this,'황남·보문')">황남·보문</button>
-    </div>
-
-    <div class="label">🥢 오늘 끌리는 종류</div>
-    <div class="chips" id="cats">
-      <button type="button" class="chip cat on" onclick="setCat(this,'전체')">전체</button>
-      <button type="button" class="chip cat" onclick="setCat(this,'한식·백반')">한식·백반</button>
-      <button type="button" class="chip cat" onclick="setCat(this,'국물·찌개')">국물·찌개</button>
-      <button type="button" class="chip cat" onclick="setCat(this,'면·분식')">면·분식</button>
-      <button type="button" class="chip cat" onclick="setCat(this,'가벼운 식사')">가벼운 식사</button>
-      <button type="button" class="chip cat" onclick="setCat(this,'돈까스·양식')">돈까스·양식</button>
-    </div>
-  </div>
-
-  <div class="res">
-    <div class="badges">
-      <span class="b1" id="bArea">📍 경주 전체</span>
-      <span class="b2" id="bCat">🥢 전체 메뉴</span>
-    </div>
-    <div class="m-name" id="mName">버튼을 눌러 골라보세요!</div>
-    <div class="m-tip" id="mTip">동네와 메뉴 종류를 고른 뒤 아래 주황색 버튼을 눌러주세요.</div>
-
-    <div class="rec" id="recBox">
-      <div class="rec-t" id="recTitle">🏆 추천 식당</div>
-      <div id="recList"></div>
-    </div>
-
-    <button type="button" class="pick" onclick="pickMenu()">🎲 오늘 점심 메뉴 + 식당 뽑기</button>
-    <div class="subs">
-      <a class="sub" id="mapBtn" href="https://map.naver.com/p/search/경주%20점심%20맛집" target="_blank">🗺️ 네이버 지도 리뷰순 검색</a>
-      <button type="button" class="sub" onclick="toLog()">✍️ 내 수첩에 기록</button>
-    </div>
-  </div>
-
-  <div class="card" id="log">
-    <div class="label">📒 내가 다녀온 경주 식당 기록장 (저장하면 해당 동네 1순위로 떠요!)</div>
-    <div class="grid">
-      <select id="pArea">
-        <option>성건동</option><option>황성동</option><option>용황동</option><option>동천동</option>
-        <option>용강동</option><option>충효동</option><option>석장동</option><option>금장</option>
-        <option>현곡</option><option>시내(성동·노서)</option><option>황남·보문</option>
-      </select>
-      <select id="pCat">
-        <option>한식·백반</option><option>국물·찌개</option><option>면·분식</option>
-        <option>가벼운 식사</option><option>돈까스·양식</option>
-      </select>
-    </div>
-    <div class="grid">
-      <input id="pName" placeholder="식당 이름 (예: 현곡 칼국수)">
-      <input id="pMenu" placeholder="대표 메뉴 (예: 들깨칼국수)">
-    </div>
-    <input id="pMemo" placeholder="한 줄 메모 (예: 주차 편함, 반찬 깔끔함)">
-    <button type="button" class="save" onclick="addPlace()">+ 내 식당 수첩에 저장하기</button>
-    <div id="pList"></div>
-  </div>
-</div>
-
-<script>
-var area = "전체";
-var cat = "전체";
-var last = "";
-
-var MENUS = [
-  {c:"한식·백반",m:"쌈밥 정식",t:"신선한 쌈 채소와 제육·불고기 한 상",k:"쌈밥",s:[{n:"정록쌈밥",a:"황남·보문",d:"대릉원 인근 쌈밥"},{n:"경주단골식당",a:"충효동",d:"숯불 불고기 쌈밥"}]},
-  {c:"한식·백반",m:"한식 백반 · 정식",t:"정갈한 반찬과 따뜻한 집밥 스타일",k:"한식 정식",s:[{n:"정담",a:"충효동",d:"정담정식·돌솥밥"},{n:"보문뜰",a:"황남·보문",d:"한정식 한 상"}]},
-  {c:"한식·백반",m:"육회비빔밥 · 돌솥비빔밥",t:"고소하고 든든한 경주 대표 한 그릇",k:"비빔밥",s:[{n:"함양집",a:"황남·보문",d:"육회비빔밥·한우물회"},{n:"정담",a:"충효동",d:"육회비빔밥·돌솥밥"}]},
-  {c:"한식·백반",m:"제육볶음 · 불고기 백반",t:"매콤달콤 불고기에 따뜻한 국과 반찬",k:"제육볶음 백반",s:[{n:"경주단골식당",a:"충효동",d:"오징어·돼지불고기"}]},
-  {c:"국물·찌개",m:"돼지국밥 · 한우곰탕",t:"진하고 뜨끈한 사골 국물로 든든하게",k:"국밥",s:[{n:"이가국밥",a:"황성동",d:"돼지국밥·한우곰탕"},{n:"경주단골식당",a:"충효동",d:"돼지국밥·순대국밥"}]},
-  {c:"국물·찌개",m:"순두부찌개",t:"보글보글 몽글한 순두부와 고소한 반찬",k:"순두부찌개",s:[{n:"팔조리맷돌순두부",a:"충효동",d:"맷돌순두부 전문"}]},
-  {c:"국물·찌개",m:"한우국밥 · 육개장",t:"얼큰하고 진한 국물로 오후 기운 충전",k:"한우국밥 육개장",s:[{n:"중앙시장 한우국밥 골목",a:"시내(성동·노서)",d:"한우국밥 노포 골목"},{n:"정담",a:"충효동",d:"한우육개장"}]},
-  {c:"국물·찌개",m:"김치찌개 · 된장찌개 백반",t:"매일 먹어도 질리지 않는 집밥 찌개",k:"김치찌개 된장찌개",s:[]},
-  {c:"면·분식",m:"손칼국수 · 들깨칼국수",t:"쫄깃한 면발과 구수한 국물이 당기는 날",k:"칼국수",s:[{n:"기영이네손칼국수",a:"충효동",d:"손칼국수·고기만두"}]},
-  {c:"면·분식",m:"잔치국수 · 김밥",t:"부담 없이 가볍고 알찬 면·김밥 한 끼",k:"국수 김밥",s:[{n:"교리김밥",a:"황남·보문",d:"달걀지단 김밥·국수"},{n:"아화전통국수",a:"시내(성동·노서)",d:"잔치국수·파전"}]},
-  {c:"면·분식",m:"메밀소바 · 냉면",t:"깔끔한 육수에 시원·담백하게 즐기는 면",k:"소바 냉면",s:[{n:"선도소바",a:"충효동",d:"메밀소바·돈까스"}]},
-  {c:"면·분식",m:"떡볶이 · 라볶이 분식",t:"매콤달콤하게 기분 전환하는 분식 점심",k:"분식 떡볶이",s:[{n:"허밍",a:"충효동",d:"송화도서관 앞 분식"}]},
-  {c:"가벼운 식사",m:"샌드위치 · 브런치 · 스프",t:"식곤증 없이 오후가 가벼워지는 한 끼",k:"브런치 샌드위치",s:[{n:"로만티시",a:"충효동",d:"브런치·카페"}]},
-  {c:"가벼운 식사",m:"포케 · 샐러드볼",t:"신선한 채소와 단백질을 가볍게 채우기",k:"포케 샐러드",s:[]},
-  {c:"가벼운 식사",m:"전복죽 · 소고기야채죽",t:"속을 따뜻하고 편안하게 달래고 싶은 날",k:"죽 전문점",s:[]},
-  {c:"돈까스·양식",m:"돈까스 · 치즈돈까스",t:"바삭한 튀김옷에 소바나 우동을 곁들인 조합",k:"돈까스",s:[{n:"선도소바",a:"충효동",d:"소바·돈까스 세트"},{n:"허밍",a:"충효동",d:"치즈돈까스·분식"}]},
-  {c:"돈까스·양식",m:"파스타 · 리조또",t:"분위기와 맛을 함께 챙기는 양식 점심",k:"파스타",s:[]}
-];
-
-function makeUrl(q) {
-  return "https://map.naver.com/p/search/" + encodeURIComponent(q);
-}
-
-function getList() {
-  try {
-    return JSON.parse(localStorage.getItem("gj_places") || "[]");
-  } catch (e) {
-    return [];
-  }
-}
-
-function setArea(el, v) {
-  var btns = document.querySelectorAll("#areas .chip");
-  for (var i = 0; i < btns.length; i++) {
-    btns[i].classList.remove("on");
-  }
-  el.classList.add("on");
-  area = v;
-  document.getElementById("bArea").textContent = (v === "전체") ? "📍 경주 전체" : ("📍 경주 " + v);
-  if (v !== "전체") {
-    document.getElementById("pArea").value = v;
-  }
-  document.getElementById("mapBtn").href = makeUrl(((v === "전체") ? "경주" : ("경주 " + v)) + " " + (last || "점심 맛집"));
-}
-
-function setCat(el, v) {
-  var btns = document.querySelectorAll("#cats .chip");
-  for (var i = 0; i < btns.length; i++) {
-    btns[i].classList.remove("on");
-  }
-  el.classList.add("on");
-  cat = v;
-  document.getElementById("bCat").textContent = (v === "전체") ? "🥢 전체 메뉴" : ("🥢 " + v);
-  if (v !== "전체") {
-    document.getElementById("pCat").value = v;
-  }
-}
-
-function pickMenu() {
-  var pool = [];
-  for (var i = 0; i < MENUS.length; i++) {
-    if (cat === "전체" || MENUS[i].c === cat) {
-      pool.push(MENUS[i]);
-    }
-  }
-  var pick = pool[Math.floor(Math.random() * pool.length)];
-  if (pool.length > 1 && pick.m === last) {
-    var others = [];
-    for (var j = 0; j < pool.length; j++) {
-      if (pool[j].m !== last) others.push(pool[j]);
-    }
-    pick = others[Math.floor(Math.random() * others.length)];
-  }
-  last = pick.m;
-
-  document.getElementById("mName").textContent = pick.m;
-  document.getElementById("mTip").textContent = pick.t;
-  document.getElementById("bCat").textContent = "🥢 " + pick.c;
-
-  var aLabel = (area === "전체") ? "경주 전체" : ("경주 " + area);
-  document.getElementById("mapBtn").href = makeUrl(aLabel + " " + pick.k + " 맛집");
-  document.getElementById("recTitle").textContent = "🏆 " + aLabel + " · " + pick.m + " 추천 식당";
-
-  var saved = getList();
-  var html = "";
-
-  for (var k = 0; k < saved.length; k++) {
-    var p = saved[k];
-    if ((area === "전체" || p.a === area) && (cat === "전체" || p.c === pick.c)) {
-      html += '<div class="rec-row"><div><b>⭐ ' + p.n + ' (내 수첩)</b><br><small>' + p.a + ' · ' + p.m + '</small></div><a class="rec-btn" href="' + makeUrl("경주 " + p.a + " " + p.n) + '" target="_blank">지도·리뷰</a></div>';
-    }
-  }
-
-  for (var s = 0; s < pick.s.length; s++) {
-    var shop =
+      <button type="button" class="chip" onclick="setArea(this,'용황동')">용황동</
