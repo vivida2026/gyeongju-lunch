@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>오늘 점심 뭐 묵지? </title>
+  <title>오늘 점심 뭐 묵지?</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
@@ -119,7 +119,7 @@
     <header>
       <div>
         <div class="eyebrow">GYEONGJU LUNCH PICKER</div>
-        <h1>🍚 오늘 점심 뭐 먹지?</h1>
+        <h1>🍚 오늘 점심 뭐 묵지?</h1>
       </div>
       <button type="button" class="log-open-btn" id="scrollLogBtn">📒 내 식당 수첩</button>
     </header>
@@ -162,8 +162,8 @@
 
       <div class="rec-box" id="recBox" style="display:none;">
         <div class="rec-head">
-          <span class="rec-title" id="recBoxTitle">🏆 이 메뉴 경주 추천 식당</span>
-          <span class="rec-note">지도에서 '리뷰 많은 순' 정렬 가능</span>
+          <span class="rec-title" id="recBoxTitle">🏆 선택한 동네 추천 식당</span>
+          <span class="rec-note">선택한 동네만 정확히 표시됩니다</span>
         </div>
         <div id="recList"></div>
       </div>
@@ -177,7 +177,7 @@
     </section>
 
     <section class="card" id="logSection">
-      <div class="section-label">📒 내가 다녀온 경주 식당 기록장 (저장하면 추천 1순위로 먼저 떠요!)</div>
+      <div class="section-label">📒 내가 다녀온 경주 식당 기록장 (저장하면 해당 동네 1순위로 떠요!)</div>
       <div class="form-grid">
         <select class="select-field" id="placeArea">
           <option value="성건동">성건동</option>
@@ -221,161 +221,4 @@
       { cat: "한식·백반", menu: "제육볶음 · 불고기 백반", tip: "매콤달콤한 불고기에 따뜻한 국과 반찬이 어우러지는 메뉴", keyword: "제육볶음 백반", shops: [{ name: "경주단골식당", area: "충효동", note: "오징어불고기·돼지불고기 인기" }] },
       { cat: "한식·백반", menu: "생선구이 정식", tip: "노릇하게 구운 생선과 깔끔한 밑반찬 조합", keyword: "생선구이 정식", shops: [{ name: "경주꽃게장", area: "충효동", note: "고등어구이·보리굴비 정식 구성" }] },
       { cat: "국물·찌개", menu: "돼지국밥 · 한우곰탕", tip: "진하고 뜨끈한 사골 국물로 속부터 든든하게 채우는 한 끼", keyword: "국밥", shops: [{ name: "이가국밥", area: "황성동", note: "돼지국밥·순대국밥·한우곰탕" }, { name: "경주단골식당", area: "충효동", note: "돼지국밥·순대국밥" }] },
-      { cat: "국물·찌개", menu: "순두부찌개", tip: "보글보글 몽글한 순두부에 고소한 반찬을 곁들이는 메뉴", keyword: "순두부찌개", shops: [{ name: "팔조리맷돌순두부", area: "충효동", note: "맷돌순두부 전문" }] },
-      { cat: "국물·찌개", menu: "한우국밥 · 육개장", tip: "얼큰하고 진한 국물로 오후 기운까지 채우는 메뉴", keyword: "한우국밥 육개장", shops: [{ name: "경주 중앙시장 한우국밥 골목", area: "시내(성동·노서)", note: "한우국밥·섞어국밥 노포 골목" }, { name: "정담", area: "충효동", note: "한우육개장" }] },
-      { cat: "국물·찌개", menu: "김치찌개 · 된장찌개 백반", tip: "매일 먹어도 질리지 않는 구수하고 칼칼한 집밥 찌개", keyword: "김치찌개 된장찌개", shops: [] },
-      { cat: "면·분식", menu: "손칼국수 · 들깨칼국수", tip: "쫄깃한 면발과 구수한 국물이 당기는 날의 베스트 선택", keyword: "칼국수", shops: [{ name: "기영이네손칼국수", area: "충효동", note: "손칼국수·고기만두 인기" }] },
-      { cat: "면·분식", menu: "잔치국수 · 김밥", tip: "부담 없이 가볍지만 알차게 배부른 경주식 면·김밥 한 끼", keyword: "국수 김밥", shops: [{ name: "교리김밥", area: "황남·보문", note: "달걀지단 김밥·잔치국수" }, { name: "아화전통국수", area: "시내(성동·노서)", note: "잔치국수·파전 조합" }] },
-      { cat: "면·분식", menu: "메밀소바 · 냉면", tip: "깔끔한 육수에 시원하거나 담백하게 즐기는 면 요리", keyword: "소바 냉면", shops: [{ name: "선도소바", area: "충효동", note: "메밀소바·돈까스 세트" }] },
-      { cat: "면·분식", menu: "떡볶이 · 라볶이 분식 세트", tip: "가볍고 매콤달콤하게 기분 전환하는 분식 점심", keyword: "분식 떡볶이", shops: [{ name: "허밍", area: "충효동", note: "송화도서관 앞 라볶이·돈까스·알밥" }] },
-      { cat: "가벼운 식사", menu: "샌드위치 · 브런치 · 스프", tip: "식곤증 없이 오후가 가벼워지는 산뜻한 한 끼", keyword: "브런치 샌드위치", shops: [{ name: "로만티시", area: "충효동", note: "브런치·카페 메뉴" }] },
-      { cat: "가벼운 식사", menu: "포케 · 샐러드볼", tip: "신선한 채소와 단백질을 가볍게 채우는 건강한 점심", keyword: "포케 샐러드", shops: [] },
-      { cat: "가벼운 식사", menu: "전복죽 · 소고기야채죽", tip: "속을 따뜻하고 편안하게 달래주고 싶은 날", keyword: "죽 전문점", shops: [] },
-      { cat: "돈까스·양식", menu: "돈까스 · 치즈돈까스 세트", tip: "바삭한 튀김옷에 소바나 우동을 곁들이는 든든한 조합", keyword: "돈까스", shops: [{ name: "선도소바", area: "충효동", note: "소바·돈까스 세트" }, { name: "허밍", area: "충효동", note: "치즈돈까스·분식" }] },
-      { cat: "돈까스·양식", menu: "파스타 · 리조또", tip: "기분 전환이 필요한 날 분위기와 맛을 함께 챙기는 메뉴", keyword: "파스타", shops: [] }
-    ];
-
-    let selectedArea = "전체";
-    let selectedCat = "전체";
-    let lastPickedMenu = "";
-
-    function getSavedPlaces() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; }
-    }
-    function setSavedPlaces(list) { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
-    function makeNaverSearchUrl(queryText) { return `https://map.naver.com/p/search/${encodeURIComponent(queryText)}`; }
-    function updateMainMapLink(area, keywordText) {
-      const areaQuery = area === "전체" ? "경주" : `경주 ${area}`;
-      document.getElementById("naverMapLink").href = makeNaverSearchUrl(`${areaQuery} ${keywordText || "점심 맛집"}`);
-    }
-
-    function renderRecommendedShops(chosen) {
-      const recBox = document.getElementById("recBox");
-      const recList = document.getElementById("recList");
-      const areaLabel = selectedArea === "전체" ? "경주" : `경주 ${selectedArea}`;
-      document.getElementById("recBoxTitle").textContent = `🏆 ${areaLabel} · '${chosen.menu}' 추천 식당`;
-
-      const saved = getSavedPlaces();
-      const myMatched = saved
-        .filter(p => (selectedArea === "전체" || p.area === selectedArea) && p.cat === chosen.cat)
-        .map(p => ({ name: `⭐ ${p.name} (내 수첩)`, sub: `${p.area} · ${p.menu}${p.memo ? " · " + p.memo : ""}`, searchQuery: `경주 ${p.area} ${p.name}` }));
-
-      const allBuiltin = chosen.shops || [];
-      const areaBuiltin = selectedArea === "전체" ? allBuiltin : allBuiltin.filter(s => s.area === selectedArea);
-      const finalBuiltin = (areaBuiltin.length > 0 ? areaBuiltin : allBuiltin).map(s => ({ name: s.name, sub: `${s.area} · ${s.note}`, searchQuery: `경주 ${s.name}` }));
-      const combined = [...myMatched, ...finalBuiltin].slice(0, 3);
-
-      recList.innerHTML = "";
-      combined.forEach(shop => {
-        const row = document.createElement("div");
-        row.className = "rec-item";
-        row.innerHTML = `<div><div class="rec-shop-name">${shop.name}</div><div class="rec-shop-sub">${shop.sub}</div></div><a class="rec-map-btn" href="${makeNaverSearchUrl(shop.searchQuery)}" target="_blank" rel="noopener">지도·리뷰</a>`;
-        recList.appendChild(row);
-      });
-
-      const liveRow = document.createElement("div");
-      liveRow.className = "rec-item";
-      liveRow.style.background = "#fff8ef";
-      liveRow.innerHTML = `<div><div class="rec-shop-name">🔎 ${areaLabel} '${chosen.keyword}' 전체 식당 보기</div><div class="rec-shop-sub">네이버 지도에서 [리뷰 많은 순] 눌러 실시간 순위 확인</div></div><a class="rec-map-btn" href="${makeNaverSearchUrl(`${areaLabel} ${chosen.keyword} 맛집`)}" target="_blank" rel="noopener">리뷰순 열기</a>`;
-      recList.appendChild(liveRow);
-      recBox.style.display = "block";
-    }
-
-    function pickRandomLunch() {
-      const pool = DEFAULT_MENUS.filter(m => selectedCat === "전체" || m.cat === selectedCat);
-      if (!pool.length) return;
-      let chosen = pool[Math.floor(Math.random() * pool.length)];
-      if (pool.length > 1 && chosen.menu === lastPickedMenu) {
-        const others = pool.filter(item => item.menu !== lastPickedMenu);
-        chosen = others[Math.floor(Math.random() * others.length)];
-      }
-      lastPickedMenu = chosen.menu;
-
-      const menuEl = document.getElementById("resMenu");
-      const tipEl = document.getElementById("resTip");
-      document.getElementById("resArea").textContent = selectedArea === "전체" ? "📍 경주 전체" : `📍 경주 ${selectedArea}`;
-      document.getElementById("resCat").textContent = `🥢 ${chosen.cat}`;
-
-      let count = 0;
-      const timer = setInterval(() => {
-        const temp = pool[Math.floor(Math.random() * pool.length)];
-        menuEl.textContent = temp.menu;
-        count += 1;
-        if (count >= 7) {
-          clearInterval(timer);
-          menuEl.textContent = chosen.menu;
-          tipEl.textContent = chosen.tip;
-          updateMainMapLink(selectedArea, chosen.keyword);
-          renderRecommendedShops(chosen);
-        }
-      }, 55);
-    }
-
-    function renderPlaces() {
-      const listEl = document.getElementById("placeList");
-      const saved = getSavedPlaces();
-      if (!saved.length) {
-        listEl.innerHTML = '<div class="empty-msg">아직 저장된 식당이 없습니다. 맛있었던 경주 식당을 적어두면 추천 1순위로 뜹니다!</div>';
-        return;
-      }
-      listEl.innerHTML = "";
-      saved.forEach((p, idx) => {
-        const item = document.createElement("div");
-        item.className = "place-item";
-        item.innerHTML = `<div><div class="place-meta">📍 ${p.area} · ${p.cat}</div><div class="place-title">${p.name} — ${p.menu}</div>${p.memo ? `<div class="place-memo">${p.memo}</div>` : ""}</div><button type="button" class="del-btn">삭제</button>`;
-        item.querySelector(".del-btn").addEventListener("click", () => {
-          setSavedPlaces(getSavedPlaces().filter((_, i) => i !== idx));
-          renderPlaces();
-        });
-        listEl.appendChild(item);
-      });
-    }
-
-    document.querySelectorAll("#areaChips .chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#areaChips .chip").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedArea = btn.dataset.area;
-        document.getElementById("resArea").textContent = selectedArea === "전체" ? "📍 경주 전체" : `📍 경주 ${selectedArea}`;
-        if (selectedArea !== "전체") document.getElementById("placeArea").value = selectedArea;
-        updateMainMapLink(selectedArea, lastPickedMenu);
-      });
-    });
-
-    document.querySelectorAll("#catChips .chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#catChips .chip").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedCat = btn.dataset.cat;
-        document.getElementById("resCat").textContent = selectedCat === "전체" ? "🥢 전체 메뉴" : `🥢 ${selectedCat}`;
-        if (selectedCat !== "전체") document.getElementById("placeCat").value = selectedCat;
-      });
-    });
-
-    document.getElementById("pickBtn").addEventListener("click", pickRandomLunch);
-    document.getElementById("scrollLogBtn").addEventListener("click", () => document.getElementById("logSection").scrollIntoView({ behavior: "smooth" }));
-    document.getElementById("quickAddMenuBtn").addEventListener("click", () => {
-      if (lastPickedMenu) document.getElementById("placeMenu").value = lastPickedMenu;
-      document.getElementById("logSection").scrollIntoView({ behavior: "smooth" });
-      document.getElementById("placeName").focus();
-    });
-    document.getElementById("savePlaceBtn").addEventListener("click", () => {
-      const area = document.getElementById("placeArea").value;
-      const cat = document.getElementById("placeCat").value;
-      const name = document.getElementById("placeName").value.trim();
-      const menu = document.getElementById("placeMenu").value.trim();
-      const memo = document.getElementById("placeMemo").value.trim();
-      if (!name || !menu) { alert("식당 이름과 대표 메뉴를 입력해 주세요!"); return; }
-      const saved = getSavedPlaces();
-      saved.unshift({ area, cat, name, menu, memo });
-      setSavedPlaces(saved);
-      document.getElementById("placeName").value = "";
-      document.getElementById("placeMenu").value = "";
-      document.getElementById("placeMemo").value = "";
-      renderPlaces();
-    });
-
-    renderPlaces();
-  </script>
-</body>
-</html>
+      { cat: "국물·찌개", menu: "순두부찌개", tip: "보글보글 몽글한 순두부에 고소한 반찬을 곁들이는 메뉴", keyword: "순두부찌개", shops:
