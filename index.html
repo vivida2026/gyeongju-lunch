@@ -482,4 +482,630 @@
         <button type="button" class="chip" data-area="충효동">충효동</button>
         <button type="button" class="chip" data-area="석장동">석장동</button>
         <button type="button" class="chip" data-area="금장">금장</button>
-        <button type="button" class="chip" data-area="현곡">현곡</
+        <button type="button" class="chip" data-area="현곡">현곡</button>
+        <button type="button" class="chip" data-area="시내(성동·노서)">시내(성동·노서)</button>
+        <button type="button" class="chip" data-area="황남·보문">황남·보문</button>
+      </div>
+
+      <div class="section-label">
+        <span class="section-label-left">
+          <svg class="icon"><use href="#ico-utensils"/></svg>
+          <span>오늘 끌리는 종류</span>
+        </span>
+      </div>
+      <div class="chip-group" id="catChips">
+        <button type="button" class="chip cat active" data-cat="전체">전체</button>
+        <button type="button" class="chip cat" data-cat="한식·백반">한식·백반</button>
+        <button type="button" class="chip cat" data-cat="국밥·찌개">국밥·찌개</button>
+        <button type="button" class="chip cat" data-cat="면·분식">면·분식</button>
+        <button type="button" class="chip cat" data-cat="중식·일식">중식·일식</button>
+        <button type="button" class="chip cat" data-cat="가벼운식사">가벼운식사</button>
+      </div>
+    </section>
+
+    <section class="result-card">
+      <div class="result-badges">
+        <span class="badge-area" id="badgeArea">
+          <svg class="icon"><use href="#ico-pin"/></svg>
+          <span>경주 전체</span>
+        </span>
+        <span class="badge-cat" id="badgeCat">
+          <svg class="icon"><use href="#ico-utensils"/></svg>
+          <span>전체 메뉴</span>
+        </span>
+      </div>
+
+      <div class="menu-name" id="menuName">버튼을 눌러 점심을 골라보세요!</div>
+      <div class="menu-tip" id="menuTip">동네를 누르면 추천 메뉴와 딱 맞는 식당이 함께 나옵니다</div>
+
+      <div class="quick-actions" id="quickActions" style="display:none;">
+        <button type="button" class="mini-btn" id="rerollBtn">
+          <svg class="icon"><use href="#ico-refresh"/></svg>
+          <span>다른 메뉴 보기</span>
+        </button>
+        <button type="button" class="mini-btn" id="skipMenuBtn">
+          <svg class="icon"><use href="#ico-skip"/></svg>
+          <span>이 메뉴 패스</span>
+        </button>
+        <button type="button" class="mini-btn" id="prefillLogBtn">
+          <svg class="icon"><use href="#ico-bookmark"/></svg>
+          <span>수첩에 적기</span>
+        </button>
+      </div>
+
+      <div class="rec-box" id="recBox" style="display:none;">
+        <div class="rec-head">
+          <span class="rec-title" id="recTitle">
+            <svg class="icon"><use href="#ico-store"/></svg>
+            <span>이 메뉴 어울리는 식당</span>
+          </span>
+          <span class="rec-note" id="recNote">메뉴에 맞춰 자동 변경</span>
+        </div>
+        <div id="recList"></div>
+      </div>
+
+      <button type="button" class="pick-btn" id="pickBtn">
+        <svg class="icon"><use href="#ico-dice"/></svg>
+        <span>오늘 점심 골라줘!</span>
+      </button>
+
+      <div class="sub-actions">
+        <a href="https://map.naver.com" target="_blank" rel="noopener" class="sub-btn" id="naverMapBtn">
+          <svg class="icon"><use href="#ico-map"/></svg>
+          <span>네이버지도 검색</span>
+        </a>
+        <a href="https://map.kakao.com" target="_blank" rel="noopener" class="sub-btn" id="kakaoMapBtn">
+          <svg class="icon"><use href="#ico-pin"/></svg>
+          <span>카카오맵 검색</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card" id="logSection">
+      <div class="section-label">
+        <span class="section-label-left">
+          <svg class="icon"><use href="#ico-book"/></svg>
+          <span>내 경주 식당 수첩 (직접 저장)</span>
+        </span>
+        <span class="section-sub" id="placeCount">0곳 저장됨</span>
+      </div>
+      <div class="form-grid">
+        <select class="select-field" id="placeArea">
+          <option value="성건동">성건동</option>
+          <option value="황성동">황성동</option>
+          <option value="용황동">용황동</option>
+          <option value="동천동">동천동</option>
+          <option value="용강동">용강동</option>
+          <option value="충효동">충효동</option>
+          <option value="석장동">석장동</option>
+          <option value="금장">금장</option>
+          <option value="현곡">현곡</option>
+          <option value="시내(성동·노서)">시내(성동·노서)</option>
+          <option value="황남·보문">황남·보문</option>
+        </select>
+        <select class="select-field" id="placeCat">
+          <option value="한식·백반">한식·백반</option>
+          <option value="국밥·찌개">국밥·찌개</option>
+          <option value="면·분식">면·분식</option>
+          <option value="중식·일식">중식·일식</option>
+          <option value="가벼운식사">가벼운식사</option>
+        </select>
+      </div>
+      <div class="full-row">
+        <input type="text" class="input-field" id="placeName" placeholder="식당 이름 (예: 황성동 할매국밥)" />
+      </div>
+      <div class="full-row">
+        <input type="text" class="input-field" id="placeMemo" placeholder="한줄 메모 (예: 수육백반 깔끔함, 주차 편함)" />
+      </div>
+      <button type="button" class="save-place-btn" id="savePlaceBtn">+ 내 식당 수첩에 저장하기</button>
+
+      <div id="placeList"></div>
+    </section>
+  </div>
+
+  <script>
+    const MENUS = [
+      { id: "m1", name: "돼지국밥 · 순대국밥", cat: "국밥·찌개", search: "국밥", tip: "뜨끈한 국물에 부추 듬뿍 넣어 든든하게 한 끼!" },
+      { id: "m2", name: "김치찌개 · 제육볶음 정식", cat: "국밥·찌개", search: "김치찌개", tip: "실패 없는 직장인 점심의 정석 조합" },
+      { id: "m3", name: "순두부찌개 · 돌솥밥", cat: "국밥·찌개", search: "순두부찌개", tip: "보글보글 끓는 찌개에 누룽지까지 완벽" },
+      { id: "m4", name: "소고기국밥 · 육개장", cat: "국밥·찌개", search: "소고기국밥", tip: "얼큰하고 깊은 국물로 오후 기운 충전" },
+      { id: "m5", name: "생선구이 백반", cat: "한식·백반", search: "생선구이", tip: "노릇하게 구운 고등어·갈치에 집밥 느낌 반찬" },
+      { id: "m6", name: "쌈밥 정식 · 불고기 백반", cat: "한식·백반", search: "쌈밥", tip: "신선한 쌈 채소와 고기로 건강하고 푸짐하게" },
+      { id: "m7", name: "비빔밥 · 돌솥비빔밥", cat: "한식·백반", search: "비빔밥", tip: "나물 듬뿍 넣고 고추장에 쓱쓱 비벼 먹기" },
+      { id: "m8", name: "보리밥 정식 · 된장찌개", cat: "한식·백반", search: "보리밥", tip: "속 편하고 구수한 한 상 차림" },
+      { id: "m9", name: "칼국수 · 수제비", cat: "면·분식", search: "칼국수", tip: "따뜻하고 시원한 멸치·바지락 육수 한 그릇" },
+      { id: "m10", name: "잔치국수 · 비빔국수 + 김밥", cat: "면·분식", search: "국수", tip: "부담 없이 빠르고 맛있게 즐기는 분식 조합" },
+      { id: "m11", name: "밀면 · 냉면", cat: "면·분식", search: "밀면", tip: "입맛 없을 때 새콤달콤 시원하게 입맛 돋우기" },
+      { id: "m12", name: "짬뽕 · 짜장면 · 탕수육", cat: "중식·일식", search: "중식", tip: "불향 가득한 면 요리가 당기는 날" },
+      { id: "m13", name: "돈까스 · 모밀소바", cat: "중식·일식", search: "돈까스", tip: "바삭한 등심 돈까스에 깔끔한 장국 곁들이기" },
+      { id: "m14", name: "초밥 · 회덮밥 · 우동", cat: "중식·일식", search: "초밥", tip: "깔끔하고 정갈하게 즐기는 일식 한 끼" },
+      { id: "m15", name: "샌드위치 · 샐러드 · 커피", cat: "가벼운식사", search: "샌드위치", tip: "점심시간 여유롭게 산책하며 가볍게 먹기" },
+      { id: "m16", name: "토스트 · 브런치 플레이트", cat: "가벼운식사", search: "브런치", tip: "기분 전환이 필요할 때 카페식 점심" }
+    ];
+
+    // 동네 + 메뉴 종류별 매칭 식당 데이터 (메뉴가 바뀌면 식당도 함께 변경됨)
+    const AREA_SPOTS = {
+      "성건동": {
+        "한식·백반": [
+          { name: "동국대 정문 백반·정식 골목", memo: "집밥 스타일 반찬에 푸짐한 한식 정식" },
+          { name: "성건동 생선구이·쌈밥 식당가", memo: "점심 특선으로 가성비 좋게 즐기는 한상" }
+        ],
+        "국밥·찌개": [
+          { name: "성건동 돼지국밥·순대국밥 전문점", memo: "진한 육수에 수육백반까지 든든한 한 끼" },
+          { name: "성건동 김치찌개·두루치기 식당", memo: "공기밥 무한 또는 돌솥밥 곁들이기 좋은 곳" }
+        ],
+        "면·분식": [
+          { name: "동국대 앞 칼국수·수제비 골목", memo: "바지락·들깨 칼국수 등 면 요리 선택 다양" },
+          { name: "성건동 김밥·분식·비빔국수", memo: "빠르고 부담 없이 한 끼 해결하기 좋음" }
+        ],
+        "중식·일식": [
+          { name: "성건동 수타짜장·짬뽕 중식당", memo: "불향 가득한 짬뽕과 미니 탕수육 인기" },
+          { name: "동국대 주변 수제 돈까스·덮밥", memo: "바삭한 등심까스와 우동·모밀 세트" }
+        ],
+        "가벼운식사": [
+          { name: "성건동·북천변 베이커리 카페", memo: "샌드위치·샐러드와 커피로 산뜻한 점심" }
+        ]
+      },
+      "황성동": {
+        "한식·백반": [
+          { name: "황성동 한정식·보리밥 정식 골목", memo: "나물·된장찌개·제육까지 정갈한 한 상" },
+          { name: "유림로 생선구이·돌솥밥 백반", memo: "고등어·갈치구이에 누룽지까지 깔끔함" }
+        ],
+        "국밥·찌개": [
+          { name: "황성동 전통 돼지국밥·소고기국밥", memo: "점심시간 직장인 단골 많은 국밥집" },
+          { name: "황성공원 인근 순두부·김치찌개", memo: "보글보글 뚝배기 찌개로 속도 편하고 든든" }
+        ],
+        "면·분식": [
+          { name: "황성동 손칼국수·밀면 전문점", memo: "쫄깃한 면발에 계절 따라 온면·냉면 선택" },
+          { name: "황성동 잔치국수·김밥 분식집", memo: "가볍고 빠르게 먹기 좋은 동네 분식" }
+        ],
+        "중식·일식": [
+          { name: "황성동 해물짬뽕·간짜장 중식당", memo: "점심 런치세트 구성이 알찬 중식집" },
+          { name: "황성동 일식 돈까스·초밥 전문점", memo: "깔끔한 분위기에서 정식 메뉴 즐기기 좋음" }
+        ],
+        "가벼운식사": [
+          { name: "황성공원 산책길 브런치·샌드위치", memo: "식사 후 공원 산책까지 이어지는 코스" }
+        ]
+      },
+      "용황동": {
+        "한식·백반": [
+          { name: "용황지구 쌈밥·불고기 백반 전문점", memo: "깔끔한 매장과 주차 편리한 한식당" },
+          { name: "용황동 돌솥비빔밥·된장찌개 정식", memo: "정갈한 반찬과 건강한 한식 한 끼" }
+        ],
+        "국밥·찌개": [
+          { name: "용황동 얼큰 소고기국밥·육개장", memo: "깊고 진한 국물로 해장·점심 모두 인기" },
+          { name: "용황지구 해물순두부·찌개 전문점", memo: "솥밥과 함께 나오는 뜨끈한 찌개 한 상" }
+        ],
+        "면·분식": [
+          { name: "용황동 바지락칼국수·파전 식당", memo: "시원한 국물에 겉절이 김치가 맛있는 곳" },
+          { name: "용황지구 프리미엄 김밥·국수", memo: "깔끔하게 포장·매장 식사 모두 편리" }
+        ],
+        "중식·일식": [
+          { name: "용황동 중화요리·짬뽕 전문점", memo: "가족·직장인 모두 편한 넓은 홀 중식당" },
+          { name: "용황지구 경양식·일식 돈까스", memo: "두툼한 수제 돈까스와 모밀소바 인기" }
+        ],
+        "가벼운식사": [
+          { name: "용황지구 브런치·샐러드 카페", memo: "파니니·샌드위치와 아메리카노 한 잔" }
+        ]
+      },
+      "동천동": {
+        "한식·백반": [
+          { name: "경주시청 인근 보리밥·한식 백반", memo: "공무원·직장인 단골 많은 반찬 잘 나오는 집" },
+          { name: "동천동 생선구이·제육쌈밥 식당", memo: "점심 피크에도 회전 빨라 대기 부담 적음" }
+        ],
+        "국밥·찌개": [
+          { name: "동천동 시청 앞 돼지국밥·순대국밥", memo: "잡내 없이 깔끔한 국물의 동네 대표 국밥" },
+          { name: "동천동 김치찌개·부대찌개 전문점", memo: "라면사리·공기밥 추가해 푸짐하게 한 끼" }
+        ],
+        "면·분식": [
+          { name: "동천동 멸치국수·비빔국수 전문점", memo: "담백한 육수에 김밥 곁들이는 점심 코너" },
+          { name: "동천동 들깨칼국수·수제비 식당", memo: "고소하고 진한 국물이 당기는 날 추천" }
+        ],
+        "중식·일식": [
+          { name: "동천동 시청 주변 짬뽕·짜장 중식당", memo: "주문 후 음식 빨리 나와 직장인 점심에 딱" },
+          { name: "동천동 돈까스·우동·회덮밥 식당", memo: "깔끔한 1인 트레이로 나오는 일식 점심" }
+        ],
+        "가벼운식사": [
+          { name: "동천동·알천북로 카페 샌드위치", memo: "가볍게 먹고 여유롭게 커피 마시기 좋음" }
+        ]
+      },
+      "용강동": {
+        "한식·백반": [
+          { name: "용강동 공단·대로변 한식뷔페·백반", memo: "반찬 가지수 많고 주차 넉넉한 실속 한식" },
+          { name: "용강동 제육볶음·쌈밥 정식 식당", memo: "불맛 제육에 쌈 채소 듬뿍 나오는 점심" }
+        ],
+        "국밥·찌개": [
+          { name: "용강동 가마솥 돼지국밥·소머리국밥", memo: "아침·점심 모두 든든하게 챙기는 국밥집" },
+          { name: "용강동 차돌된장찌개·김치찌개", memo: "구수하고 진한 찌개에 계란말이 조합" }
+        ],
+        "면·분식": [
+          { name: "용강동 손칼국수·콩국수 전문점", memo: "직접 반죽한 쫄깃한 면발의 동네 맛집" },
+          { name: "용강동 분식·김밥·라면 정식", memo: "빠르고 간편하게 해결하는 점심 한 끼" }
+        ],
+        "중식·일식": [
+          { name: "용강동 옛날짜장·해물짬뽕 중식당", memo: "양 푸짐하고 배달·홀 식사 모두 활발한 곳" },
+          { name: "용강동 수제 돈까스·모밀 전문점", memo: "바삭한 튀김옷에 소스 듬뿍 경양식 스타일" }
+        ],
+        "가벼운식사": [
+          { name: "용강동 대형 베이커리 카페 브런치", memo: "갓 구운 빵·샌드위치로 가벼운 점심 식사" }
+        ]
+      },
+      "충효동": {
+        "한식·백반": [
+          { name: "충효동 백반·된장찌개 정식 식당", memo: "조용하고 정겨운 분위기의 동네 집밥 스타일" },
+          { name: "충효동 비빔밥·불고기 백반", memo: "속 편하고 깔끔하게 한 그릇 비우기 좋음" }
+        ],
+        "국밥·찌개": [
+          { name: "충효동 토종순대국밥·돼지국밥", memo: "얼큰 다대기 풀어 든든하게 먹는 국밥집" },
+          { name: "충효동 순두부찌개·제육 정식", memo: "가성비 좋고 인심 넉넉한 대학가 인근 식당" }
+        ],
+        "면·분식": [
+          { name: "충효동 바지락칼국수·해물파전", memo: "시원한 국물 맛이 일품인 로컬 면 요리집" },
+          { name: "충효동 분식·국수·김밥 식당", memo: "부담 없는 가격으로 가볍게 즐기는 분식" }
+        ],
+        "중식·일식": [
+          { name: "충효동 중식당·짬뽕밥 전문점", memo: "얼큰한 짬뽕 국물에 밥 말아 먹기 좋은 곳" },
+          { name: "충효동 치즈돈까스·덮밥 전문점", memo: "바삭한 돈까스와 우동 세트 인기" }
+        ],
+        "가벼운식사": [
+          { name: "충효동·무열왕릉 인근 카페 브런치", memo: "조용한 분위기에서 샌드위치·토스트 점심" }
+        ]
+      },
+      "석장동": {
+        "한식·백반": [
+          { name: "석장동 대학가 백반·제육덮밥", memo: "양 푸짐하고 가격 합리적인 한식 메뉴" },
+          { name: "석장동 돌솥비빔밥·된장정식", memo: "혼밥도 편하고 깔끔한 1인 한식상" }
+        ],
+        "국밥·찌개": [
+          { name: "석장동 뚝배기 김치찌개·부대찌개", memo: "보글보글 끓여 나오는 얼큰한 점심 찌개" },
+          { name: "석장동 돼지국밥·수육백반 식당", memo: "깔끔한 국물에 부추 듬뿍 넣어 먹는 국밥" }
+        ],
+        "면·분식": [
+          { name: "석장동 밀면·냉면·만두 전문점", memo: "시원한 육수에 찐만두 곁들이기 좋은 곳" },
+          { name: "석장동 떡볶이·김밥·국수 분식", memo: "간편하게 골라 먹는 분식 종합 메뉴" }
+        ],
+        "중식·일식": [
+          { name: "석장동 일식 돈까스·카레·우동", memo: "학생·직장인 모두 좋아하는 깔끔한 일식집" },
+          { name: "석장동 짜장·짬뽕·볶음밥 중식", memo: "빠른 조리와 푸짐한 양의 동네 중식당" }
+        ],
+        "가벼운식사": [
+          { name: "석장동 카페거리 샌드위치·와플", memo: "가볍게 브런치와 커피 즐기기 좋은 골목" }
+        ]
+      },
+      "금장": {
+        "한식·백반": [
+          { name: "금장리·강변 생선구이·쌈밥 백반", memo: "주차 편하고 가족·직장인 모두 편한 한식당" },
+          { name: "금장 보리밥 정식·청국장 백반", memo: "구수한 장맛과 나물 반찬이 잘 나오는 집" }
+        ],
+        "국밥·찌개": [
+          { name: "금장 가마솥 소고기국밥·돼지국밥", memo: "진하게 우려낸 육수로 든든한 점심 한 끼" },
+          { name: "금장 순두부찌개·돌솥밥 전문점", memo: "따뜻한 솥밥에 숭늉까지 마무리하는 코스" }
+        ],
+        "면·분식": [
+          { name: "금장 손칼국수·수제비 맛집", memo: "시원한 멸치 육수와 겉절이 조화가 좋음" },
+          { name: "금장 잔치국수·김밥 분식집", memo: "부담 없이 들러 빠르게 식사하기 편한 곳" }
+        ],
+        "중식·일식": [
+          { name: "금장 해물짬뽕·탕수육 중식당", memo: "점심시간 단체·소규모 식사 모두 무난한 곳" },
+          { name: "금장 수제 돈까스·초밥 전문점", memo: "깔끔한 상차림으로 즐기는 일식 점심" }
+        ],
+        "가벼운식사": [
+          { name: "금장 강변 뷰 베이커리·브런치 카페", memo: "형산강 산책길 옆에서 가볍게 샌드위치 점심" }
+        ]
+      },
+      "현곡": {
+        "한식·백반": [
+          { name: "현곡 하구리·금장 인근 한식 백반", memo: "주차 넉넉하고 집밥처럼 편안한 상차림" },
+          { name: "현곡 쌈밥·불고기 정식 식당", memo: "신선한 쌈 채소와 고기를 푸짐하게 즐기는 곳" }
+        ],
+        "국밥·찌개": [
+          { name: "현곡 로컬 돼지국밥·선지국밥", memo: "오래된 단골이 많은 구수한 국밥 전문점" },
+          { name: "현곡 김치찌개·된장찌개 백반집", memo: "얼큰하고 구수한 뚝배기 찌개 한 상" }
+        ],
+        "면·분식": [
+          { name: "현곡 옛날 손칼국수·콩국수", memo: "소박하지만 깊은 맛의 로컬 면 요리집" },
+          { name: "현곡 분식·비빔국수·김밥", memo: "간단하고 빠르게 한 끼 해결하기 좋은 식당" }
+        ],
+        "중식·일식": [
+          { name: "현곡 중화요리·짬뽕 전문점", memo: "푸짐한 건더기의 짬뽕과 짜장면 인기" },
+          { name: "현곡 경양식 돈까스·우동 식당", memo: "바삭한 돈까스에 따뜻한 우동 곁들이기" }
+        ],
+        "가벼운식사": [
+          { name: "현곡 전원형 베이커리 카페", memo: "여유로운 분위기에서 빵·샐러드 브런치" }
+        ]
+      },
+      "시내(성동·노서)": {
+        "한식·백반": [
+          { name: "성동시장 보리밥·한식 뷔페 골목", memo: "정겨운 시장 인심에 반찬 가짓수 풍부한 보리밥" },
+          { name: "노서동·중앙시장 인근 백반 정식", memo: "생선구이·찌개 곁들인 든든한 시내 한식집" }
+        ],
+        "국밥·찌개": [
+          { name: "성동시장 전통 돼지국밥·순대국밥", memo: "경주 시내 대표 시장 국밥 골목의 진한 국물" },
+          { name: "노서동 소고기국밥·육개장 전문점", memo: "얼큰하고 깊은 맛으로 오랜 사랑받는 노포" }
+        ],
+        "면·분식": [
+          { name: "중앙시장·성동시장 칼국수·우동 골목", memo: "즉석에서 말아주는 따뜻한 국수와 김밥" },
+          { name: "시내 떡볶이·비빔국수·만두 분식", memo: "시장 구경 겸 가볍게 즐기는 분식 한 끼" }
+        ],
+        "중식·일식": [
+          { name: "시내 노포 중식당·간짜장·짬뽕", memo: "오랜 내공의 불향 가득한 중화요리" },
+          { name: "황오·노서동 일식 돈까스·초밥", memo: "깔끔하게 차려 나오는 정식 메뉴" }
+        ],
+        "가벼운식사": [
+          { name: "대릉원 돌담길·시내 브런치 카페", memo: "샌드위치·토스트에 커피 한 잔의 여유" }
+        ]
+      },
+      "황남·보문": {
+        "한식·백반": [
+          { name: "황리단길 한옥 비빔밥·불고기 정식", memo: "한옥 분위기 속에서 정갈하게 즐기는 한식" },
+          { name: "보문단지 쌈밥·한정식 전문점", memo: "주차 편리하고 상차림이 풍성한 한식당" }
+        ],
+        "국밥·찌개": [
+          { name: "황남동·보문 순두부찌개 전문점", memo: "경주 대표 메뉴인 몽글몽글 순두부 찌개 한 상" },
+          { name: "황남동 한우국밥·갈비탕 식당", memo: "진하고 깔끔한 고기 육수로 든든한 점심" }
+        ],
+        "면·분식": [
+          { name: "황리단길 밀면·비빔국수·육전", memo: "새콤달콤한 면 요리에 고소한 육전 조합" },
+          { name: "보문단지 해물칼국수·파전 식당", memo: "나들이 기분 내며 따뜻하게 먹는 칼국수" }
+        ],
+        "중식·일식": [
+          { name: "황리단길 수제 돈까스·카레·덮밥", memo: "감각적인 공간에서 즐기는 바삭한 돈까스" },
+          { name: "보문단지 중식당·해물짬뽕 전문", memo: "넓은 홀과 주차장으로 편하게 식사하는 곳" }
+        ],
+        "가벼운식사": [
+          { name: "황리단길·보문호수 브런치 베이커리", memo: "샐러드·샌드위치와 호수 뷰 커피 타임" }
+        ]
+      }
+    };
+
+    let selectedArea = "전체";
+    let selectedCat = "전체";
+    let currentPicked = null;
+    const skippedIds = new Set();
+    const STORAGE_KEY = "gyeongju_lunch_places_v1";
+
+    function loadPlaces() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function savePlaces(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function updateBadges() {
+      const areaText = selectedArea === "전체" ? "경주 전체" : `경주 ${selectedArea}`;
+      const catText = selectedCat === "전체" ? "전체 메뉴" : selectedCat;
+      document.getElementById("badgeArea").innerHTML =
+        `<svg class="icon"><use href="#ico-pin"/></svg><span>${areaText}</span>`;
+      document.getElementById("badgeCat").innerHTML =
+        `<svg class="icon"><use href="#ico-utensils"/></svg><span>${catText}</span>`;
+    }
+
+    function pickRandomMenu() {
+      let pool = MENUS.filter(m =>
+        (selectedCat === "전체" || m.cat === selectedCat) && !skippedIds.has(m.id)
+      );
+
+      if (pool.length === 0) {
+        const catPool = MENUS.filter(m => selectedCat === "전체" || m.cat === selectedCat);
+        catPool.forEach(m => skippedIds.delete(m.id));
+        pool = catPool;
+      }
+
+      const candidates = pool.length > 1 && currentPicked
+        ? pool.filter(m => m.id !== currentPicked.id)
+        : pool;
+
+      const picked = candidates[Math.floor(Math.random() * candidates.length)];
+      currentPicked = picked;
+
+      document.getElementById("menuName").textContent = picked.name;
+      document.getElementById("menuTip").textContent = picked.tip;
+      document.getElementById("quickActions").style.display = "flex";
+
+      updateMapButtons(picked);
+      renderRecommendations(picked);
+    }
+
+    function updateMapButtons(picked) {
+      const areaQuery = selectedArea === "전체" ? "경주" : `경주 ${selectedArea}`;
+      const keyword = encodeURIComponent(`${areaQuery} ${picked.search}`);
+      document.getElementById("naverMapBtn").href = `https://map.naver.com/p/search/${keyword}`;
+      document.getElementById("kakaoMapBtn").href = `https://map.kakao.com/?q=${keyword}`;
+    }
+
+    function renderRecommendations(pickedMenu) {
+      const allPlaces = loadPlaces();
+
+      // 1. 내 식당 수첩에서 현재 동네 + 뽑힌 메뉴 종류와 일치하는 식당 최우선
+      const matchedMine = allPlaces
+        .filter(p =>
+          (selectedArea === "전체" || p.area === selectedArea) &&
+          p.cat === pickedMenu.cat
+        )
+        .map(p => ({
+          area: p.area,
+          name: p.name,
+          memo: p.memo || `${p.cat} 단골집`,
+          isMine: true
+        }));
+
+      // 2. 선택된 동네 + 뽑힌 메뉴 종류에 맞는 추천 식당 데이터
+      let matchedPresets = [];
+      if (selectedArea === "전체") {
+        const areas = Object.keys(AREA_SPOTS);
+        const shuffled = [...areas].sort(() => Math.random() - 0.5);
+        for (const areaName of shuffled) {
+          const spots = AREA_SPOTS[areaName][pickedMenu.cat] || [];
+          if (spots.length > 0) {
+            const pickSpot = spots[Math.floor(Math.random() * spots.length)];
+            matchedPresets.push({
+              area: areaName,
+              name: pickSpot.name,
+              memo: pickSpot.memo,
+              isMine: false
+            });
+          }
+          if (matchedPresets.length >= 2) break;
+        }
+      } else {
+        const spots = (AREA_SPOTS[selectedArea] && AREA_SPOTS[selectedArea][pickedMenu.cat]) || [];
+        matchedPresets = spots.map(s => ({
+          area: selectedArea,
+          name: s.name,
+          memo: s.memo,
+          isMine: false
+        }));
+      }
+
+      const displayItems = [...matchedMine, ...matchedPresets].slice(0, 3);
+
+      const recBox = document.getElementById("recBox");
+      const recTitle = document.getElementById("recTitle");
+      const recNote = document.getElementById("recNote");
+      const recList = document.getElementById("recList");
+
+      recBox.style.display = "block";
+      recTitle.innerHTML = `<svg class="icon"><use href="#ico-store"/></svg><span>"${pickedMenu.cat}" 추천 식당</span>`;
+      recNote.textContent = matchedMine.length > 0 ? "내 수첩 단골집 우선 표시" : "지도에서 실제 영업시간 확인";
+
+      recList.innerHTML = displayItems.map(item => {
+        const q = encodeURIComponent(`경주 ${item.area} ${item.isMine ? item.name : pickedMenu.search}`);
+        const badgeHtml = item.isMine
+          ? `<span class="tag-mine">내 수첩</span>`
+          : `<span class="tag-area">${item.area}</span>`;
+        return `
+          <div class="rec-item ${item.isMine ? "mine" : ""}">
+            <div>
+              <div class="rec-shop-name">
+                ${badgeHtml}
+                <span>${item.name}</span>
+              </div>
+              <div class="rec-shop-sub">${item.memo}</div>
+            </div>
+            <a class="rec-map-btn" href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener">지도</a>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 동네 칩 클릭 → 바로 메뉴 & 식당 추천 실행
+    document.getElementById("areaChips").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll("#areaChips .chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      selectedArea = btn.dataset.area;
+      if (selectedArea !== "전체") {
+        document.getElementById("placeArea").value = selectedArea;
+      }
+      updateBadges();
+      pickRandomMenu();
+    });
+
+    // 종류 칩 클릭 → 해당 종류의 메뉴 & 식당 추천 실행
+    document.getElementById("catChips").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll("#catChips .chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      selectedCat = btn.dataset.cat;
+      if (selectedCat !== "전체") {
+        document.getElementById("placeCat").value = selectedCat;
+      }
+      updateBadges();
+      pickRandomMenu();
+    });
+
+    // 뽑기 & 다시 뽑기 & 패스 & 수첩에 적기
+    document.getElementById("pickBtn").addEventListener("click", pickRandomMenu);
+    document.getElementById("rerollBtn").addEventListener("click", pickRandomMenu);
+
+    document.getElementById("skipMenuBtn").addEventListener("click", () => {
+      if (!currentPicked) return;
+      skippedIds.add(currentPicked.id);
+      pickRandomMenu();
+    });
+
+    document.getElementById("prefillLogBtn").addEventListener("click", () => {
+      if (!currentPicked) return;
+      if (selectedArea !== "전체") {
+        document.getElementById("placeArea").value = selectedArea;
+      }
+      document.getElementById("placeCat").value = currentPicked.cat;
+      const nameInput = document.getElementById("placeName");
+      nameInput.value = `${currentPicked.search} 식당`;
+      document.getElementById("logSection").scrollIntoView({ behavior: "smooth" });
+      nameInput.focus();
+      nameInput.select();
+    });
+
+    // 내 식당 수첩 이동
+    document.getElementById("scrollLogBtn").addEventListener("click", () => {
+      document.getElementById("logSection").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // 내 식당 수첩 저장
+    document.getElementById("savePlaceBtn").addEventListener("click", () => {
+      const area = document.getElementById("placeArea").value;
+      const cat = document.getElementById("placeCat").value;
+      const name = document.getElementById("placeName").value.trim();
+      const memo = document.getElementById("placeMemo").value.trim();
+
+      if (!name) {
+        alert("식당 이름을 입력해 주세요!");
+        document.getElementById("placeName").focus();
+        return;
+      }
+
+      const list = loadPlaces();
+      list.unshift({ id: Date.now(), area, cat, name, memo });
+      savePlaces(list);
+
+      document.getElementById("placeName").value = "";
+      document.getElementById("placeMemo").value = "";
+      renderPlaceList();
+      if (currentPicked) {
+        renderRecommendations(currentPicked);
+      }
+    });
+
+    function renderPlaceList() {
+      const list = loadPlaces();
+      const container = document.getElementById("placeList");
+      document.getElementById("placeCount").textContent = `${list.length}곳 저장됨`;
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-msg">아직 저장된 식당이 없어요. 단골집을 추가해 두면 해당 메뉴가 뽑힐 때 가장 먼저 보여드려요!</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => `
+        <div class="place-item">
+          <div>
+            <div class="place-meta">${item.area} · ${item.cat}</div>
+            <div class="place-title">${item.name}</div>
+            ${item.memo ? `<div class="place-memo">${item.memo}</div>` : ""}
+          </div>
+          <button type="button" class="del-btn" onclick="deletePlace(${item.id})">삭제</button>
+        </div>
+      `).join("");
+    }
+
+    window.deletePlace = function(id) {
+      const updated = loadPlaces().filter(item => item.id !== id);
+      savePlaces(updated);
+      renderPlaceList();
+      if (currentPicked) {
+        renderRecommendations(currentPicked);
+      }
+    };
+
+    renderPlaceList();
+  </script>
+</body>
+</html>
