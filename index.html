@@ -193,8 +193,75 @@
     .menu-tip {
       font-size: 14px;
       color: var(--text-sub);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       min-height: 22px;
+    }
+
+    .rec-box {
+      background: #ffffff;
+      border: 1px solid #edd6bc;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .rec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rec-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary-deep);
+    }
+
+    .rec-note {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .rec-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: var(--bg-soft);
+      margin-bottom: 6px;
+    }
+
+    .rec-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .rec-shop-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .rec-shop-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .rec-map-btn {
+      flex-shrink: 0;
+      border: 1px solid #cfe0d4;
+      background: var(--olive-soft);
+      color: var(--olive);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 9px;
+      text-decoration: none;
     }
 
     .pick-btn {
@@ -375,17 +442,26 @@
       <div class="menu-name" id="resMenu">버튼을 눌러 골라보세요!</div>
       <div class="menu-tip" id="resTip">동네와 메뉴 종류를 고른 뒤 아래 버튼을 눌러주세요.</div>
 
-      <button type="button" class="pick-btn" id="pickBtn">🎲 오늘 점심 메뉴 뽑기</button>
+      <!-- 추천 식당 영역 -->
+      <div class="rec-box" id="recBox" style="display:none;">
+        <div class="rec-head">
+          <span class="rec-title" id="recBoxTitle">🏆 이 메뉴 경주 추천 식당</span>
+          <span class="rec-note">지도에서 '리뷰 많은 순' 정렬 가능</span>
+        </div>
+        <div id="recList"></div>
+      </div>
+
+      <button type="button" class="pick-btn" id="pickBtn">🎲 오늘 점심 메뉴 + 식당 뽑기</button>
 
       <div class="sub-actions">
-        <a class="sub-btn" id="naverMapLink" href="https://map.naver.com/p/search/경주%20맛집" target="_blank" rel="noopener">🗺️ 네이버 지도로 찾기</a>
-        <button type="button" class="sub-btn" id="quickAddMenuBtn">✍️ 이 메뉴 식당 기록</button>
+        <a class="sub-btn" id="naverMapLink" href="https://map.naver.com/p/search/경주%20맛집" target="_blank" rel="noopener">🗺️ 네이버 지도 리뷰순 검색</a>
+        <button type="button" class="sub-btn" id="quickAddMenuBtn">✍️ 내 수첩에 기록</button>
       </div>
     </section>
 
     <!-- 나만의 경주 식당 기록장 -->
     <section class="card" id="logSection">
-      <div class="section-label">📒 내가 다녀온 경주 식당 기록장 (저장하면 다음 뽑기 후보에도 포함돼요!)</div>
+      <div class="section-label">📒 내가 다녀온 경주 식당 기록장 (저장하면 추천 1순위로 먼저 떠요!)</div>
       <div class="form-grid">
         <select class="select-field" id="placeArea">
           <option value="성건동">성건동</option>
@@ -425,195 +501,54 @@
     const STORAGE_KEY = "gyeongju_lunch_places_v1";
 
     const DEFAULT_MENUS = [
-      { cat: "한식·백반", menu: "제육볶음 백반", tip: "매콤달콤한 제육에 따뜻한 쌈 채소 한 상" },
-      { cat: "한식·백반", menu: "생선구이 정식", tip: "노릇하게 구운 고등어·가자미와 집밥 반찬" },
-      { cat: "한식·백반", menu: "돌솥비빔밥", tip: "지글지글 누룽지까지 긁어먹는 든든한 한 그릇" },
-      { cat: "한식·백반", menu: "불고기 뚝배기", tip: "달큰한 국물에 밥 비벼 먹기 좋은 실패 없는 메뉴" },
-      { cat: "한식·백반", menu: "쌈밥 정식", tip: "속 편하고 신선한 채소를 듬뿍 챙기는 점심" },
-      { cat: "국물·찌개", menu: "돼지국밥 / 순대국밥", tip: "부추 듬뿍 넣어 뜨끈하게 속 채우는 경주 클래식" },
-      { cat: "국물·찌개", menu: "순두부찌개", tip: "보글보글 몽글한 순두부에 달걀 하나 톡" },
-      { cat: "국물·찌개", menu: "김치찌개 & 계란말이", tip: "칼칼한 국물과 도톰한 계란말이의 환상 조합" },
-      { cat: "국물·찌개", menu: "소고기국밥 / 육개장", tip: "얼큰하고 진한 국물로 오후 기운 채우기" },
-      { cat: "국물·찌개", menu: "된장찌개 백반", tip: "구수하고 부담 없어 매일 먹어도 질리지 않는 맛" },
-      { cat: "면·분식", menu: "들깨칼국수 / 바지락칼국수", tip: "따뜻하고 부드러운 면발이 당기는 날" },
-      { cat: "면·분식", menu: "잔치국수 & 김밥", tip: "가볍지만 알차게 배부른 점심 한 끼" },
-      { cat: "면·분식", menu: "밀면 / 물냉면", tip: "입맛 없을 때 시원하게 입맛 돋우는 면 요리" },
-      { cat: "면·분식", menu: "짬뽕 / 짜장면", tip: "불향 가득한 면 요리가 떠오를 때" },
-      { cat: "면·분식", menu: "떡볶이 & 모듬튀김 세트", tip: "가끔은 학창 시절처럼 매콤달콤한 분식 데이" },
-      { cat: "가벼운 식사", menu: "수제 샌드위치 & 아메리카노", tip: "점심시간 여유 있게 산책까지 즐기는 가벼운 선택" },
-      { cat: "가벼운 식사", menu: "포케 / 닭가슴살 샐러드볼", tip: "식곤증 없이 오후가 가벼워지는 건강한 한 끼" },
-      { cat: "가벼운 식사", menu: "전복죽 / 소고기야채죽", tip: "속이 조금 더부룩하거나 따뜻한 휴식이 필요할 때" },
-      { cat: "가벼운 식사", menu: "베이글 & 따뜻한 스프", tip: "카페 분위기 느끼며 조용히 쉬어가는 점심" },
-      { cat: "돈까스·양식", menu: "경양식 왕돈까스", tip: "바삭한 튀김옷에 달콤한 소스가 듬뿍" },
-      { cat: "돈까스·양식", menu: "치즈돈까스 & 우동", tip: "고소한 치즈와 따끈한 미니 우동 조합" },
-      { cat: "돈까스·양식", menu: "파스타 / 리조또", tip: "기분 전환이 필요한 날 분위기도 함께 챙기기" },
-      { cat: "돈까스·양식", menu: "함박스테이크", tip: "부드럽고 촉촉하게 즐기는 든든한 양식 한 접시" }
-    ];
-
-    let selectedArea = "전체";
-    let selectedCat = "전체";
-    let lastPickedMenu = "";
-
-    function getSavedPlaces() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      } catch {
-        return [];
-      }
-    }
-
-    function setSavedPlaces(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    }
-
-    function updateMapLink(area, menuText) {
-      const areaQuery = area === "전체" ? "경주" : `경주 ${area}`;
-      const query = encodeURIComponent(`${areaQuery} ${menuText || "점심 맛집"}`);
-      document.getElementById("naverMapLink").href = `https://map.naver.com/p/search/${query}`;
-    }
-
-    function pickRandomLunch() {
-      const saved = getSavedPlaces();
-
-      const matchedSaved = saved
-        .filter(p => (selectedArea === "전체" || p.area === selectedArea) && (selectedCat === "전체" || p.cat === selectedCat))
-        .map(p => ({
-          cat: p.cat,
-          menu: `${p.menu} (${p.name})`,
-          tip: `⭐ 내 수첩 맛집 · ${p.area}${p.memo ? " · " + p.memo : ""}`,
-          searchKeyword: p.name
-        }));
-
-      const matchedDefault = DEFAULT_MENUS
-        .filter(m => selectedCat === "전체" || m.cat === selectedCat)
-        .map(m => ({
-          cat: m.cat,
-          menu: m.menu,
-          tip: m.tip,
-          searchKeyword: m.menu.split("/")[0].trim()
-        }));
-
-      const pool = [...matchedSaved, ...matchedDefault];
-      if (!pool.length) return;
-
-      let chosen = pool[Math.floor(Math.random() * pool.length)];
-      if (pool.length > 1 && chosen.menu === lastPickedMenu) {
-        const others = pool.filter(item => item.menu !== lastPickedMenu);
-        chosen = others[Math.floor(Math.random() * others.length)];
-      }
-
-      lastPickedMenu = chosen.menu;
-
-      const menuEl = document.getElementById("resMenu");
-      const tipEl = document.getElementById("resTip");
-      document.getElementById("resArea").textContent = selectedArea === "전체" ? "📍 경주 전체" : `📍 경주 ${selectedArea}`;
-      document.getElementById("resCat").textContent = `🥢 ${chosen.cat}`;
-
-      let count = 0;
-      const timer = setInterval(() => {
-        const temp = pool[Math.floor(Math.random() * pool.length)];
-        menuEl.textContent = temp.menu;
-        count += 1;
-        if (count >= 7) {
-          clearInterval(timer);
-          menuEl.textContent = chosen.menu;
-          tipEl.textContent = chosen.tip;
-          updateMapLink(selectedArea, chosen.searchKeyword);
-        }
-      }, 55);
-    }
-
-    function renderPlaces() {
-      const listEl = document.getElementById("placeList");
-      const saved = getSavedPlaces();
-      if (!saved.length) {
-        listEl.innerHTML = '<div class="empty-msg">아직 저장된 식당이 없습니다. 맛있었던 경주 식당을 적어두면 뽑기 후보에 함께 뜹니다!</div>';
-        return;
-      }
-
-      listEl.innerHTML = "";
-      saved.forEach((p, idx) => {
-        const item = document.createElement("div");
-        item.className = "place-item";
-        item.innerHTML = `
-          <div>
-            <div class="place-meta">📍 ${p.area} · ${p.cat}</div>
-            <div class="place-title">${p.name} — ${p.menu}</div>
-            ${p.memo ? `<div class="place-memo">${p.memo}</div>` : ""}
-          </div>
-          <button type="button" class="del-btn" data-idx="${idx}">삭제</button>
-        `;
-        item.querySelector(".del-btn").addEventListener("click", () => {
-          const updated = getSavedPlaces().filter((_, i) => i !== idx);
-          setSavedPlaces(updated);
-          renderPlaces();
-        });
-        listEl.appendChild(item);
-      });
-    }
-
-    document.querySelectorAll("#areaChips .chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#areaChips .chip").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedArea = btn.dataset.area;
-        document.getElementById("resArea").textContent = selectedArea === "전체" ? "📍 경주 전체" : `📍 경주 ${selectedArea}`;
-        if (selectedArea !== "전체") {
-          document.getElementById("placeArea").value = selectedArea;
-        }
-        updateMapLink(selectedArea, lastPickedMenu);
-      });
-    });
-
-    document.querySelectorAll("#catChips .chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#catChips .chip").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedCat = btn.dataset.cat;
-        document.getElementById("resCat").textContent = selectedCat === "전체" ? "🥢 전체 메뉴" : `🥢 ${selectedCat}`;
-        if (selectedCat !== "전체") {
-          document.getElementById("placeCat").value = selectedCat;
-        }
-      });
-    });
-
-    document.getElementById("pickBtn").addEventListener("click", pickRandomLunch);
-
-    document.getElementById("scrollLogBtn").addEventListener("click", () => {
-      document.getElementById("logSection").scrollIntoView({ behavior: "smooth" });
-    });
-
-    document.getElementById("quickAddMenuBtn").addEventListener("click", () => {
-      if (lastPickedMenu && !lastPickedMenu.includes("(")) {
-        document.getElementById("placeMenu").value = lastPickedMenu;
-      }
-      document.getElementById("logSection").scrollIntoView({ behavior: "smooth" });
-      document.getElementById("placeName").focus();
-    });
-
-    document.getElementById("savePlaceBtn").addEventListener("click", () => {
-      const area = document.getElementById("placeArea").value;
-      const cat = document.getElementById("placeCat").value;
-      const name = document.getElementById("placeName").value.trim();
-      const menu = document.getElementById("placeMenu").value.trim();
-      const memo = document.getElementById("placeMemo").value.trim();
-
-      if (!name || !menu) {
-        alert("식당 이름과 대표 메뉴를 입력해 주세요!");
-        return;
-      }
-
-      const saved = getSavedPlaces();
-      saved.unshift({ area, cat, name, menu, memo });
-      setSavedPlaces(saved);
-
-      document.getElementById("placeName").value = "";
-      document.getElementById("placeMenu").value = "";
-      document.getElementById("placeMemo").value = "";
-      renderPlaces();
-    });
-
-    renderPlaces();
-  </script>
-</body>
-</html>
+      {
+        cat: "한식·백반",
+        menu: "쌈밥 정식",
+        tip: "신선한 쌈 채소와 제육·불고기를 곁들이는 든든한 한 상",
+        keyword: "쌈밥",
+        shops: [
+          { name: "정록쌈밥", area: "황남·보문", note: "대릉원 인근 쌈밥 대표 식당" },
+          { name: "경주단골식당", area: "충효동", note: "숯불향 오징어·돼지불고기 쌈밥" }
+        ]
+      },
+      {
+        cat: "한식·백반",
+        menu: "한식 백반 · 정식",
+        tip: "정갈한 반찬과 따뜻한 밥으로 속 편하게 먹는 집밥 스타일",
+        keyword: "한식 정식",
+        shops: [
+          { name: "정담", area: "충효동", note: "정담정식·돌솥밥정식" },
+          { name: "보문뜰", area: "황남·보문", note: "한정식·정식 한 상" }
+        ]
+      },
+      {
+        cat: "한식·백반",
+        menu: "육회비빔밥 · 돌솥비빔밥",
+        tip: "고소하고 든든하게 한 그릇 뚝딱 비우는 경주 대표 메뉴",
+        keyword: "비빔밥",
+        shops: [
+          { name: "함양집", area: "황남·보문", note: "한우물회·육회비빔밥 유명" },
+          { name: "정담", area: "충효동", note: "육회비빔밥·돌솥밥정식" }
+        ]
+      },
+      {
+        cat: "한식·백반",
+        menu: "제육볶음 · 불고기 백반",
+        tip: "매콤달콤한 불고기에 따뜻한 국과 반찬이 어우러지는 메뉴",
+        keyword: "제육볶음 백반",
+        shops: [
+          { name: "경주단골식당", area: "충효동", note: "오징어불고기·돼지불고기 인기" }
+        ]
+      },
+      {
+        cat: "한식·백반",
+        menu: "생선구이 정식",
+        tip: "노릇하게 구운 생선과 깔끔한 밑반찬 조합",
+        keyword: "생선구이 정식",
+        shops: [
+          { name: "경주꽃게장", area: "충효동", note: "고등어구이·보리굴비 정식 구성" }
+        ]
+      },
+      {
+        cat: "국물·찌개",
+        menu: "돼지국
