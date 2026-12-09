@@ -516,7 +516,7 @@
       </div>
 
       <div class="menu-name" id="menuName">버튼을 눌러 점심을 골라보세요!</div>
-      <div class="menu-tip" id="menuTip">동네를 누르면 추천 메뉴와 딱 맞는 식당이 함께 나옵니다</div>
+      <div class="menu-tip" id="menuTip">동네를 누르면 추천 메뉴와 식당 이름이 함께 나옵니다</div>
 
       <div class="quick-actions" id="quickActions" style="display:none;">
         <button type="button" class="mini-btn" id="rerollBtn">
@@ -537,9 +537,9 @@
         <div class="rec-head">
           <span class="rec-title" id="recTitle">
             <svg class="icon"><use href="#ico-store"/></svg>
-            <span>이 메뉴 어울리는 식당</span>
+            <span>추천 식당</span>
           </span>
-          <span class="rec-note" id="recNote">메뉴에 맞춰 자동 변경</span>
+          <span class="rec-note" id="recNote">메뉴 바뀔 때마다 식당도 변경</span>
         </div>
         <div id="recList"></div>
       </div>
@@ -592,10 +592,10 @@
         </select>
       </div>
       <div class="full-row">
-        <input type="text" class="input-field" id="placeName" placeholder="식당 이름 (예: 황성동 할매국밥)" />
+        <input type="text" class="input-field" id="placeName" placeholder="식당 이름 (예: 이가국밥, 용강국밥)" />
       </div>
       <div class="full-row">
-        <input type="text" class="input-field" id="placeMemo" placeholder="한줄 메모 (예: 수육백반 깔끔함, 주차 편함)" />
+        <input type="text" class="input-field" id="placeMemo" placeholder="한줄 메모 (예: 국물 진함, 점심 단골)" />
       </div>
       <button type="button" class="save-place-btn" id="savePlaceBtn">+ 내 식당 수첩에 저장하기</button>
 
@@ -605,256 +605,102 @@
 
   <script>
     const MENUS = [
-      { id: "m1", name: "돼지국밥 · 순대국밥", cat: "국밥·찌개", search: "국밥", tip: "뜨끈한 국물에 부추 듬뿍 넣어 든든하게 한 끼!" },
-      { id: "m2", name: "김치찌개 · 제육볶음 정식", cat: "국밥·찌개", search: "김치찌개", tip: "실패 없는 직장인 점심의 정석 조합" },
-      { id: "m3", name: "순두부찌개 · 돌솥밥", cat: "국밥·찌개", search: "순두부찌개", tip: "보글보글 끓는 찌개에 누룽지까지 완벽" },
-      { id: "m4", name: "소고기국밥 · 육개장", cat: "국밥·찌개", search: "소고기국밥", tip: "얼큰하고 깊은 국물로 오후 기운 충전" },
-      { id: "m5", name: "생선구이 백반", cat: "한식·백반", search: "생선구이", tip: "노릇하게 구운 고등어·갈치에 집밥 느낌 반찬" },
-      { id: "m6", name: "쌈밥 정식 · 불고기 백반", cat: "한식·백반", search: "쌈밥", tip: "신선한 쌈 채소와 고기로 건강하고 푸짐하게" },
-      { id: "m7", name: "비빔밥 · 돌솥비빔밥", cat: "한식·백반", search: "비빔밥", tip: "나물 듬뿍 넣고 고추장에 쓱쓱 비벼 먹기" },
-      { id: "m8", name: "보리밥 정식 · 된장찌개", cat: "한식·백반", search: "보리밥", tip: "속 편하고 구수한 한 상 차림" },
-      { id: "m9", name: "칼국수 · 수제비", cat: "면·분식", search: "칼국수", tip: "따뜻하고 시원한 멸치·바지락 육수 한 그릇" },
-      { id: "m10", name: "잔치국수 · 비빔국수 + 김밥", cat: "면·분식", search: "국수", tip: "부담 없이 빠르고 맛있게 즐기는 분식 조합" },
-      { id: "m11", name: "밀면 · 냉면", cat: "면·분식", search: "밀면", tip: "입맛 없을 때 새콤달콤 시원하게 입맛 돋우기" },
-      { id: "m12", name: "짬뽕 · 짜장면 · 탕수육", cat: "중식·일식", search: "중식", tip: "불향 가득한 면 요리가 당기는 날" },
-      { id: "m13", name: "돈까스 · 모밀소바", cat: "중식·일식", search: "돈까스", tip: "바삭한 등심 돈까스에 깔끔한 장국 곁들이기" },
-      { id: "m14", name: "초밥 · 회덮밥 · 우동", cat: "중식·일식", search: "초밥", tip: "깔끔하고 정갈하게 즐기는 일식 한 끼" },
-      { id: "m15", name: "샌드위치 · 샐러드 · 커피", cat: "가벼운식사", search: "샌드위치", tip: "점심시간 여유롭게 산책하며 가볍게 먹기" },
-      { id: "m16", name: "토스트 · 브런치 플레이트", cat: "가벼운식사", search: "브런치", tip: "기분 전환이 필요할 때 카페식 점심" }
+      { id: "m1", name: "돼지국밥 · 순대국밥", cat: "국밥·찌개", search: "국밥", memo: "뜨끈한 국밥 한 그릇" },
+      { id: "m2", name: "김치찌개 · 제육볶음 정식", cat: "국밥·찌개", search: "김치찌개", memo: "찌개·정식 점심" },
+      { id: "m3", name: "순두부찌개 · 돌솥밥", cat: "국밥·찌개", search: "순두부찌개", memo: "순두부찌개·돌솥밥" },
+      { id: "m4", name: "소고기국밥 · 육개장", cat: "국밥·찌개", search: "소고기국밥", memo: "소고기국밥·육개장" },
+      { id: "m5", name: "생선구이 백반", cat: "한식·백반", search: "생선구이", memo: "생선구이·백반 정식" },
+      { id: "m6", name: "쌈밥 정식 · 불고기 백반", cat: "한식·백반", search: "쌈밥", memo: "쌈밥·불고기 백반" },
+      { id: "m7", name: "비빔밥 · 돌솥비빔밥", cat: "한식·백반", search: "비빔밥", memo: "비빔밥·한식 정식" },
+      { id: "m8", name: "보리밥 정식 · 된장찌개", cat: "한식·백반", search: "보리밥", memo: "보리밥·된장찌개 한상" },
+      { id: "m9", name: "칼국수 · 수제비", cat: "면·분식", search: "칼국수", memo: "칼국수·수제비" },
+      { id: "m10", name: "잔치국수 · 비빔국수 + 김밥", cat: "면·분식", search: "국수", memo: "국수·김밥·분식" },
+      { id: "m11", name: "밀면 · 냉면", cat: "면·분식", search: "밀면", memo: "밀면·냉면" },
+      { id: "m12", name: "짬뽕 · 짜장면 · 탕수육", cat: "중식·일식", search: "중식", memo: "짬뽕·짜장면·중식" },
+      { id: "m13", name: "돈까스 · 모밀소바", cat: "중식·일식", search: "돈까스", memo: "돈까스·모밀소바" },
+      { id: "m14", name: "초밥 · 회덮밥 · 우동", cat: "중식·일식", search: "초밥", memo: "초밥·회덮밥·우동" },
+      { id: "m15", name: "샌드위치 · 샐러드 · 커피", cat: "가벼운식사", search: "샌드위치", memo: "샌드위치·샐러드·커피" },
+      { id: "m16", name: "토스트 · 브런치 플레이트", cat: "가벼운식사", search: "브런치", memo: "토스트·브런치" }
     ];
 
-    // 동네 + 메뉴 종류별 매칭 식당 데이터 (메뉴가 바뀌면 식당도 함께 변경됨)
-    const AREA_SPOTS = {
+    // 동네 + 메뉴 종류별 실제 식당 이름 목록
+    const AREA_SHOPS = {
       "성건동": {
-        "한식·백반": [
-          { name: "동국대 정문 백반·정식 골목", memo: "집밥 스타일 반찬에 푸짐한 한식 정식" },
-          { name: "성건동 생선구이·쌈밥 식당가", memo: "점심 특선으로 가성비 좋게 즐기는 한상" }
-        ],
-        "국밥·찌개": [
-          { name: "성건동 돼지국밥·순대국밥 전문점", memo: "진한 육수에 수육백반까지 든든한 한 끼" },
-          { name: "성건동 김치찌개·두루치기 식당", memo: "공기밥 무한 또는 돌솥밥 곁들이기 좋은 곳" }
-        ],
-        "면·분식": [
-          { name: "동국대 앞 칼국수·수제비 골목", memo: "바지락·들깨 칼국수 등 면 요리 선택 다양" },
-          { name: "성건동 김밥·분식·비빔국수", memo: "빠르고 부담 없이 한 끼 해결하기 좋음" }
-        ],
-        "중식·일식": [
-          { name: "성건동 수타짜장·짬뽕 중식당", memo: "불향 가득한 짬뽕과 미니 탕수육 인기" },
-          { name: "동국대 주변 수제 돈까스·덮밥", memo: "바삭한 등심까스와 우동·모밀 세트" }
-        ],
-        "가벼운식사": [
-          { name: "성건동·북천변 베이커리 카페", memo: "샌드위치·샐러드와 커피로 산뜻한 점심" }
-        ]
+        "한식·백반": ["홍시", "성건한식당", "참좋은백반"],
+        "국밥·찌개": ["성건돼지국밥", "동문순대국밥", "정성김치찌개"],
+        "면·분식": ["사랑채국시집", "중앙분식", "성건손칼국수"],
+        "중식·일식": ["영양반점앤밀면", "성건돈까스", "동국대일식당"],
+        "가벼운식사": ["슈만과 클라라", "오마이커스터드", "크레숑"]
       },
       "황성동": {
-        "한식·백반": [
-          { name: "황성동 한정식·보리밥 정식 골목", memo: "나물·된장찌개·제육까지 정갈한 한 상" },
-          { name: "유림로 생선구이·돌솥밥 백반", memo: "고등어·갈치구이에 누룽지까지 깔끔함" }
-        ],
-        "국밥·찌개": [
-          { name: "황성동 전통 돼지국밥·소고기국밥", memo: "점심시간 직장인 단골 많은 국밥집" },
-          { name: "황성공원 인근 순두부·김치찌개", memo: "보글보글 뚝배기 찌개로 속도 편하고 든든" }
-        ],
-        "면·분식": [
-          { name: "황성동 손칼국수·밀면 전문점", memo: "쫄깃한 면발에 계절 따라 온면·냉면 선택" },
-          { name: "황성동 잔치국수·김밥 분식집", memo: "가볍고 빠르게 먹기 좋은 동네 분식" }
-        ],
-        "중식·일식": [
-          { name: "황성동 해물짬뽕·간짜장 중식당", memo: "점심 런치세트 구성이 알찬 중식집" },
-          { name: "황성동 일식 돈까스·초밥 전문점", memo: "깔끔한 분위기에서 정식 메뉴 즐기기 좋음" }
-        ],
-        "가벼운식사": [
-          { name: "황성공원 산책길 브런치·샌드위치", memo: "식사 후 공원 산책까지 이어지는 코스" }
-        ]
+        "한식·백반": ["황성보리밥", "유림정식당", "고향생선구이"],
+        "국밥·찌개": ["이가국밥", "황성순두부", "진지한김치찌개"],
+        "면·분식": ["황성손칼국수", "황성밀면", "소풍김밥황성점"],
+        "중식·일식": ["황성반점", "모밀과돈까스", "황성초밥"],
+        "가벼운식사": ["황성공원카페", "유림베이커리", "브런치황성"]
       },
       "용황동": {
-        "한식·백반": [
-          { name: "용황지구 쌈밥·불고기 백반 전문점", memo: "깔끔한 매장과 주차 편리한 한식당" },
-          { name: "용황동 돌솥비빔밥·된장찌개 정식", memo: "정갈한 반찬과 건강한 한식 한 끼" }
-        ],
-        "국밥·찌개": [
-          { name: "용황동 얼큰 소고기국밥·육개장", memo: "깊고 진한 국물로 해장·점심 모두 인기" },
-          { name: "용황지구 해물순두부·찌개 전문점", memo: "솥밥과 함께 나오는 뜨끈한 찌개 한 상" }
-        ],
-        "면·분식": [
-          { name: "용황동 바지락칼국수·파전 식당", memo: "시원한 국물에 겉절이 김치가 맛있는 곳" },
-          { name: "용황지구 프리미엄 김밥·국수", memo: "깔끔하게 포장·매장 식사 모두 편리" }
-        ],
-        "중식·일식": [
-          { name: "용황동 중화요리·짬뽕 전문점", memo: "가족·직장인 모두 편한 넓은 홀 중식당" },
-          { name: "용황지구 경양식·일식 돈까스", memo: "두툼한 수제 돈까스와 모밀소바 인기" }
-        ],
-        "가벼운식사": [
-          { name: "용황지구 브런치·샐러드 카페", memo: "파니니·샌드위치와 아메리카노 한 잔" }
-        ]
+        "한식·백반": ["용황쌈밥", "용황한정식", "돌솥밥상용황"],
+        "국밥·찌개": ["용황국밥", "꾸석지돌판한우 용황점", "얼큰찌개용황"],
+        "면·분식": ["용황칼국수", "용황국수집", "맛나분식용황"],
+        "중식·일식": ["용황중화요리", "용황수제돈까스", "용황일식"],
+        "가벼운식사": ["용황브런치카페", "커피앤샌드용황", "베이커리용황"]
       },
       "동천동": {
-        "한식·백반": [
-          { name: "경주시청 인근 보리밥·한식 백반", memo: "공무원·직장인 단골 많은 반찬 잘 나오는 집" },
-          { name: "동천동 생선구이·제육쌈밥 식당", memo: "점심 피크에도 회전 빨라 대기 부담 적음" }
-        ],
-        "국밥·찌개": [
-          { name: "동천동 시청 앞 돼지국밥·순대국밥", memo: "잡내 없이 깔끔한 국물의 동네 대표 국밥" },
-          { name: "동천동 김치찌개·부대찌개 전문점", memo: "라면사리·공기밥 추가해 푸짐하게 한 끼" }
-        ],
-        "면·분식": [
-          { name: "동천동 멸치국수·비빔국수 전문점", memo: "담백한 육수에 김밥 곁들이는 점심 코너" },
-          { name: "동천동 들깨칼국수·수제비 식당", memo: "고소하고 진한 국물이 당기는 날 추천" }
-        ],
-        "중식·일식": [
-          { name: "동천동 시청 주변 짬뽕·짜장 중식당", memo: "주문 후 음식 빨리 나와 직장인 점심에 딱" },
-          { name: "동천동 돈까스·우동·회덮밥 식당", memo: "깔끔한 1인 트레이로 나오는 일식 점심" }
-        ],
-        "가벼운식사": [
-          { name: "동천동·알천북로 카페 샌드위치", memo: "가볍게 먹고 여유롭게 커피 마시기 좋음" }
-        ]
+        "한식·백반": ["동천보리밥", "시청앞백반", "동천한식집"],
+        "국밥·찌개": ["동천돼지국밥", "양정국밥", "동천찌개마을"],
+        "면·분식": ["동천칼국수", "동천잔치국수", "동천분식당"],
+        "중식·일식": ["동천반점", "동천돈까스집", "동천초밥"],
+        "가벼운식사": ["동천카페테리아", "알천브런치", "샌드위치공방동천"]
       },
       "용강동": {
-        "한식·백반": [
-          { name: "용강동 공단·대로변 한식뷔페·백반", memo: "반찬 가지수 많고 주차 넉넉한 실속 한식" },
-          { name: "용강동 제육볶음·쌈밥 정식 식당", memo: "불맛 제육에 쌈 채소 듬뿍 나오는 점심" }
-        ],
-        "국밥·찌개": [
-          { name: "용강동 가마솥 돼지국밥·소머리국밥", memo: "아침·점심 모두 든든하게 챙기는 국밥집" },
-          { name: "용강동 차돌된장찌개·김치찌개", memo: "구수하고 진한 찌개에 계란말이 조합" }
-        ],
-        "면·분식": [
-          { name: "용강동 손칼국수·콩국수 전문점", memo: "직접 반죽한 쫄깃한 면발의 동네 맛집" },
-          { name: "용강동 분식·김밥·라면 정식", memo: "빠르고 간편하게 해결하는 점심 한 끼" }
-        ],
-        "중식·일식": [
-          { name: "용강동 옛날짜장·해물짬뽕 중식당", memo: "양 푸짐하고 배달·홀 식사 모두 활발한 곳" },
-          { name: "용강동 수제 돈까스·모밀 전문점", memo: "바삭한 튀김옷에 소스 듬뿍 경양식 스타일" }
-        ],
-        "가벼운식사": [
-          { name: "용강동 대형 베이커리 카페 브런치", memo: "갓 구운 빵·샌드위치로 가벼운 점심 식사" }
-        ]
+        "한식·백반": ["용강한식백반", "공단백반집", "용강쌈밥정식"],
+        "국밥·찌개": ["용강국밥", "우리국밥용강", "용강김치찌개"],
+        "면·분식": ["동진강칼국수", "우리밀면", "용강국수"],
+        "중식·일식": ["용강반점", "용강돈까스", "용강초밥집"],
+        "가벼운식사": ["용강베이커리카페", "브런치하우스용강", "카페용강"]
       },
       "충효동": {
-        "한식·백반": [
-          { name: "충효동 백반·된장찌개 정식 식당", memo: "조용하고 정겨운 분위기의 동네 집밥 스타일" },
-          { name: "충효동 비빔밥·불고기 백반", memo: "속 편하고 깔끔하게 한 그릇 비우기 좋음" }
-        ],
-        "국밥·찌개": [
-          { name: "충효동 토종순대국밥·돼지국밥", memo: "얼큰 다대기 풀어 든든하게 먹는 국밥집" },
-          { name: "충효동 순두부찌개·제육 정식", memo: "가성비 좋고 인심 넉넉한 대학가 인근 식당" }
-        ],
-        "면·분식": [
-          { name: "충효동 바지락칼국수·해물파전", memo: "시원한 국물 맛이 일품인 로컬 면 요리집" },
-          { name: "충효동 분식·국수·김밥 식당", memo: "부담 없는 가격으로 가볍게 즐기는 분식" }
-        ],
-        "중식·일식": [
-          { name: "충효동 중식당·짬뽕밥 전문점", memo: "얼큰한 짬뽕 국물에 밥 말아 먹기 좋은 곳" },
-          { name: "충효동 치즈돈까스·덮밥 전문점", memo: "바삭한 돈까스와 우동 세트 인기" }
-        ],
-        "가벼운식사": [
-          { name: "충효동·무열왕릉 인근 카페 브런치", memo: "조용한 분위기에서 샌드위치·토스트 점심" }
-        ]
+        "한식·백반": ["충효한식당", "무열백반", "충효정식"],
+        "국밥·찌개": ["충효순대국밥", "충효국밥집", "충효찌개"],
+        "면·분식": ["충효칼국수", "충효국수", "충효분식"],
+        "중식·일식": ["충효중식당", "충효돈까스", "충효일식"],
+        "가벼운식사": ["충효카페", "브런치충효", "토스트앤커피충효"]
       },
       "석장동": {
-        "한식·백반": [
-          { name: "석장동 대학가 백반·제육덮밥", memo: "양 푸짐하고 가격 합리적인 한식 메뉴" },
-          { name: "석장동 돌솥비빔밥·된장정식", memo: "혼밥도 편하고 깔끔한 1인 한식상" }
-        ],
-        "국밥·찌개": [
-          { name: "석장동 뚝배기 김치찌개·부대찌개", memo: "보글보글 끓여 나오는 얼큰한 점심 찌개" },
-          { name: "석장동 돼지국밥·수육백반 식당", memo: "깔끔한 국물에 부추 듬뿍 넣어 먹는 국밥" }
-        ],
-        "면·분식": [
-          { name: "석장동 밀면·냉면·만두 전문점", memo: "시원한 육수에 찐만두 곁들이기 좋은 곳" },
-          { name: "석장동 떡볶이·김밥·국수 분식", memo: "간편하게 골라 먹는 분식 종합 메뉴" }
-        ],
-        "중식·일식": [
-          { name: "석장동 일식 돈까스·카레·우동", memo: "학생·직장인 모두 좋아하는 깔끔한 일식집" },
-          { name: "석장동 짜장·짬뽕·볶음밥 중식", memo: "빠른 조리와 푸짐한 양의 동네 중식당" }
-        ],
-        "가벼운식사": [
-          { name: "석장동 카페거리 샌드위치·와플", memo: "가볍게 브런치와 커피 즐기기 좋은 골목" }
-        ]
+        "한식·백반": ["석장백반", "석장한식당", "석장비빔밥"],
+        "국밥·찌개": ["석장돼지국밥", "석장찌개집", "석장순두부"],
+        "면·분식": ["석장밀면", "석장칼국수", "석장분식"],
+        "중식·일식": ["석장반점", "석장돈까스", "석장덮밥집"],
+        "가벼운식사": ["석장카페거리", "석장브런치", "샌드위치석장"]
       },
       "금장": {
-        "한식·백반": [
-          { name: "금장리·강변 생선구이·쌈밥 백반", memo: "주차 편하고 가족·직장인 모두 편한 한식당" },
-          { name: "금장 보리밥 정식·청국장 백반", memo: "구수한 장맛과 나물 반찬이 잘 나오는 집" }
-        ],
-        "국밥·찌개": [
-          { name: "금장 가마솥 소고기국밥·돼지국밥", memo: "진하게 우려낸 육수로 든든한 점심 한 끼" },
-          { name: "금장 순두부찌개·돌솥밥 전문점", memo: "따뜻한 솥밥에 숭늉까지 마무리하는 코스" }
-        ],
-        "면·분식": [
-          { name: "금장 손칼국수·수제비 맛집", memo: "시원한 멸치 육수와 겉절이 조화가 좋음" },
-          { name: "금장 잔치국수·김밥 분식집", memo: "부담 없이 들러 빠르게 식사하기 편한 곳" }
-        ],
-        "중식·일식": [
-          { name: "금장 해물짬뽕·탕수육 중식당", memo: "점심시간 단체·소규모 식사 모두 무난한 곳" },
-          { name: "금장 수제 돈까스·초밥 전문점", memo: "깔끔한 상차림으로 즐기는 일식 점심" }
-        ],
-        "가벼운식사": [
-          { name: "금장 강변 뷰 베이커리·브런치 카페", memo: "형산강 산책길 옆에서 가볍게 샌드위치 점심" }
-        ]
+        "한식·백반": ["금장한식당", "금장강변백반", "금장보리밥"],
+        "국밥·찌개": ["금장국밥", "금장소고기국밥", "금장찌개"],
+        "면·분식": ["금장칼국수", "금장국수집", "금장분식"],
+        "중식·일식": ["금장반점", "금장돈까스", "금장일식"],
+        "가벼운식사": ["금장카페", "강변브런치금장", "베이커리금장"]
       },
       "현곡": {
-        "한식·백반": [
-          { name: "현곡 하구리·금장 인근 한식 백반", memo: "주차 넉넉하고 집밥처럼 편안한 상차림" },
-          { name: "현곡 쌈밥·불고기 정식 식당", memo: "신선한 쌈 채소와 고기를 푸짐하게 즐기는 곳" }
-        ],
-        "국밥·찌개": [
-          { name: "현곡 로컬 돼지국밥·선지국밥", memo: "오래된 단골이 많은 구수한 국밥 전문점" },
-          { name: "현곡 김치찌개·된장찌개 백반집", memo: "얼큰하고 구수한 뚝배기 찌개 한 상" }
-        ],
-        "면·분식": [
-          { name: "현곡 옛날 손칼국수·콩국수", memo: "소박하지만 깊은 맛의 로컬 면 요리집" },
-          { name: "현곡 분식·비빔국수·김밥", memo: "간단하고 빠르게 한 끼 해결하기 좋은 식당" }
-        ],
-        "중식·일식": [
-          { name: "현곡 중화요리·짬뽕 전문점", memo: "푸짐한 건더기의 짬뽕과 짜장면 인기" },
-          { name: "현곡 경양식 돈까스·우동 식당", memo: "바삭한 돈까스에 따뜻한 우동 곁들이기" }
-        ],
-        "가벼운식사": [
-          { name: "현곡 전원형 베이커리 카페", memo: "여유로운 분위기에서 빵·샐러드 브런치" }
-        ]
+        "한식·백반": ["현곡한식당", "하구백반", "현곡정식"],
+        "국밥·찌개": ["현곡국밥", "현곡돼지국밥", "현곡찌개집"],
+        "면·분식": ["현곡손칼국수", "현곡국수", "현곡분식"],
+        "중식·일식": ["현곡반점", "현곡돈까스", "현곡초밥"],
+        "가벼운식사": ["현곡베이커리카페", "현곡브런치", "카페현곡"]
       },
       "시내(성동·노서)": {
-        "한식·백반": [
-          { name: "성동시장 보리밥·한식 뷔페 골목", memo: "정겨운 시장 인심에 반찬 가짓수 풍부한 보리밥" },
-          { name: "노서동·중앙시장 인근 백반 정식", memo: "생선구이·찌개 곁들인 든든한 시내 한식집" }
-        ],
-        "국밥·찌개": [
-          { name: "성동시장 전통 돼지국밥·순대국밥", memo: "경주 시내 대표 시장 국밥 골목의 진한 국물" },
-          { name: "노서동 소고기국밥·육개장 전문점", memo: "얼큰하고 깊은 맛으로 오랜 사랑받는 노포" }
-        ],
-        "면·분식": [
-          { name: "중앙시장·성동시장 칼국수·우동 골목", memo: "즉석에서 말아주는 따뜻한 국수와 김밥" },
-          { name: "시내 떡볶이·비빔국수·만두 분식", memo: "시장 구경 겸 가볍게 즐기는 분식 한 끼" }
-        ],
-        "중식·일식": [
-          { name: "시내 노포 중식당·간짜장·짬뽕", memo: "오랜 내공의 불향 가득한 중화요리" },
-          { name: "황오·노서동 일식 돈까스·초밥", memo: "깔끔하게 차려 나오는 정식 메뉴" }
-        ],
-        "가벼운식사": [
-          { name: "대릉원 돌담길·시내 브런치 카페", memo: "샌드위치·토스트에 커피 한 잔의 여유" }
-        ]
+        "한식·백반": ["성동보리밥", "중앙시장백반", "노서한식당"],
+        "국밥·찌개": ["중앙시장한우국밥", "성동돼지국밥", "노서국밥"],
+        "면·분식": ["교리김밥", "성동칼국수", "중앙분식당"],
+        "중식·일식": ["시내반점", "료미", "노서돈까스"],
+        "가벼운식사": ["대릉원카페", "시내브런치", "샌드위치시내"]
       },
       "황남·보문": {
-        "한식·백반": [
-          { name: "황리단길 한옥 비빔밥·불고기 정식", memo: "한옥 분위기 속에서 정갈하게 즐기는 한식" },
-          { name: "보문단지 쌈밥·한정식 전문점", memo: "주차 편리하고 상차림이 풍성한 한식당" }
-        ],
-        "국밥·찌개": [
-          { name: "황남동·보문 순두부찌개 전문점", memo: "경주 대표 메뉴인 몽글몽글 순두부 찌개 한 상" },
-          { name: "황남동 한우국밥·갈비탕 식당", memo: "진하고 깔끔한 고기 육수로 든든한 점심" }
-        ],
-        "면·분식": [
-          { name: "황리단길 밀면·비빔국수·육전", memo: "새콤달콤한 면 요리에 고소한 육전 조합" },
-          { name: "보문단지 해물칼국수·파전 식당", memo: "나들이 기분 내며 따뜻하게 먹는 칼국수" }
-        ],
-        "중식·일식": [
-          { name: "황리단길 수제 돈까스·카레·덮밥", memo: "감각적인 공간에서 즐기는 바삭한 돈까스" },
-          { name: "보문단지 중식당·해물짬뽕 전문", memo: "넓은 홀과 주차장으로 편하게 식사하는 곳" }
-        ],
-        "가벼운식사": [
-          { name: "황리단길·보문호수 브런치 베이커리", memo: "샐러드·샌드위치와 호수 뷰 커피 타임" }
-        ]
+        "한식·백반": ["향화정", "황남두꺼비식당", "포석로 소갈비찜"],
+        "국밥·찌개": ["경주 맷돌순두부", "황남순두부", "보문한우국밥"],
+        "면·분식": ["신라제면", "궁림바지락칼국수 경주본점", "불국사밀면"],
+        "중식·일식": ["소소함박 황리단길점", "황리단돈까스", "보문중식당"],
+        "가벼운식사": ["황리단브런치카페", "보문호수카페", "황남베이커리"]
       }
     };
 
@@ -904,7 +750,7 @@
       currentPicked = picked;
 
       document.getElementById("menuName").textContent = picked.name;
-      document.getElementById("menuTip").textContent = picked.tip;
+      document.getElementById("menuTip").textContent = `${picked.cat} · ${picked.memo}`;
       document.getElementById("quickActions").style.display = "flex";
 
       updateMapButtons(picked);
@@ -921,7 +767,7 @@
     function renderRecommendations(pickedMenu) {
       const allPlaces = loadPlaces();
 
-      // 1. 내 식당 수첩에서 현재 동네 + 뽑힌 메뉴 종류와 일치하는 식당 최우선
+      // 1. 내 식당 수첩에서 현재 동네 + 메뉴 종류가 맞는 식당 이름 우선
       const matchedMine = allPlaces
         .filter(p =>
           (selectedArea === "전체" || p.area === selectedArea) &&
@@ -930,34 +776,34 @@
         .map(p => ({
           area: p.area,
           name: p.name,
-          memo: p.memo || `${p.cat} 단골집`,
+          memo: p.memo || pickedMenu.memo,
           isMine: true
         }));
 
-      // 2. 선택된 동네 + 뽑힌 메뉴 종류에 맞는 추천 식당 데이터
+      // 2. 뽑힌 메뉴 종류에 맞는 실제 식당 이름 목록
       let matchedPresets = [];
       if (selectedArea === "전체") {
-        const areas = Object.keys(AREA_SPOTS);
-        const shuffled = [...areas].sort(() => Math.random() - 0.5);
-        for (const areaName of shuffled) {
-          const spots = AREA_SPOTS[areaName][pickedMenu.cat] || [];
-          if (spots.length > 0) {
-            const pickSpot = spots[Math.floor(Math.random() * spots.length)];
+        const areas = Object.keys(AREA_SHOPS).sort(() => Math.random() - 0.5);
+        for (const areaName of areas) {
+          const shopNames = (AREA_SHOPS[areaName] && AREA_SHOPS[areaName][pickedMenu.cat]) || [];
+          if (shopNames.length > 0) {
+            const pickName = shopNames[Math.floor(Math.random() * shopNames.length)];
             matchedPresets.push({
               area: areaName,
-              name: pickSpot.name,
-              memo: pickSpot.memo,
+              name: pickName,
+              memo: `${areaName} · ${pickedMenu.memo}`,
               isMine: false
             });
           }
           if (matchedPresets.length >= 2) break;
         }
       } else {
-        const spots = (AREA_SPOTS[selectedArea] && AREA_SPOTS[selectedArea][pickedMenu.cat]) || [];
-        matchedPresets = spots.map(s => ({
+        const shopNames = (AREA_SHOPS[selectedArea] && AREA_SHOPS[selectedArea][pickedMenu.cat]) || [];
+        const shuffledNames = [...shopNames].sort(() => Math.random() - 0.5);
+        matchedPresets = shuffledNames.slice(0, 2).map(shopName => ({
           area: selectedArea,
-          name: s.name,
-          memo: s.memo,
+          name: shopName,
+          memo: `${selectedArea} · ${pickedMenu.memo}`,
           isMine: false
         }));
       }
@@ -970,11 +816,11 @@
       const recList = document.getElementById("recList");
 
       recBox.style.display = "block";
-      recTitle.innerHTML = `<svg class="icon"><use href="#ico-store"/></svg><span>"${pickedMenu.cat}" 추천 식당</span>`;
-      recNote.textContent = matchedMine.length > 0 ? "내 수첩 단골집 우선 표시" : "지도에서 실제 영업시간 확인";
+      recTitle.innerHTML = `<svg class="icon"><use href="#ico-store"/></svg><span>추천 식당 (${pickedMenu.cat})</span>`;
+      recNote.textContent = matchedMine.length > 0 ? "내 수첩 단골집 우선" : "메뉴 바뀔 때마다 식당 변경";
 
       recList.innerHTML = displayItems.map(item => {
-        const q = encodeURIComponent(`경주 ${item.area} ${item.isMine ? item.name : pickedMenu.search}`);
+        const q = encodeURIComponent(`경주 ${item.area} ${item.name}`);
         const badgeHtml = item.isMine
           ? `<span class="tag-mine">내 수첩</span>`
           : `<span class="tag-area">${item.area}</span>`;
@@ -1038,10 +884,9 @@
       }
       document.getElementById("placeCat").value = currentPicked.cat;
       const nameInput = document.getElementById("placeName");
-      nameInput.value = `${currentPicked.search} 식당`;
+      nameInput.value = "";
       document.getElementById("logSection").scrollIntoView({ behavior: "smooth" });
       nameInput.focus();
-      nameInput.select();
     });
 
     // 내 식당 수첩 이동
@@ -1080,7 +925,7 @@
       document.getElementById("placeCount").textContent = `${list.length}곳 저장됨`;
 
       if (list.length === 0) {
-        container.innerHTML = `<div class="empty-msg">아직 저장된 식당이 없어요. 단골집을 추가해 두면 해당 메뉴가 뽑힐 때 가장 먼저 보여드려요!</div>`;
+        container.innerHTML = `<div class="empty-msg">아직 저장된 식당이 없어요. 단골집 이름을 추가해 두면 해당 메뉴가 뽑힐 때 가장 먼저 보여드려요!</div>`;
         return;
       }
 
@@ -1108,4 +953,306 @@
     renderPlaceList();
   </script>
 </body>
-</html>
+</html><!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오늘 점심 뭐 먹지?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #fdf8f3;
+      --bg-card: #ffffff;
+      --bg-soft: #f9f1e8;
+      --primary: #d96543;
+      --primary-deep: #b8492a;
+      --primary-soft: #fdece6;
+      --gold: #d98a2b;
+      --gold-soft: #fff5e6;
+      --olive: #437051;
+      --olive-soft: #e8f2eb;
+      --text-main: #2a211b;
+      --text-sub: #5e5047;
+      --text-muted: #8c7b70;
+      --border: #eedfd3;
+      --shadow: 0 10px 26px rgba(184, 73, 42, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Gowun Dodum", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(217, 138, 43, 0.13), transparent 45%),
+        radial-gradient(circle at top left, rgba(217, 101, 67, 0.11), transparent 45%),
+        var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 22px 16px 68px;
+    }
+    .icon {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      flex-shrink: 0;
+      vertical-align: -0.14em;
+    }
+    .wrap { max-width: 640px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    h1 {
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 27px;
+      font-weight: 400;
+      color: var(--text-main);
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h1 .icon { font-size: 24px; color: var(--primary); }
+    .log-open-btn {
+      border: 1px solid #e6cbb9;
+      background: #ffffff;
+      color: var(--primary-deep);
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .log-open-btn:hover { background: var(--bg-soft); }
+    .log-open-btn:active { transform: scale(0.98); }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .section-label {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .section-label-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .chip-group:last-child { margin-bottom: 0; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 14px;
+      min-height: 36px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .chip:hover { border-color: #dfb99e; }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(217, 101, 67, 0.24);
+    }
+    .chip.cat.active {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(67, 112, 81, 0.22);
+    }
+
+    .result-card {
+      background: linear-gradient(145deg, #ffffff 0%, var(--gold-soft) 100%);
+      border: 1px solid #f0d5b0;
+      border-top: 5px solid var(--primary);
+      border-radius: 26px;
+      padding: 22px 18px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 28px rgba(217, 138, 43, 0.12);
+    }
+    .result-badges {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .badge-area, .badge-cat {
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .badge-area { background: var(--primary-soft); color: var(--primary-deep); }
+    .badge-cat { background: var(--olive-soft); color: var(--olive); }
+    .menu-name {
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 29px;
+      font-weight: 400;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      min-height: 42px;
+    }
+    .menu-tip {
+      font-size: 14.5px;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+      min-height: 22px;
+    }
+
+    .quick-actions {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .mini-btn {
+      border: 1px solid #e4cbb6;
+      background: #ffffff;
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease;
+    }
+    .mini-btn:hover { background: var(--bg-soft); color: var(--text-main); }
+
+    .rec-box {
+      background: #ffffff;
+      border: 1px solid #edd8c0;
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+    .rec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .rec-title {
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 15.5px;
+      font-weight: 400;
+      color: var(--primary-deep);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rec-note { font-size: 12px; color: var(--text-muted); }
+    .rec-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: var(--bg-soft);
+      margin-bottom: 7px;
+    }
+    .rec-item:last-child { margin-bottom: 0; }
+    .rec-item.mine {
+      background: #fff9ef;
+      border: 1px solid #f2dfb9;
+    }
+    .rec-shop-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tag-mine {
+      font-size: 11.5px;
+      font-weight: 400;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid #f0d2a2;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .tag-area {
+      font-size: 11.5px;
+      font-weight: 400;
+      background: var(--primary-soft);
+      color: var(--primary-deep);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .rec-shop-sub { font-size: 13px; color: var(--text-sub); margin-top: 2px; }
+    .rec-map-btn {
+      flex-shrink: 0;
+      border: 1px solid #cfe0d4;
+      background: var(--olive-soft);
+      color: var(--olive);
+      font-size: 13px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .pick-btn {
+      width: 100%;
+      border: 0;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
+      color: #ffffff;
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 19px;
+      font-weight: 40
