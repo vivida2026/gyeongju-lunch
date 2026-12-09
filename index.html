@@ -516,7 +516,7 @@
       </div>
 
       <div class="menu-name" id="menuName">버튼을 눌러 점심을 골라보세요!</div>
-      <div class="menu-tip" id="menuTip">동네를 누르면 추천 메뉴와 실제 식당 이름이 함께 나옵니다</div>
+      <div class="menu-tip" id="menuTip">동네를 누르면 추천 메뉴와 실제 식당이 함께 나옵니다</div>
 
       <div class="quick-actions" id="quickActions" style="display:none;">
         <button type="button" class="mini-btn" id="rerollBtn">
@@ -592,7 +592,7 @@
         </select>
       </div>
       <div class="full-row">
-        <input type="text" class="input-field" id="placeName" placeholder="식당 이름 (예: 이가국밥, 용강국밥)" />
+        <input type="text" class="input-field" id="placeName" placeholder="식당 이름 (예: 다왕갈비탕, 태스시)" />
       </div>
       <div class="full-row">
         <input type="text" class="input-field" id="placeMemo" placeholder="한줄 메모 (예: 국물 진함, 점심 단골)" />
@@ -608,7 +608,7 @@
       { id: "m1", name: "돼지국밥 · 순대국밥", cat: "국밥·찌개", search: "돼지국밥", memo: "뜨끈한 국밥 한 그릇" },
       { id: "m2", name: "김치찌개 · 제육볶음 정식", cat: "국밥·찌개", search: "김치찌개", memo: "찌개·정식 점심" },
       { id: "m3", name: "순두부찌개 · 돌솥밥", cat: "국밥·찌개", search: "순두부찌개", memo: "순두부찌개·돌솥밥" },
-      { id: "m4", name: "소고기국밥 · 육개장", cat: "국밥·찌개", search: "소고기국밥", memo: "소고기국밥·육개장" },
+      { id: "m4", name: "소고기국밥 · 갈비탕", cat: "국밥·찌개", search: "갈비탕", memo: "갈비탕·국밥 한 끼" },
       { id: "m5", name: "생선구이 백반", cat: "한식·백반", search: "생선구이", memo: "생선구이·백반 정식" },
       { id: "m6", name: "쌈밥 정식 · 불고기 백반", cat: "한식·백반", search: "쌈밥", memo: "쌈밥·불고기 백반" },
       { id: "m7", name: "비빔밥 · 돌솥비빔밥", cat: "한식·백반", search: "비빔밥", memo: "비빔밥·한식 정식" },
@@ -623,117 +623,61 @@
       { id: "m16", name: "토스트 · 브런치 플레이트", cat: "가벼운식사", search: "브런치", memo: "토스트·브런치" }
     ];
 
-    const REAL_SHOPS = {
+    // 실제 영업 이력이 확인된 경주 식당만 수록
+    const VERIFIED_SHOPS = {
       "성건동": {
         "한식·백반": [
-          { name: "홍시", memo: "성건동 한식·정식" }
+          { name: "홍시", query: "경주 성건동 홍시", memo: "불고기한정식·낙지볶음" }
         ],
         "면·분식": [
-          { name: "사랑채국시집", memo: "성건동 국수·칼국수" },
-          { name: "중앙분식", memo: "성건동 분식·김밥" }
+          { name: "사랑채국시집", query: "경주 성건동 사랑채국시집", memo: "손국시·김치만두" },
+          { name: "중앙분식", query: "경주 성건동 중앙분식", memo: "칼국수·수제비·잔치국수" }
         ],
         "중식·일식": [
-          { name: "영양반점앤밀면", memo: "성건동 중식·밀면" }
+          { name: "영양반점앤밀면", query: "경주 성건동 영양반점앤밀면", memo: "짜장·짬뽕·밀면" }
         ],
         "가벼운식사": [
-          { name: "슈만과 클라라", memo: "성건동 베이커리·커피" },
-          { name: "오마이커스터드", memo: "성건동 디저트·카페" },
-          { name: "크레숑", memo: "성건동 베이커리 카페" }
+          { name: "슈만과 클라라", query: "경주 성건동 슈만과클라라", memo: "로스터리 카페·커피" },
+          { name: "오마이커스터드", query: "경주 성건동 오마이커스터드", memo: "디저트·카페" },
+          { name: "크레숑", query: "경주 성건동 크레숑", memo: "파스타·피자·브런치" }
         ]
       },
       "황성동": {
-        "국밥·찌개": [
-          { name: "이가국밥", memo: "황성동 국밥" }
+        "한식·백반": [
+          { name: "마장동숯불구이 황성점", query: "경주 마장동숯불구이 황성점", memo: "돼지갈비·생오겹살" },
+          { name: "황성 숯불갈비", query: "경주 황성 숯불갈비", memo: "돼지갈비·된장국수" }
         ]
       },
       "용황동": {
         "한식·백반": [
-          { name: "한티재 경주용황점", memo: "보쌈·막국수·순두부전골" }
+          { name: "샤브20 경주점", query: "경주 샤브20 경주점", memo: "샤브샤브·월남쌈" }
         ],
         "국밥·찌개": [
-          { name: "다왕갈비탕 경주직영점", memo: "용황동 갈비탕·갈비찜" },
-          { name: "꾸석지돌판한우 용황점", memo: "용황동 한우 점심" }
+          { name: "다왕갈비탕 경주직영점", query: "경주 다왕갈비탕 경주직영점", memo: "갈비탕·갈비찜·육전" }
+        ],
+        "중식·일식": [
+          { name: "오유미당 경주용황점", query: "경주 오유미당 경주용황점", memo: "돈카츠·쌀국수" }
         ]
       },
       "동천동": {
+        "한식·백반": [
+          { name: "동천 부경숯불갈비", query: "경주 동천 부경숯불갈비", memo: "갈비찜·갈비탕·된장찌개" },
+          { name: "홍은식당", query: "경주 동천동 홍은식당", memo: "동천동 한식당" }
+        ],
         "국밥·찌개": [
-          { name: "양정국밥", memo: "동천동 국밥" }
+          { name: "경상도추어탕", query: "경주 동천동 경상도추어탕", memo: "추어정식·추어튀김" }
+        ],
+        "가벼운식사": [
+          { name: "벤자마스카페", query: "경주 벤자마스카페", memo: "브런치·베이커리 카페" }
         ]
       },
       "용강동": {
-        "한식·백반": [
-          { name: "경주가도시락", memo: "용강동 점심 한식뷔페" }
-        ],
-        "국밥·찌개": [
-          { name: "용강국밥", memo: "용강동 국밥" }
-        ],
         "면·분식": [
-          { name: "우리밀면", memo: "용강동 물밀면·비빔밀면" },
-          { name: "동진강칼국수", memo: "용강동 칼국수" }
+          { name: "우리밀면", query: "경주 용강동 우리밀면", memo: "물밀면·비빔밀면·찐만두" }
         ],
         "중식·일식": [
-          { name: "용문각", memo: "용강동 중식당·짬뽕·탕수육" },
-          { name: "태스시", memo: "용강동 초밥·돈카츠" }
-        ]
-      },
-      "충효동": {
-        "한식·백반": [
-          { name: "정담", memo: "충효동 정담정식·돌솥밥정식" },
-          { name: "경주꽃게장", memo: "충효동 게장·솥밥 정식" }
-        ],
-        "국밥·찌개": [
-          { name: "팔조리맷돌순두부", memo: "충효동 순두부찌개" }
-        ],
-        "면·분식": [
-          { name: "금산재칼국수", memo: "들깨칼국수·칼국수·부추전" },
-          { name: "허밍", memo: "충효동 분식" }
-        ],
-        "중식·일식": [
-          { name: "선도소바", memo: "충효동 메밀소바·돈가스" }
-        ],
-        "가벼운식사": [
-          { name: "로만티시", memo: "충효동 브런치 카페" }
-        ]
-      },
-      "시내(성동·노서)": {
-        "한식·백반": [
-          { name: "신구돌솥밥", memo: "노서동 영양돌솥밥·된장찌개" },
-          { name: "경주뷔페식당", memo: "성동시장 한식뷔페·비빔밥" },
-          { name: "가마솥족발", memo: "노서동 보쌈정식·족발" }
-        ],
-        "국밥·찌개": [
-          { name: "경주 중앙시장 한우국밥", memo: "중앙시장 한우국밥" }
-        ],
-        "면·분식": [
-          { name: "교리김밥", memo: "경주 계란지단 김밥·잔치국수" },
-          { name: "명동쫄면", memo: "시내 쫄면·유부쫄면" }
-        ],
-        "중식·일식": [
-          { name: "강동미엔", memo: "노서동 중식당·부추백짬뽕" },
-          { name: "심야라멘트럭 경주점", memo: "노서동 돈코츠라멘" },
-          { name: "료미", memo: "황남·시내 일식 덮밥·소바" }
-        ],
-        "가벼운식사": [
-          { name: "TAK베이커리", memo: "노서동 베이커리·커피" },
-          { name: "데네브베이커리", memo: "노서동 릉뷰 베이커리" }
-        ]
-      },
-      "황남·보문": {
-        "한식·백반": [
-          { name: "향화정", memo: "황남동 꼬막비빔밥·육회비빔밥" },
-          { name: "황남두꺼비식당", memo: "황남동 한식·갈비찜" },
-          { name: "함양집", memo: "보문 한우물회·육회비빔밥" },
-          { name: "보문뜰", memo: "보문 한정식·떡갈비" }
-        ],
-        "국밥·찌개": [
-          { name: "경주 맷돌순두부", memo: "보문 순두부찌개" }
-        ],
-        "면·분식": [
-          { name: "신라제면", memo: "황남동 칼국수·해물파전" },
-          { name: "궁림바지락칼국수 경주본점", memo: "보문 바지락칼국수" }
-        ],
-        "중식·일식": [
-          { name: "소소함박 황리단길점", memo: "황남동 함박스테이크" }
+          { name: "용문각", query: "경주 용강동 용문각", memo: "짬뽕·간짜장·탕수육" },
+          { name: "태스시", query: "경주 용강동 태스시", memo: "특선초밥·수제돈카츠" }
         ]
       }
     };
@@ -801,6 +745,7 @@
     function renderRecommendations(pickedMenu) {
       const allPlaces = loadPlaces();
 
+      // 1. 내 식당 수첩에서 현재 동네 + 메뉴 종류가 맞는 식당 이름 우선
       const matchedMine = allPlaces
         .filter(p =>
           (selectedArea === "전체" || p.area === selectedArea) &&
@@ -815,45 +760,47 @@
           isSearchFallback: false
         }));
 
-      let matchedReal = [];
+      // 2. 실제 영업 확인된 식당 목록에서 매칭
+      let matchedVerified = [];
       if (selectedArea === "전체") {
-        const areas = Object.keys(REAL_SHOPS).sort(() => Math.random() - 0.5);
+        const areas = Object.keys(VERIFIED_SHOPS).sort(() => Math.random() - 0.5);
         for (const areaName of areas) {
-          const shops = (REAL_SHOPS[areaName] && REAL_SHOPS[areaName][pickedMenu.cat]) || [];
+          const shops = (VERIFIED_SHOPS[areaName] && VERIFIED_SHOPS[areaName][pickedMenu.cat]) || [];
           if (shops.length > 0) {
             const pickShop = shops[Math.floor(Math.random() * shops.length)];
-            matchedReal.push({
+            matchedVerified.push({
               area: areaName,
               name: pickShop.name,
               memo: `${areaName} · ${pickShop.memo}`,
-              query: `경주 ${pickShop.name}`,
+              query: pickShop.query,
               isMine: false,
               isSearchFallback: false
             });
           }
-          if (matchedReal.length >= 2) break;
+          if (matchedVerified.length >= 2) break;
         }
       } else {
-        const shops = (REAL_SHOPS[selectedArea] && REAL_SHOPS[selectedArea][pickedMenu.cat]) || [];
+        const shops = (VERIFIED_SHOPS[selectedArea] && VERIFIED_SHOPS[selectedArea][pickedMenu.cat]) || [];
         const shuffled = [...shops].sort(() => Math.random() - 0.5);
-        matchedReal = shuffled.slice(0, 2).map(shop => ({
+        matchedVerified = shuffled.slice(0, 2).map(shop => ({
           area: selectedArea,
           name: shop.name,
           memo: `${selectedArea} · ${shop.memo}`,
-          query: `경주 ${shop.name}`,
+          query: shop.query,
           isMine: false,
           isSearchFallback: false
         }));
       }
 
-      let displayItems = [...matchedMine, ...matchedReal].slice(0, 3);
+      let displayItems = [...matchedMine, ...matchedVerified].slice(0, 3);
 
+      // 등록된 가게가 아직 없는 동네·메뉴 조합은 지어내지 않고 지도에서 주변 가게 바로 검색
       if (displayItems.length === 0) {
         const areaText = selectedArea === "전체" ? "경주" : `경주 ${selectedArea}`;
         displayItems = [{
           area: selectedArea,
-          name: `${areaText} ${pickedMenu.search} 식당 지도에서 보기`,
-          memo: "단골집을 수첩에 저장해 두면 다음부터 식당 이름이 바로 뜹니다",
+          name: `${areaText} "${pickedMenu.search}" 주변 식당 찾기`,
+          memo: "네이버 지도에서 영업 중인 식당 목록이 바로 열립니다",
           query: `${areaText} ${pickedMenu.search}`,
           isMine: false,
           isSearchFallback: true
@@ -943,7 +890,63 @@
 
     document.getElementById("savePlaceBtn").addEventListener("click", () => {
       const area = document.getElementById("placeArea").value;
-      const cat = document.getElementBy<!DOCTYPE html>
+      const cat = document.getElementById("placeCat").value;
+      const name = document.getElementById("placeName").value.trim();
+      const memo = document.getElementById("placeMemo").value.trim();
+
+      if (!name) {
+        alert("식당 이름을 입력해 주세요!");
+        document.getElementById("placeName").focus();
+        return;
+      }
+
+      const list = loadPlaces();
+      list.unshift({ id: Date.now(), area, cat, name, memo });
+      savePlaces(list);
+
+      document.getElementById("placeName").value = "";
+      document.getElementById("placeMemo").value = "";
+      renderPlaceList();
+      if (currentPicked) {
+        renderRecommendations(currentPicked);
+      }
+    });
+
+    function renderPlaceList() {
+      const list = loadPlaces();
+      const container = document.getElementById("placeList");
+      document.getElementById("placeCount").textContent = `${list.length}곳 저장됨`;
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-msg">아직 저장된 식당이 없어요. 단골집 이름을 추가해 두면 해당 메뉴가 뽑힐 때 가장 먼저 보여드려요!</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => `
+        <div class="place-item">
+          <div>
+            <div class="place-meta">${item.area} · ${item.cat}</div>
+            <div class="place-title">${item.name}</div>
+            ${item.memo ? `<div class="place-memo">${item.memo}</div>` : ""}
+          </div>
+          <button type="button" class="del-btn" onclick="deletePlace(${item.id})">삭제</button>
+        </div>
+      `).join("");
+    }
+
+    window.deletePlace = function(id) {
+      const updated = loadPlaces().filter(item => item.id !== id);
+      savePlaces(updated);
+      renderPlaceList();
+      if (currentPicked) {
+        renderRecommendations(currentPicked);
+      }
+    };
+
+    renderPlaceList();
+  </script>
+</body>
+</html><!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
@@ -1254,4 +1257,116 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.12s ease
+      transition: transform 0.12s ease;
+    }
+    .pick-btn:active { transform: scale(0.98); }
+
+    .sub-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .sub-btn {
+      flex: 1;
+      border: 1px solid #e2cbb8;
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .sub-btn:hover { background: var(--bg-soft); }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .input-field, .select-field {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14.5px;
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+    .full-row { margin-bottom: 8px; }
+    .save-place-btn {
+      width: 100%;
+      border: 0;
+      background: var(--olive);
+      color: #ffffff;
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      padding: 12px;
+      border-radius: 13px;
+      cursor: pointer;
+    }
+    .place-item {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: 15px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .place-meta { font-size: 12.5px; color: var(--primary); }
+    .place-title { font-size: 15.5px; font-weight: 700; color: var(--text-main); margin-top: 1px; }
+    .place-memo { font-size: 13.5px; color: var(--text-sub); margin-top: 2px; }
+    .del-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px 6px;
+      white-space: nowrap;
+    }
+    .del-btn:hover { color: var(--primary-deep); }
+    .empty-msg {
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      padding: 14px 4px 4px;
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 24px; }
+      .menu-name { font-size: 25px; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
+    <symbol id="ico-bowl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 11h16a1 1 0 0 1 1 1 8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8 1 1 0 0 1 1-1Z"/>
+      <path d="M8 7c0-1.5 1-2.5 1-4"/>
+      <path d="M12 7c0-1.5 1-2.5 1-4"/>
+      <path d="M16 7c0-1.5 1-2.5 1-4"/>
+    </symbol>
+    <symbol id="ico-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+    </symbol>
+    <symbol id="ico-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+      <circle cx="12" cy="10" r="3"/>
+    </symbol>
+    <symbol id="ico-utensils" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+      <path d="M7 2v20"/>
+      <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+    </symbol>
+    <symbol id="ico-dice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="18" height="18" x="3" y="3" rx="4"/>
+      <circle cx="8.5" cy="8.5" r="1" fill="currentColor"/>
+      <circle cx="15.5" cy="8.5" r="1" fill="currentColor"/>
+      <circle cx="12" cy="12" r="1" fill="currentColor"/>
+      <circle cx="8.5" cy="15.5" r="1" fill="currentColor"/>
+      <circle cx="15.5" cy="15.5
