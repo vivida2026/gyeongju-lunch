@@ -119,7 +119,10 @@
 </div>
 
 <script>
-var area = "전체", cat = "전체", last = "";
+var area = "전체";
+var cat = "전체";
+var last = "";
+
 var MENUS = [
   {c:"한식·백반",m:"쌈밥 정식",t:"신선한 쌈 채소와 제육·불고기 한 상",k:"쌈밥",s:[{n:"정록쌈밥",a:"황남·보문",d:"대릉원 인근 쌈밥"},{n:"경주단골식당",a:"충효동",d:"숯불 불고기 쌈밥"}]},
   {c:"한식·백반",m:"한식 백반 · 정식",t:"정갈한 반찬과 따뜻한 집밥 스타일",k:"한식 정식",s:[{n:"정담",a:"충효동",d:"정담정식·돌솥밥"},{n:"보문뜰",a:"황남·보문",d:"한정식 한 상"}]},
@@ -140,72 +143,79 @@ var MENUS = [
   {c:"돈까스·양식",m:"파스타 · 리조또",t:"분위기와 맛을 함께 챙기는 양식 점심",k:"파스타",s:[]}
 ];
 
-function url(q){return "https://map.naver.com/p/search/"+encodeURIComponent(q);}
-function getList(){try{return JSON.parse(localStorage.getItem("gj_places")||"[]");}catch(e){return [];}}
-
-function setArea(el,v){
-  document.querySelectorAll("#areas .chip").forEach(function(b){b.classList.remove("on");});
-  el.classList.add("on"); area=v;
-  document.getElementById("bArea").textContent=v==="전체"?"📍 경주 전체":"📍 경주 "+v;
-  if(v!=="전체") document.getElementById("pArea").value=v;
-  document.getElementById("mapBtn").href=url((v==="전체"?"경주":"경주 "+v)+" "+(last||"점심 맛집"));
+function makeUrl(q) {
+  return "https://map.naver.com/p/search/" + encodeURIComponent(q);
 }
 
-function setCat(el,v){
-  document.querySelectorAll("#cats .chip").forEach(function(b){b.classList.remove("on");});
-  el.classList.add("on"); cat=v;
-  document.getElementById("bCat").textContent=v==="전체"?"🥢 전체 메뉴":"🥢 "+v;
-  if(v!=="전체") document.getElementById("pCat").value=v;
-}
-
-function pickMenu(){
-  var pool=MENUS.filter(function(x){return cat==="전체"||x.c===cat;});
-  var pick=pool[Math.floor(Math.random()*pool.length)];
-  if(pool.length>1 && pick.m===last){
-    var o=pool.filter(function(x){return x.m!==last;});
-    pick=o[Math.floor(Math.random()*o.length)];
+function getList() {
+  try {
+    return JSON.parse(localStorage.getItem("gj_places") || "[]");
+  } catch (e) {
+    return [];
   }
-  last=pick.m;
-  document.getElementById("mName").textContent=pick.m;
-  document.getElementById("mTip").textContent=pick.t;
-  document.getElementById("bCat").textContent="🥢 "+pick.c;
-
-  var aLabel=area==="전체"?"경주 전체":"경주 "+area;
-  document.getElementById("mapBtn").href=url(aLabel+" "+pick.k+" 맛집");
-  document.getElementById("recTitle").textContent="🏆 "+aLabel+" · '"+pick.m+"' 추천 식당";
-
-  var mine=getList().filter(function(p){return (area==="전체"||p.a===area)&&(cat==="전체"||p.c===pick.c);});
-  var built=(area==="전체"?pick.s:pick.s.filter(function(x){return x.a===area;}));
-
-  var html="";
-  mine.forEach(function(p){
-    html+='<div class="rec-row"><div><b>⭐ '+p.n+' (내 수첩)</b><br><small>'+p.a+' · '+p.m+'</small></div><a class="rec-btn" href="'+url("경주 "+p.a+" "+p.n)+'" target="_blank">지도·리뷰</a></div>';
-  });
-  built.forEach(function(s){
-    html+='<div class="rec-row"><div><b>'+s.n+'</b><br><small>'+s.a+' · '+s.d+'</small></div><a class="rec-btn" href="'+url("경주 "+s.a+" "+s.n)+'" target="_blank">지도·리뷰</a></div>';
-  });
-  html+='<div class="rec-row" style="background:#fff8ef"><div><b>🔎 '+aLabel+' \''+pick.k+'\' 리뷰순 보기</b><br><small>네이버 지도에서 [리뷰 많은 순] 눌러 확인</small></div><a class="rec-btn" href="'+url(aLabel+" "+pick.k+" 맛집")+'" target="_blank">리뷰순 열기</a></div>';
-
-  document.getElementById("recList").innerHTML=html;
-  document.getElementById("recBox").style.display="block";
 }
 
-function toLog(){
-  if(last) document.getElementById("pMenu").value=last;
-  document.getElementById("log").scrollIntoView({behavior:"smooth"});
-  document.getElementById("pName").focus();
+function setArea(el, v) {
+  var btns = document.querySelectorAll("#areas .chip");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].classList.remove("on");
+  }
+  el.classList.add("on");
+  area = v;
+  document.getElementById("bArea").textContent = (v === "전체") ? "📍 경주 전체" : ("📍 경주 " + v);
+  if (v !== "전체") {
+    document.getElementById("pArea").value = v;
+  }
+  document.getElementById("mapBtn").href = makeUrl(((v === "전체") ? "경주" : ("경주 " + v)) + " " + (last || "점심 맛집"));
 }
 
-function addPlace(){
-  var a=document.getElementById("pArea").value, c=document.getElementById("pCat").value;
-  var n=document.getElementById("pName").value.trim(), m=document.getElementById("pMenu").value.trim();
-  var d=document.getElementById("pMemo").value.trim();
-  if(!n||!m){alert("식당 이름과 대표 메뉴를 입력해 주세요!");return;}
-  var list=getList(); list.unshift({a:a,c:c,n:n,m:m,d:d});
-  localStorage.setItem("gj_places",JSON.stringify(list));
-  document.getElementById("pName").value=""; document.getElementById("pMenu").value=""; document.getElementById("pMemo").value="";
-  showPlaces();
+function setCat(el, v) {
+  var btns = document.querySelectorAll("#cats .chip");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].classList.remove("on");
+  }
+  el.classList.add("on");
+  cat = v;
+  document.getElementById("bCat").textContent = (v === "전체") ? "🥢 전체 메뉴" : ("🥢 " + v);
+  if (v !== "전체") {
+    document.getElementById("pCat").value = v;
+  }
 }
 
-function delPlace(i){
-  var list=getList(); list.splice(i,1);
+function pickMenu() {
+  var pool = [];
+  for (var i = 0; i < MENUS.length; i++) {
+    if (cat === "전체" || MENUS[i].c === cat) {
+      pool.push(MENUS[i]);
+    }
+  }
+  var pick = pool[Math.floor(Math.random() * pool.length)];
+  if (pool.length > 1 && pick.m === last) {
+    var others = [];
+    for (var j = 0; j < pool.length; j++) {
+      if (pool[j].m !== last) others.push(pool[j]);
+    }
+    pick = others[Math.floor(Math.random() * others.length)];
+  }
+  last = pick.m;
+
+  document.getElementById("mName").textContent = pick.m;
+  document.getElementById("mTip").textContent = pick.t;
+  document.getElementById("bCat").textContent = "🥢 " + pick.c;
+
+  var aLabel = (area === "전체") ? "경주 전체" : ("경주 " + area);
+  document.getElementById("mapBtn").href = makeUrl(aLabel + " " + pick.k + " 맛집");
+  document.getElementById("recTitle").textContent = "🏆 " + aLabel + " · " + pick.m + " 추천 식당";
+
+  var saved = getList();
+  var html = "";
+
+  for (var k = 0; k < saved.length; k++) {
+    var p = saved[k];
+    if ((area === "전체" || p.a === area) && (cat === "전체" || p.c === pick.c)) {
+      html += '<div class="rec-row"><div><b>⭐ ' + p.n + ' (내 수첩)</b><br><small>' + p.a + ' · ' + p.m + '</small></div><a class="rec-btn" href="' + makeUrl("경주 " + p.a + " " + p.n) + '" target="_blank">지도·리뷰</a></div>';
+    }
+  }
+
+  for (var s = 0; s < pick.s.length; s++) {
+    var shop =
