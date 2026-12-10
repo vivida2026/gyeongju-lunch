@@ -51,9 +51,10 @@
     padding-bottom:calc(216px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
   }
   main{max-width:600px;margin:0 auto;padding:18px 14px 10px}
-  header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 2px 14px}
+  header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:2px 2px 14px}
   h1{font-size:21px;line-height:1.25;margin:0;letter-spacing:-.03em;font-weight:800}
   .header-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+  .header-top{display:flex;align-items:center;gap:8px}
   .byline{color:var(--sub);font-size:11px;font-weight:600;letter-spacing:.04em;opacity:.8;line-height:1;padding-right:2px}
   .badge{
     flex:none;font-size:12px;font-weight:700;color:var(--accent);
@@ -170,14 +171,22 @@
   footer{margin-top:14px;color:var(--sub);font-size:11.5px;line-height:1.6;text-align:center;padding:0 6px}
   @media (prefers-reduced-motion: reduce){ #drawBtn:active{transform:none} }
 
-  .install-btn{
+  .install-btn,.share-btn{
     appearance:none;cursor:pointer;font:inherit;font-size:12px;font-weight:800;
     display:inline-flex;align-items:center;gap:5px;min-height:34px;
     padding:6px 11px;border-radius:999px;
     background:var(--card);color:var(--accent);border:1.5px solid var(--accent);
   }
-  .install-btn svg{width:14px;height:14px;flex:none}
-  .install-btn:active{transform:scale(.97)}
+  .install-btn svg,.share-btn svg{width:14px;height:14px;flex:none}
+  .install-btn:active,.share-btn:active{transform:scale(.97)}
+  .share-toast{
+    position:fixed;left:50%;transform:translateX(-50%);z-index:60;
+    bottom:calc(158px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    max-width:calc(100vw - 32px);text-align:center;word-break:keep-all;
+    background:var(--deep);color:#f2f7f4;font-size:13.5px;font-weight:700;line-height:1.45;
+    padding:11px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(10,20,16,.28);
+  }
+  .share-toast[hidden]{display:none}
   @media (display-mode: standalone){ .install-btn{display:none} }
   .install-overlay{
     position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;
@@ -208,12 +217,13 @@
     background:var(--accent);color:var(--accent-ink);
   }
   @media (min-width:640px){ .install-overlay{align-items:center} }
-  @media (prefers-reduced-motion: reduce){ .install-btn:active{transform:none} }
+  @media (prefers-reduced-motion: reduce){ .install-btn:active,.share-btn:active{transform:none} }
   /* widget */
   #widget{display:none}
   html[data-hatch-view="widget"] body{padding-bottom:0}
   html[data-hatch-view="widget"] main, html[data-hatch-view="widget"] .drawbar,
-  html[data-hatch-view="widget"] .install-overlay{display:none!important}
+  html[data-hatch-view="widget"] .install-overlay,
+  html[data-hatch-view="widget"] .share-toast{display:none!important}
   html[data-hatch-view="widget"] #widget{
     display:flex;flex-direction:column;justify-content:center;gap:6px;
     height:100vh;padding:24px;color:var(--ink);
@@ -240,9 +250,12 @@
       <p class="visited-line" id="visitedLine"></p>
     </div>
     <div class="header-side">
-      <span class="byline">by 정원</span>
-      <span class="badge" id="countBadge"></span>
+      <div class="header-top">
+        <span class="byline">by 정원</span>
+        <span class="badge" id="countBadge"></span>
+      </div>
       <button class="install-btn" id="installBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>홈 화면에 추가</button>
+      <button class="share-btn" id="shareBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>공유하기</button>
     </div>
   </header>
 
@@ -279,6 +292,7 @@
     <button class="install-close" id="installClose" type="button">닫기</button>
   </div>
 </div>
+<div class="share-toast" id="shareToast" role="status" aria-live="polite" hidden></div>
 <div class="drawbar"><button class="unvisited-toggle" id="unvisitedToggle" type="button" role="switch" aria-checked="false"><span>안 가본 곳만 보기</span><span class="switch" aria-hidden="true"><span class="knob"></span></span></button><p class="pool-line" id="poolLine" aria-live="polite"></p><button id="drawBtn" type="button">뽑기</button></div>
 
 <section id="widget" aria-label="오늘 점심 뽑기">
@@ -895,6 +909,59 @@ updateBtn();
   });
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape") closeGuide();
+  });
+})();
+
+// 공유하기: 폰의 기본 공유 창을 띄우고, 안 되는 환경에서는 주소를 복사한다
+(function(){
+  var SHARE_TITLE = "오늘 점심 뭐 먹지? - 경주 점심 뽑기";
+  var SHARE_URL = "https://vivida2026.github.io/gyeongju-lunch/";
+  var btn = document.getElementById("shareBtn");
+  var toast = document.getElementById("shareToast");
+  var toastTimer = null;
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.hidden = true; }, 2400);
+  }
+  function copyFallback(){
+    var ta = document.createElement("textarea");
+    ta.value = SHARE_URL;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyLink(){
+    function done(ok){
+      showToast(ok ? "링크가 복사됐어요" : "주소를 복사해 주세요: " + SHARE_URL);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(SHARE_URL).then(
+        function(){ done(true); },
+        function(){ done(copyFallback()); }
+      );
+    } else {
+      done(copyFallback());
+    }
+  }
+  btn.addEventListener("click", function(){
+    if (navigator.share){
+      navigator.share({ title: SHARE_TITLE, url: SHARE_URL }).catch(function(err){
+        // 사용자가 공유 창을 그냥 닫은 경우엔 아무것도 하지 않는다
+        if (err && err.name === "AbortError") return;
+        copyLink();
+      });
+    } else {
+      copyLink();
+    }
   });
 })();
 
