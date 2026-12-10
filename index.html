@@ -60,13 +60,15 @@
     color:var(--accent-ink);font-size:11px;font-weight:800;
   }
   .step .hint2{margin-left:auto;color:var(--sub);font-size:12px;font-weight:500}
-  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
   .chip{
     appearance:none;border:1px solid transparent;background:var(--chip);color:var(--ink);
-    font:inherit;font-size:13.5px;font-weight:600;padding:8px 11px;border-radius:10px;
-    cursor:pointer;min-height:38px;
+    font:inherit;font-size:13px;font-weight:600;padding:7px 3px;border-radius:10px;
+    cursor:pointer;min-height:50px;line-height:1.25;word-break:keep-all;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    text-align:center;
   }
-  .chip small{color:var(--sub);font-weight:500;font-size:11px;margin-left:4px}
+  .chip small{color:var(--sub);font-weight:500;font-size:11px}
   .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
   .chip[aria-pressed="true"] small{color:inherit;opacity:.75}
   #menuChips .chip[aria-pressed="true"]{background:var(--amber);color:var(--amber-ink)}
