@@ -107,6 +107,34 @@
   }
   #drawBtn:active{transform:scale(.985)}
   #drawBtn:disabled{opacity:.5}
+  .visited-line{color:var(--accent);font-size:12.5px;font-weight:700;margin:3px 0 0}
+  .check-btn{
+    appearance:none;cursor:pointer;font:inherit;font-size:13px;font-weight:700;
+    min-height:38px;padding:8px 14px;border-radius:999px;
+    background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.22);
+  }
+  .check-btn[aria-pressed="true"]{background:var(--amber);color:var(--amber-ink);border-color:transparent}
+  .list-toggle{
+    appearance:none;width:100%;cursor:pointer;font:inherit;font-size:14px;font-weight:800;
+    min-height:44px;padding:11px 14px;border-radius:12px;
+    background:var(--chip);color:var(--ink);border:1px solid var(--line);
+  }
+  .list-note{color:var(--sub);font-size:12px;margin:9px 2px 0;line-height:1.5}
+  .rest-list{margin-top:10px;display:flex;flex-direction:column}
+  .rest-row{
+    display:flex;align-items:center;gap:10px;padding:10px 2px;
+    border-top:1px solid var(--line);
+  }
+  .rest-info{flex:1;min-width:0}
+  .rest-name{font-size:14px;font-weight:700;line-height:1.35;word-break:keep-all}
+  .rest-name .tick{color:var(--accent);font-weight:800;margin-right:4px}
+  .rest-meta{color:var(--sub);font-size:12px;line-height:1.45;margin-top:2px;word-break:keep-all}
+  .row-check{
+    appearance:none;flex:none;cursor:pointer;font:inherit;font-size:12.5px;font-weight:700;
+    min-height:38px;padding:8px 11px;border-radius:999px;
+    background:var(--chip);color:var(--ink);border:1px solid var(--line);
+  }
+  .row-check[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
   footer{margin-top:14px;color:var(--sub);font-size:11.5px;line-height:1.6;text-align:center;padding:0 6px}
   @media (prefers-reduced-motion: reduce){ #drawBtn:active{transform:none} }
   /* widget */
@@ -137,6 +165,7 @@
     <div>
       <h1>오늘 점심 뭐 먹지?</h1>
       <p class="lede">경주에서 갈 만한 곳, 뽑아서 정해요.</p>
+      <p class="visited-line" id="visitedLine"></p>
     </div>
     <span class="badge" id="countBadge"></span>
   </header>
@@ -153,6 +182,14 @@
 
   <section class="result" id="result" aria-live="polite">
     <p class="hint">뽑기를 누르면<br>갈 만한 식당이 바로 나와요.</p>
+  </section>
+
+  <section class="panel" style="margin-top:12px">
+    <button class="list-toggle" id="listToggle" type="button" aria-expanded="false">식당 목록에서 가본 곳 체크하기</button>
+    <div id="listWrap" hidden>
+      <p class="list-note" id="listNote"></p>
+      <div class="rest-list" id="restList"></div>
+    </div>
   </section>
 
   <footer id="foot"></footer>
@@ -450,6 +487,65 @@ var AREAS = ["전체","용황","황성","동천","현곡","성건","용강","충
 var MENUS = ["전체","한식·백반","국밥·찌개","면·분식","중식·일식","가벼운식사"];
 var selArea = "전체", selMenu = "전체", lastPick = null, spinning = false;
 
+// '가봤어요' 체크: 이 폰 브라우저에만 저장 (로그인·서버 없음, 사람마다 자기 체크만 보임)
+var VISITED_KEY = "gyeongju-jeomsim-visited-v1";
+var visited = {};
+try {
+  var savedVisited = JSON.parse(localStorage.getItem(VISITED_KEY) || "[]");
+  if (Array.isArray(savedVisited)) savedVisited.forEach(function(k){ visited[k] = true; });
+} catch (e) { visited = {}; }
+function restKey(r){ return r[0] + "|" + r[4]; }
+function isVisited(r){ return !!visited[restKey(r)]; }
+function visitedCount(){
+  return DATA.filter(isVisited).length;
+}
+function saveVisited(){
+  try { localStorage.setItem(VISITED_KEY, JSON.stringify(Object.keys(visited))); } catch (e) {}
+}
+function toggleVisited(r){
+  var k = restKey(r);
+  if (visited[k]) delete visited[k]; else visited[k] = true;
+  saveVisited();
+  updateVisitedLine();
+  renderList();
+  if (lastPick) showResult(lastPick);
+}
+function updateVisitedLine(){
+  document.getElementById("visitedLine").textContent = "내가 가본 곳 " + visitedCount() + "곳";
+}
+function renderList(){
+  var wrap = document.getElementById("listWrap");
+  if (wrap.hidden) return;
+  var p = pool();
+  var scope = (selArea === "전체" && selMenu === "전체") ? "경주 전체"
+    : (selMenu === "전체" ? selArea : (selArea === "전체" ? selMenu : selArea + " · " + selMenu));
+  document.getElementById("listNote").textContent =
+    scope + " 식당 " + p.length + "곳 · 내가 가본 곳 " + visitedCount() + "곳. 체크는 이 폰에만 저장돼요.";
+  var list = document.getElementById("restList");
+  list.innerHTML = "";
+  p.forEach(function(r){
+    var row = document.createElement("div"); row.className = "rest-row";
+    var info = document.createElement("div"); info.className = "rest-info";
+    var name = document.createElement("div"); name.className = "rest-name";
+    if (isVisited(r)){
+      var tick = document.createElement("span"); tick.className = "tick"; tick.textContent = "✓";
+      name.appendChild(tick);
+    }
+    name.appendChild(document.createTextNode(r[0]));
+    var meta = document.createElement("div"); meta.className = "rest-meta";
+    meta.textContent = r[1] + " · " + r[2] + " · " + r[3];
+    info.appendChild(name); info.appendChild(meta);
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "row-check";
+    btn.setAttribute("aria-pressed", isVisited(r) ? "true" : "false");
+    btn.setAttribute("aria-label", r[0] + " 가봤어요 체크");
+    btn.textContent = isVisited(r) ? "✓ 가봤어요" : "가봤어요";
+    btn.addEventListener("click", function(){ toggleVisited(r); });
+    row.appendChild(info); row.appendChild(btn);
+    list.appendChild(row);
+  });
+}
+
 function pool(){
   return DATA.filter(function(r){
     return (selArea==="전체" || r[1]===selArea) && (selMenu==="전체" || r[2]===selMenu);
@@ -479,6 +575,7 @@ function renderChips(){
   MENUS.forEach(function(m){
     mc.appendChild(chip(m, countFor(selArea, m), selMenu===m, function(){ selMenu=m; renderChips(); updateBtn(); }));
   });
+  renderList();
 }
 function updateBtn(){
   var n = pool().length, btn = document.getElementById("drawBtn");
@@ -513,6 +610,12 @@ function showResult(r){
   var kakao = document.createElement("a");
   kakao.href = "https://map.kakao.com/?q=" + q;
   kakao.target = "_blank"; kakao.rel = "noopener"; kakao.textContent = "카카오맵에서 보기";
+  var check = document.createElement("button");
+  check.type = "button"; check.className = "check-btn";
+  check.setAttribute("aria-pressed", isVisited(r) ? "true" : "false");
+  check.textContent = isVisited(r) ? "✓ 가봤어요" : "가봤어요";
+  check.addEventListener("click", function(){ toggleVisited(r); });
+  maps.appendChild(check);
   maps.appendChild(naver); maps.appendChild(kakao);
   box.appendChild(tags); box.appendChild(name); box.appendChild(menu);
   box.appendChild(addr); box.appendChild(maps);
@@ -547,6 +650,15 @@ function draw(){
   }, 70);
 }
 document.getElementById("drawBtn").addEventListener("click", draw);
+document.getElementById("listToggle").addEventListener("click", function(){
+  var wrap = document.getElementById("listWrap");
+  var open = wrap.hidden;
+  wrap.hidden = !open;
+  this.setAttribute("aria-expanded", open ? "true" : "false");
+  this.textContent = open ? "식당 목록 접기" : "식당 목록에서 가본 곳 체크하기";
+  renderList();
+});
+updateVisitedLine();
 document.getElementById("countBadge").textContent = "식당 " + DATA.length + "곳";
 document.getElementById("foot").textContent =
   "도로명 주소가 확인된 식당 " + DATA.length + "곳만 담았어요. (2026년 12월 11일 확인) 폐업·이전했을 수 있으니, 가기 전에 지도에서 영업 여부를 확인해 주세요.";
