@@ -1,1050 +1,512 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#d96543" />
-  <title>오늘 점심 뭐 먹지?</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23d96543'/%3E%3Cpath d='M44 36c0-6 5-10 5-16M64 36c0-6 5-10 5-16M84 36c0-6 5-10 5-16' stroke='%23fff5e6' stroke-width='6' stroke-linecap='round' fill='none'/%3E%3Cpath d='M26 62h76a4 4 0 0 1 4 4c0 22-18 38-42 38H54c-24 0-42-16-42-38a4 4 0 0 1 4-4Z' fill='%23fff5e6'/%3E%3Cpath d='M44 104h40' stroke='%23fff5e6' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23d96543'/%3E%3Cpath d='M44 36c0-6 5-10 5-16M64 36c0-6 5-10 5-16M84 36c0-6 5-10 5-16' stroke='%23fff5e6' stroke-width='6' stroke-linecap='round' fill='none'/%3E%3Cpath d='M26 62h76a4 4 0 0 1 4 4c0 22-18 38-42 38H54c-24 0-42-16-42-38a4 4 0 0 1 4-4Z' fill='%23fff5e6'/%3E%3Cpath d='M44 104h40' stroke='%23fff5e6' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-page: #fdf8f3;
-      --bg-card: #ffffff;
-      --bg-soft: #f9f1e8;
-      --primary: #d96543;
-      --primary-deep: #b8492a;
-      --primary-soft: #fdece6;
-      --gold: #d98a2b;
-      --gold-soft: #fff5e6;
-      --olive: #437051;
-      --olive-soft: #e8f2eb;
-      --kakao-bg: #fff8d6;
-      --kakao-text: #5c4800;
-      --kakao-border: #ebd788;
-      --text-main: #2a211b;
-      --text-sub: #5e5047;
-      --text-muted: #8c7b70;
-      --border: #eedfd3;
-      --shadow: 0 10px 26px rgba(184, 73, 42, 0.08);
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>경주 점심 뽑기</title>
+<script id="hatch-space-target">
+  (() => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const root = document.documentElement;
+    if (params.get("hatch_target") === "tv") root.dataset.hatchTarget = "tv";
+    const widget = params.get("hatch_view") === "widget";
+    root.dataset.hatchView = widget ? "widget" : "app";
+    if (widget) {
+      root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+      root.dataset.hatchInstance = params.get("hatch_instance") || "";
+      const sizes = ["small", "medium", "large", "watch", "watch_round"];
+      root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+      const style = document.createElement("style");
+      style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+      document.head.prepend(style);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "Gowun Dodum", -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at top right, rgba(217, 138, 43, 0.13), transparent 45%),
-        radial-gradient(circle at top left, rgba(217, 101, 67, 0.11), transparent 45%),
-        var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.65;
-      min-height: 100vh;
-      padding: 22px 16px 68px;
+  })();
+</script>
+<style>
+  :root{
+    --bg:#eef2f0; --card:#ffffff; --ink:#17211c; --sub:#6b7a72;
+    --line:#dde6e1; --chip:#eef3f0; --accent:#0f6e56; --accent-ink:#ffffff;
+    --amber:#f2b04a; --amber-ink:#3a2703; --deep:#123c30;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101613; --card:#1a211d; --ink:#eef4f0; --sub:#9db0a5;
+      --line:#2b3831; --chip:#232e28; --accent:#2fae87; --accent-ink:#06231a;
+      --amber:#f2b04a; --amber-ink:#3a2703; --deep:#0c2b21;
     }
-    .icon {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      flex-shrink: 0;
-      vertical-align: -0.14em;
-    }
-    .wrap { max-width: 640px; margin: 0 auto; }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-    h1 {
-      font-family: "Jua", "Gowun Dodum", sans-serif;
-      font-size: 27px;
-      font-weight: 400;
-      color: var(--text-main);
-      line-height: 1.25;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    h1 .icon { font-size: 24px; color: var(--primary); }
-    .log-open-btn {
-      border: 1px solid #e6cbb9;
-      background: #ffffff;
-      color: var(--primary-deep);
-      font-family: inherit;
-      font-size: 13.5px;
-      padding: 9px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.15s ease, transform 0.12s ease;
-    }
-    .log-open-btn:hover { background: var(--bg-soft); }
-    .log-open-btn:active { transform: scale(0.98); }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-    .section-label {
-      font-size: 14px;
-      color: var(--text-sub);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .section-label-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .section-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-    .chip-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .chip-group:last-child { margin-bottom: 0; }
-    .chip {
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text-sub);
-      font-family: inherit;
-      font-size: 14px;
-      min-height: 36px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-    .chip:hover { border-color: #dfb99e; }
-    .chip.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 4px 10px rgba(217, 101, 67, 0.24);
-    }
-    .chip.cat.active {
-      background: var(--olive);
-      border-color: var(--olive);
-      color: #ffffff;
-      box-shadow: 0 4px 10px rgba(67, 112, 81, 0.22);
-    }
-
-    .result-card {
-      background: linear-gradient(145deg, #ffffff 0%, var(--gold-soft) 100%);
-      border: 1px solid #f0d5b0;
-      border-top: 5px solid var(--primary);
-      border-radius: 26px;
-      padding: 22px 18px;
-      text-align: center;
-      margin-bottom: 16px;
-      box-shadow: 0 12px 28px rgba(217, 138, 43, 0.12);
-    }
-    .result-badges {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .badge-area, .badge-cat {
-      font-size: 13px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .badge-area { background: var(--primary-soft); color: var(--primary-deep); }
-    .badge-cat { background: var(--olive-soft); color: var(--olive); }
-
-    .menu-name {
-      font-family: "Jua", "Gowun Dodum", sans-serif;
-      font-size: 30px;
-      font-weight: 400;
-      color: var(--text-main);
-      margin-bottom: 6px;
-      min-height: 42px;
-      line-height: 1.3;
-    }
-    .menu-tip {
-      font-size: 14.5px;
-      color: var(--text-sub);
-      margin-bottom: 14px;
-      min-height: 22px;
-    }
-
-    .quick-actions {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-    .mini-btn {
-      border: 1px solid #e4cbb6;
-      background: #ffffff;
-      color: var(--text-sub);
-      font-family: inherit;
-      font-size: 13px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: background 0.15s ease;
-    }
-    .mini-btn:hover { background: var(--bg-soft); color: var(--text-main); }
-
-    .rec-box {
-      background: #ffffff;
-      border: 1px solid #edd8c0;
-      border-radius: 18px;
-      padding: 15px;
-      margin-bottom: 16px;
-      text-align: left;
-    }
-    .rec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-    .rec-title {
-      font-family: "Jua", "Gowun Dodum", sans-serif;
-      font-size: 15.5px;
-      font-weight: 400;
-      color: var(--primary-deep);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .rec-note { font-size: 12px; color: var(--text-muted); }
-    .rec-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 12px;
-      border-radius: 13px;
-      background: var(--bg-soft);
-      margin-bottom: 8px;
-    }
-    .rec-item:last-child { margin-bottom: 0; }
-    .rec-item.mine {
-      background: #fff9ef;
-      border: 1px solid #f2dfb9;
-    }
-    .rec-info { min-width: 0; flex: 1; }
-    .rec-shop-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .tag-mine {
-      font-size: 11.5px;
-      font-weight: 400;
-      background: var(--gold-soft);
-      color: var(--gold);
-      border: 1px solid #f0d2a2;
-      padding: 1px 7px;
-      border-radius: 999px;
-    }
-    .tag-area {
-      font-size: 11.5px;
-      font-weight: 400;
-      background: var(--primary-soft);
-      color: var(--primary-deep);
-      padding: 1px 7px;
-      border-radius: 999px;
-    }
-    .rec-shop-sub { font-size: 13px; color: var(--text-sub); margin-top: 2px; }
-    .rec-shop-addr { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
-    .rec-btns {
-      display: flex;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-    .rec-map-btn {
-      border: 1px solid #cfe0d4;
-      background: var(--olive-soft);
-      color: var(--olive);
-      font-size: 12.5px;
-      padding: 6px 10px;
-      border-radius: 9px;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .rec-map-btn.kakao {
-      border-color: var(--kakao-border);
-      background: var(--kakao-bg);
-      color: var(--kakao-text);
-    }
-
-    .pick-btn {
-      width: 100%;
-      border: 0;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
-      color: #ffffff;
-      font-family: "Jua", "Gowun Dodum", sans-serif;
-      font-size: 19px;
-      font-weight: 400;
-      padding: 15px 20px;
-      border-radius: 18px;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(217, 101, 67, 0.3);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.12s ease;
-    }
-    .pick-btn:active { transform: scale(0.98); }
-
-    .sub-actions { display: flex; gap: 8px; margin-top: 10px; }
-    .sub-btn {
-      flex: 1;
-      border: 1px solid #e2cbb8;
-      background: #ffffff;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 14px;
-      padding: 11px 12px;
-      border-radius: 13px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .sub-btn:hover { background: var(--bg-soft); }
-    .sub-btn.kakao {
-      background: var(--kakao-bg);
-      border-color: var(--kakao-border);
-      color: var(--kakao-text);
-    }
-
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-    .input-field, .select-field {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 14.5px;
-      padding: 10px 12px;
-      border-radius: 12px;
-    }
-    .full-row { margin-bottom: 8px; }
-    .save-place-btn {
-      width: 100%;
-      border: 0;
-      background: var(--olive);
-      color: #ffffff;
-      font-family: "Jua", "Gowun Dodum", sans-serif;
-      font-size: 16px;
-      font-weight: 400;
-      padding: 12px;
-      border-radius: 13px;
-      cursor: pointer;
-    }
-    .list-header-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
-      font-size: 13px;
-      color: var(--text-sub);
-    }
-    .reset-btn {
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text-sub);
-      font-family: inherit;
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .reset-btn:hover { color: var(--primary-deep); border-color: #dfb99e; }
-    .place-item {
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      border-radius: 15px;
-      padding: 12px 14px;
-      margin-top: 9px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .place-info { min-width: 0; flex: 1; }
-    .place-meta { font-size: 12.5px; color: var(--primary); }
-    .place-title { font-size: 15.5px; font-weight: 700; color: var(--text-main); margin-top: 1px; }
-    .place-memo { font-size: 13.5px; color: var(--text-sub); margin-top: 2px; }
-    .place-actions {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-    .place-map-link {
-      border: 1px solid #cfe0d4;
-      background: var(--olive-soft);
-      color: var(--olive);
-      font-size: 12px;
-      padding: 5px 8px;
-      border-radius: 8px;
-      text-decoration: none;
-    }
-    .place-map-link.kakao {
-      border-color: var(--kakao-border);
-      background: var(--kakao-bg);
-      color: var(--kakao-text);
-    }
-    .del-btn {
-      border: 0;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 12.5px;
-      cursor: pointer;
-      padding: 4px 5px;
-      white-space: nowrap;
-    }
-    .del-btn:hover { color: var(--primary-deep); }
-    .empty-msg {
-      text-align: center;
-      font-size: 13.5px;
-      color: var(--text-muted);
-      padding: 14px 4px 4px;
-    }
-
-    @media (max-width: 480px) {
-      h1 { font-size: 24px; }
-      .menu-name { font-size: 26px; }
-      .form-grid { grid-template-columns: 1fr; }
-      .rec-item, .place-item { flex-direction: column; align-items: stretch; }
-      .rec-btns, .place-actions { justify-content: flex-end; }
-    }
-  </style>
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    padding-bottom:calc(110px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  main{max-width:600px;margin:0 auto;padding:18px 14px 10px}
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 2px 14px}
+  h1{font-size:21px;line-height:1.25;margin:0;letter-spacing:-.03em;font-weight:800}
+  .lede{color:var(--sub);font-size:13px;margin:4px 0 0}
+  .badge{
+    flex:none;font-size:12px;font-weight:700;color:var(--accent);
+    background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 10px;
+  }
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 14px 16px;margin-bottom:12px}
+  .step{font-size:14px;font-weight:800;margin:0 0 11px;display:flex;align-items:center;gap:7px}
+  .step .n{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:19px;height:19px;border-radius:6px;background:var(--accent);
+    color:var(--accent-ink);font-size:11px;font-weight:800;
+  }
+  .step .hint2{margin-left:auto;color:var(--sub);font-size:12px;font-weight:500}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{
+    appearance:none;border:1px solid transparent;background:var(--chip);color:var(--ink);
+    font:inherit;font-size:13.5px;font-weight:600;padding:8px 11px;border-radius:10px;
+    cursor:pointer;min-height:38px;
+  }
+  .chip small{color:var(--sub);font-weight:500;font-size:11px;margin-left:4px}
+  .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .chip[aria-pressed="true"] small{color:inherit;opacity:.75}
+  #menuChips .chip[aria-pressed="true"]{background:var(--amber);color:var(--amber-ink)}
+  .chip:disabled{opacity:.35;cursor:default}
+  .result{
+    background:var(--deep);color:#f2f7f4;border-radius:18px;
+    padding:20px 18px;text-align:center;min-height:138px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  }
+  .result .hint{color:#b9d2c6;font-size:14px;line-height:1.55;margin:0}
+  .result .tags{
+    font-size:11.5px;font-weight:700;color:#cfe6da;
+    border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 10px;
+  }
+  .result .name{font-size:21px;font-weight:800;line-height:1.3;letter-spacing:-.02em;margin:3px 0 0}
+  .result .menu{font-size:13.5px;color:var(--amber);font-weight:700}
+  .result .addr{font-size:13px;color:#b9d2c6;line-height:1.5}
+  .result.spinning .name{opacity:.45}
+  .maps{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap;justify-content:center}
+  .maps a{
+    display:inline-flex;align-items:center;min-height:38px;padding:8px 14px;border-radius:999px;
+    background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:700;text-decoration:none;
+    border:1px solid rgba(255,255,255,.22);
+  }
+  .drawbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:10;
+    padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .pool-line{
+    max-width:572px;margin:0 auto 6px;text-align:center;
+    font-size:13px;font-weight:700;color:var(--accent);line-height:1.4;
+  }
+  #drawBtn{
+    display:block;width:100%;max-width:572px;margin:0 auto;padding:14px;border:0;border-radius:14px;
+    background:var(--accent);color:var(--accent-ink);
+    font:inherit;font-size:16.5px;font-weight:800;cursor:pointer;min-height:52px;
+  }
+  #drawBtn:active{transform:scale(.985)}
+  #drawBtn:disabled{opacity:.5}
+  footer{margin-top:14px;color:var(--sub);font-size:11.5px;line-height:1.6;text-align:center;padding:0 6px}
+  @media (prefers-reduced-motion: reduce){ #drawBtn:active{transform:none} }
+  /* widget */
+  #widget{display:none}
+  html[data-hatch-view="widget"] body{padding-bottom:0}
+  html[data-hatch-view="widget"] main, html[data-hatch-view="widget"] .drawbar{display:none}
+  html[data-hatch-view="widget"] #widget{
+    display:flex;flex-direction:column;justify-content:center;gap:6px;
+    height:100vh;padding:24px;color:var(--ink);
+  }
+  #widget .q{font-size:18px;font-weight:600;line-height:1.4}
+  #widget .a{font-size:30px;font-weight:800;line-height:1.25}
+  #widget .s{font-size:14px;color:var(--sub)}
+  html[data-hatch-size="large"] #widget .a{font-size:44px}
+  html[data-hatch-size="small"] #widget, html[data-hatch-size="watch"] #widget,
+  html[data-hatch-size="watch_round"] #widget{padding:16px 20px;gap:4px}
+  html[data-hatch-size="small"] #widget .q, html[data-hatch-size="watch"] #widget .q,
+  html[data-hatch-size="watch_round"] #widget .q{display:none}
+  html[data-hatch-size="small"] #widget .a, html[data-hatch-size="watch"] #widget .a,
+  html[data-hatch-size="watch_round"] #widget .a{font-size:24px}
+  html[data-hatch-size="small"] #widget .s, html[data-hatch-size="watch"] #widget .s,
+  html[data-hatch-size="watch_round"] #widget .s{font-size:13px}
+</style>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
-    <symbol id="ico-bowl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4 11h16a1 1 0 0 1 1 1 8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8 1 1 0 0 1 1-1Z"/>
-      <path d="M8 7c0-1.5 1-2.5 1-4"/>
-      <path d="M12 7c0-1.5 1-2.5 1-4"/>
-      <path d="M16 7c0-1.5 1-2.5 1-4"/>
-    </symbol>
-    <symbol id="ico-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-    </symbol>
-    <symbol id="ico-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-      <circle cx="12" cy="10" r="3"/>
-    </symbol>
-    <symbol id="ico-utensils" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
-      <path d="M7 2v20"/>
-      <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
-    </symbol>
-    <symbol id="ico-dice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <rect width="18" height="18" x="3" y="3" rx="4"/>
-      <circle cx="8.5" cy="8.5" r="1" fill="currentColor"/>
-      <circle cx="15.5" cy="8.5" r="1" fill="currentColor"/>
-      <circle cx="12" cy="12" r="1" fill="currentColor"/>
-      <circle cx="8.5" cy="15.5" r="1" fill="currentColor"/>
-      <circle cx="15.5" cy="15.5" r="1" fill="currentColor"/>
-    </symbol>
-    <symbol id="ico-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
-      <path d="M21 3v5h-5"/>
-      <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
-      <path d="M8 16H3v5"/>
-    </symbol>
-    <symbol id="ico-skip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M5 4l10 8-10 8V4z"/>
-      <line x1="19" y1="5" x2="19" y2="19"/>
-    </symbol>
-    <symbol id="ico-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
-    </symbol>
-    <symbol id="ico-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
-      <line x1="9" y1="3" x2="9" y2="18"/>
-      <line x1="15" y1="6" x2="15" y2="21"/>
-    </symbol>
-    <symbol id="ico-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/>
-      <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
-      <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/>
-      <path d="M2 7h20"/>
-    </symbol>
-  </svg>
+<main>
+  <header>
+    <div>
+      <h1>오늘 점심 뭐 먹지?</h1>
+      <p class="lede">경주에서 갈 만한 곳, 뽑아서 정해요.</p>
+    </div>
+    <span class="badge" id="countBadge"></span>
+  </header>
 
-  <div class="wrap">
-    <header>
-      <div>
-        <div class="eyebrow">GYEONGJU LUNCH PICKER</div>
-        <h1>
-          <svg class="icon"><use href="#ico-bowl"/></svg>
-          <span>오늘 점심 뭐 먹지?</span>
-        </h1>
-      </div>
-      <button type="button" class="log-open-btn" id="scrollLogBtn">
-        <svg class="icon"><use href="#ico-book"/></svg>
-        <span>내 식당 수첩</span>
-      </button>
-    </header>
+  <section class="panel">
+    <p class="step"><span class="n">1</span>동네<span class="hint2">안 고르면 경주 전체</span></p>
+    <div class="chips" id="areaChips" role="group" aria-label="동네 선택"></div>
+  </section>
 
-    <section class="card">
-      <div class="section-label">
-        <span class="section-label-left">
-          <svg class="icon"><use href="#ico-pin"/></svg>
-          <span>경주 동네 선택</span>
-        </span>
-        <span class="section-sub">실제 도로명 주소 기준 검증</span>
-      </div>
-      <div class="chip-group" id="areaChips">
-        <button type="button" class="chip active" data-area="전체">전체</button>
-        <button type="button" class="chip" data-area="용황동">용황동</button>
-        <button type="button" class="chip" data-area="황성동">황성동</button>
-        <button type="button" class="chip" data-area="동천동">동천동</button>
-        <button type="button" class="chip" data-area="현곡">현곡</button>
-        <button type="button" class="chip" data-area="성건동">성건동</button>
-        <button type="button" class="chip" data-area="용강동">용강동</button>
-        <button type="button" class="chip" data-area="충효동">충효동</button>
-        <button type="button" class="chip" data-area="석장동">석장동</button>
-        <button type="button" class="chip" data-area="금장">금장</button>
-        <button type="button" class="chip" data-area="시내(성동·노서)">시내(성동·노서)</button>
-        <button type="button" class="chip" data-area="황남·보문">황남·보문</button>
-      </div>
+  <section class="panel">
+    <p class="step"><span class="n">2</span>메뉴<span class="hint2">안 고르면 전체 메뉴</span></p>
+    <div class="chips" id="menuChips" role="group" aria-label="메뉴 선택"></div>
+  </section>
 
-      <div class="section-label">
-        <span class="section-label-left">
-          <svg class="icon"><use href="#ico-utensils"/></svg>
-          <span>오늘 끌리는 종류</span>
-        </span>
-      </div>
-      <div class="chip-group" id="catChips">
-        <button type="button" class="chip cat active" data-cat="전체">전체</button>
-        <button type="button" class="chip cat" data-cat="한식·백반">한식·백반</button>
-        <button type="button" class="chip cat" data-cat="국밥·찌개">국밥·찌개</button>
-        <button type="button" class="chip cat" data-cat="면·분식">면·분식</button>
-        <button type="button" class="chip cat" data-cat="중식·일식">중식·일식</button>
-        <button type="button" class="chip cat" data-cat="가벼운식사">가벼운식사</button>
-      </div>
-    </section>
+  <section class="result" id="result" aria-live="polite">
+    <p class="hint">뽑기를 누르면<br>갈 만한 식당이 바로 나와요.</p>
+  </section>
 
-    <section class="result-card" id="resultCard">
-      <div class="result-badges">
-        <span class="badge-area" id="badgeArea">
-          <svg class="icon"><use href="#ico-pin"/></svg>
-          <span>경주 전체</span>
-        </span>
-        <span class="badge-cat" id="badgeCat">
-          <svg class="icon"><use href="#ico-utensils"/></svg>
-          <span>전체 메뉴</span>
-        </span>
-      </div>
+  <footer id="foot"></footer>
+</main>
+<div class="drawbar"><p class="pool-line" id="poolLine" aria-live="polite"></p><button id="drawBtn" type="button">뽑기</button></div>
 
-      <div class="menu-name" id="menuName">동네와 메뉴를 고르거나 뽑기를 눌러보세요!</div>
-      <div class="menu-tip" id="menuTip">메뉴가 정해지면 바로 아래에 갈 만한 식당과 위치가 함께 뜹니다</div>
+<section id="widget" aria-label="오늘 점심 뽑기">
+  <div class="q">오늘 점심 뭐 먹지?</div>
+  <div class="a" id="widgetPick"></div>
+  <div class="s" id="widgetSub"></div>
+</section>
 
-      <div class="quick-actions" id="quickActions" style="display:none;">
-        <button type="button" class="mini-btn" id="rerollBtn">
-          <svg class="icon"><use href="#ico-refresh"/></svg>
-          <span>다른 메뉴·식당 보기</span>
-        </button>
-        <button type="button" class="mini-btn" id="skipMenuBtn">
-          <svg class="icon"><use href="#ico-skip"/></svg>
-          <span>이 메뉴 패스</span>
-        </button>
-        <button type="button" class="mini-btn" id="prefillLogBtn">
-          <svg class="icon"><use href="#ico-bookmark"/></svg>
-          <span>단골집 추가</span>
-        </button>
-      </div>
+<script>
+// [이름, 동네, 종류, 대표 메뉴, 도로명 주소] — 2026-12-10 전수 검증: 폐업·확인불가·저녁전용 제외
+var DATA = [
+// 용황
+["동동국밥 경주용황점","용황","국밥·찌개","우동돼지국밥 · 우동순대국밥","경상북도 경주시 용황로8길 20"],
+["효돈까스 경주점","용황","중식·일식","효돈까스 · 로스까스","경상북도 경주시 용황로5길 5"],
+["우마왕 용황점","용황","국밥·찌개","갈비탕 · 한우탕 · 한우물회","경상북도 경주시 용황로11길 6-13"],
+["떡갈비당","용황","한식·백반","한돈떡갈비 정식","경상북도 경주시 용황로11길 6-15"],
+["준스이 용황점","용황","중식·일식","점보치킨동 · 카레 · 우동","경상북도 경주시 용황로 74 102호"],
+["참뼈 용황점","용황","국밥·찌개","감자탕 · 뼈해장국","경상북도 경주시 용황로6길 5"],
+["궁상각치우","용황","한식·백반","토종닭백숙 · 돌솥비빔밥","경상북도 경주시 용황구획4길 20-16 1층"],
+["화반","용황","한식·백반","한식 정식","경상북도 경주시 용황로 108"],
+["장인닭갈비 경주용황점","용황","한식·백반","닭갈비","경상북도 경주시 용황로 69"],
+["진송추어탕 경주용황점","용황","국밥·찌개","추어탕","경상북도 경주시 용황로 60"],
+["샤브20 경주점","용황","한식·백반","샤브샤브 · 평일런치","경상북도 경주시 용황구획3길 41"],
+["손의손 경주용황점","용황","한식·백반","한식","경상북도 경주시 광중길 51 1층"],
+["양은이네 경주용강동점","용황","한식·백반","얼큰동태탕 · 꼬막비빔밥 (점심특선)","경상북도 경주시 용황구획4길 20-14 101호"],
+["장수식당","용황","한식·백반","백반 · 한정식","경상북도 경주시 용황로11길 15"],
+["정코다리 경주점","용황","한식·백반","코다리조림","경상북도 경주시 용황로 107"],
+// 황성
+["경주아화전통국수 황성점","황성","면·분식","동지칼국수 · 부추전","경상북도 경주시 황성로16번길 13-8"],
+["하지메마시타 황성본점","황성","중식·일식","야키니꾸 정식 · 연어초밥","경상북도 경주시 원지길12번길 27"],
+["백리향 황성본점","황성","중식·일식","유니짜장 · 삼선짬뽕","경상북도 경주시 황성로69번길 13-7"],
+["보문초밥 황성점","황성","중식·일식","런치 초밥 · 모듬초밥","경상북도 경주시 갓뒤길10번길 25"],
+["만석정","황성","한식·백반","한우 갈비살 · 한우물회","경상북도 경주시 황성로27번길 32"],
+["오가네숯불","황성","한식·백반","한우 소금구이 · 갈비살","경상북도 경주시 황성로27번길 34"],
+["래빗키친 황성점","황성","가벼운식사","포케 · 키토김밥","경상북도 경주시 유림로 23 301동 1층 104호"],
+["프레시런 경주본점","황성","가벼운식사","샌드위치 · 샐러드 · 브리또","경상북도 경주시 용담로54번길 9"],
+["정자횟집 황성점","황성","한식·백반","물회 · 횟밥 · 회정식","경상북도 경주시 현진앞2길 31"],
+["평양갈비냉면","황성","면·분식","냉면 · 갈비","경상북도 경주시 유림로5번길 85-30"],
+// 동천
+["점심밥상 저녁술상","동천","한식·백반","꼬막 · 밥상 스페셜","경상북도 경주시 탈해로 41"],
+["칠불암식당","동천","국밥·찌개","자연산 추어탕","경상북도 경주시 초당길5번길 7-1"],
+["선굼터 경주점","동천","한식·백반","생선구이 · 낙곱새","경상북도 경주시 양정로 231-1 2층"],
+["우동한그릇집","동천","면·분식","카레우동","경상북도 경주시 초당길23번길 34"],
+["진가네대구갈비 동천점","동천","한식·백반","돼지갈비찜","경상북도 경주시 양정로290번길 11"],
+["현풍닭칼국수 경주동천점","동천","면·분식","닭칼국수 · 갈비고기만두","경상북도 경주시 동천로93번길 7"],
+["본도시락 경주시청점","동천","가벼운식사","도시락","경상북도 경주시 양정로 273"],
+["수가성순두부","동천","국밥·찌개","순두부찌개","경상북도 경주시 양정로252번길 13"],
+["오봉집 경주동천점","동천","한식·백반","직화낙지볶음 · 보쌈정식 (점심특선)","경상북도 경주시 대안길 30"],
+// 현곡
+["국수나무 경주 현곡점","현곡","면·분식","국수 · 돈까스","경상북도 경주시 현곡면 용담로 548"],
+["현곡당","현곡","중식·일식","짬뽕 · 짜장면","경상북도 경주시 현곡면 용담로 538-7"],
+["참뼈 현곡점","현곡","국밥·찌개","감자탕 · 뼈해장국","경상북도 경주시 현곡면 용담로 535-5"],
+["PPK키친 경주점","현곡","가벼운식사","파스타 · 양식 점심세트","경상북도 경주시 현곡면 용담로 548-12"],
+["옹기종기보리밥","현곡","한식·백반","보리밥 정식 (점심만 운영)","경상북도 경주시 현곡면 안현로 54-13"],
+["용담명가국수","현곡","면·분식","국수","경상북도 경주시 현곡면 용담정길 6"],
+["보스케 레스토랑","현곡","가벼운식사","양식 점심","경상북도 경주시 현곡면 용담로 477-53"],
+["등나무 갤러리식당","현곡","한식·백반","곤드레 정식","경상북도 경주시 현곡면 등나무길 119-10"],
+// 성건
+["월성분식","성건","한식·백반","돼지주물럭 · 집밥 반찬","경상북도 경주시 원효로 59-7"],
+["간바지식당","성건","한식·백반","백반 · 한정식","경상북도 경주시 금성로368번길 7"],
+["산갈래닭갈비 본점","성건","한식·백반","닭갈비 · 볶음밥","경상북도 경주시 금성로395번길 25"],
+["퓨전","성건","면·분식","분식","경상북도 경주시 금성로396번길 24"],
+["경주영양밀면","충효","면·분식","물밀면 · 비빔밀면 · 숯불고기","경상북도 경주시 태종로 442 1층"],
+["완도참전복집","성건","한식·백반","전복해물찜 · 전복물회 (점심 위주)","경상북도 경주시 알천남로 48"],
+["크레숑","성건","가벼운식사","파스타 · 피자 (점심 운영)","경상북도 경주시 금성로 410"],
+["홍시한정식","성건","한식·백반","한정식 · 불고기 한정식","경상북도 경주시 화랑로19번길 5"],
+// 용강
+["용강국밥","용강","국밥·찌개","돼지국밥 · 수육백반","경상북도 경주시 승삼3길 16"],
+["첨미 경주본점","용강","중식·일식","점심특선 · 탕수육 · 짬뽕","경상북도 경주시 양정로328번길 11 1층"],
+["대경관","용강","한식·백반","돼지갈비 · 한우 갈비살","경상북도 경주시 광중길 24 용황스타타워 2층"],
+["용문각","용강","중식·일식","간짜장 · 볶음밥","경상북도 경주시 소금강로41번길 18"],
+["태스시","용강","중식·일식","초밥 세트 · 수제돈카츠","경상북도 경주시 용황로10길 16-14 1층"],
+["소떼한우","용강","한식·백반","육회비빔밥 (점심특선) · 한우","경상북도 경주시 원화로 471"],
+["금강삼계탕","용강","국밥·찌개","삼계탕","경상북도 경주시 소금강로 33"],
+["서울칼국수","용강","면·분식","칼국수","경상북도 경주시 다불로 197"],
+["총각돼지","용강","한식·백반","돼지고기 구이","경상북도 경주시 다불로 42"],
+// 충효
+["동원국밥","충효","국밥·찌개","돼지국밥 · 모듬국밥","경상북도 경주시 충효녹지길 112"],
+["류대협 명인 곰탕 경주점","충효","국밥·찌개","한우사골곰탕 · 한우떡갈비정식","경상북도 경주시 충효녹지길 12-1 1층"],
+["금산재칼국수","충효","면·분식","들깨칼국수 · 부추전","경상북도 경주시 흥무로 71"],
+["경주단골식당 본점","충효","국밥·찌개","오징어불고기 · 돼지국밥","경상북도 경주시 충효녹지길 30"],
+["오늘,수제비","충효","면·분식","수제비","경상북도 경주시 충효녹지길 32"],
+["동동국밥 경주충효점","충효","국밥·찌개","우동돼지국밥 · 우동순대국밥","경상북도 경주시 충효녹지길 16-3"],
+["선도소바","충효","면·분식","소바 · 수제 돈까스","경상북도 경주시 충효천길 208-7 1층"],
+["스시더연어","충효","중식·일식","연어초밥 · 점심특선","경상북도 경주시 충효녹지길 128-8 1층"],
+["삼동소바 경주아당지점","충효","면·분식","소바 · 돈까스","경상북도 경주시 태종로 359-8"],
+// 석장
+["죽림식당","석장","한식·백반","백반정식 · 숯불제육","경상북도 경주시 석장길 48-9"],
+["장군암소숯불","석장","한식·백반","갈비살 · 육회비빔밥","경상북도 경주시 부엉길 13"],
+["복터진집 경주점","석장","한식·백반","복어 코스 · 복지리","경상북도 경주시 석현로 75"],
+["만까이","석장","한식·백반","백반 · 한정식","경상북도 경주시 석장길 47-29"],
+["베로분식","석장","면·분식","김치말이국수 · 돈까스 · 주먹밥","경상북도 경주시 석장1길 4-2"],
+["국민돼지국밥","석장","국밥·찌개","돼지국밥","경상북도 경주시 석장길 47-1"],
+["김밥천국 석장동","석장","가벼운식사","김밥 · 분식","경상북도 경주시 석장길 56-4 1층"],
+["뚱이네","석장","한식·백반","보쌈 · 곱창전골","경상북도 경주시 석장길 55"],
+// 현곡 (금장리)
+["부용","현곡","중식·일식","삼선짬뽕 · 유니짜장면 · 탕수육","경상북도 경주시 현곡면 금장1길 30"],
+["강변굴국밥","현곡","국밥·찌개","굴국밥 · 매생이굴국밥","경상북도 경주시 현곡면 금장1길 26"],
+["금장국밥","현곡","국밥·찌개","국밥 · 찌개류","경상북도 경주시 현곡면 금장5길 6-4"],
+["참뼈 금장점","현곡","국밥·찌개","감자탕 · 뼈해장국","경상북도 경주시 현곡면 금장2길 16"],
+["열이반점","현곡","중식·일식","중식","경상북도 경주시 현곡면 금장2길 13"],
+["장꿩식당","현곡","한식·백반","백반 · 한정식","경상북도 경주시 현곡면 금장4길 17-13"],
+// 시내(성동·노서)
+["동명식당","시내(성동·노서)","한식·백반","청국장 · 두루치기 백반","경상북도 경주시 금성로247번길 23"],
+["가마솥족발","시내(성동·노서)","한식·백반","족발 · 보쌈정식 · 쟁반국수","경상북도 경주시 봉황로 41-1"],
+["성동분식","시내(성동·노서)","한식·백반","보리밥 정식 · 된장찌개 (점심만 운영)","경상북도 경주시 화랑로 137-16"],
+["건아추어탕","시내(성동·노서)","국밥·찌개","추어탕","경상북도 경주시 화랑로 141-66"],
+["가리네","시내(성동·노서)","면·분식","분식 (성동시장)","경상북도 경주시 원화로281번길 9-4"],
+["양북한식뷔페","시내(성동·노서)","한식·백반","한식뷔페 (성동시장)","경상북도 경주시 원화로281번길 11-9"],
+["경화식당","시내(성동·노서)","한식·백반","한식 백반","경상북도 경주시 동문로 84"],
+// 황남·보문
+["청온채","황남·보문","한식·백반","미나리 닭한마리 · 새우 감자전","경상북도 경주시 포석로1079번길 8-5"],
+["황남밀면","황남·보문","면·분식","물밀면 · 비빔밀면 · 연탄불고기","경상북도 경주시 포석로1068번길 12"],
+["동양백반 경주황리단길 본점","황남·보문","한식·백반","닭볶음탕 · 돼지 두루치기","경상북도 경주시 포석로 1056-5 1층"],
+["소향몽 황리단길본점","황남·보문","한식·백반","육회비빔밥 · 감태육회주먹밥","경상북도 경주시 사정로57번길 16 1층"],
+["풍미갈비찜","황남·보문","한식·백반","갈비찜","경상북도 경주시 첨성로81번길 28-13 나동 101호"],
+["황남우엉김밥","황남·보문","가벼운식사","우엉김밥","경상북도 경주시 포석로 1074 1층"],
+["맷돌순두부","황남·보문","국밥·찌개","순두부찌개 · 모두부","경상북도 경주시 북군길 7"],
+["조돌칼국수 경주본점","황남·보문","면·분식","동죽칼국수 · 해물파전","경상북도 경주시 북군길 3-6"],
+["보문뜰","황남·보문","한식·백반","소갈비찜 · 돼지갈비찜 · 갈비탕","경상북도 경주시 경감로 142-3"],
+["보문갈비","황남·보문","한식·백반","갈비탕 · 갈비","경상북도 경주시 보문로 529 1층"],
+["함양집 보문점","황남·보문","한식·백반","한우물회 · 전통비빔밥","경상북도 경주시 북군1길 10-1"],
+["올바릇식당 경주점","황남·보문","한식·백반","꼬막 육전 대판","경상북도 경주시 보문로 368-5 1층"],
+["황남식당","황남·보문","한식·백반","파불고기 쌈밥 · 수제떡갈비","경상북도 경주시 포석로1050번길 39-14"],
+["여미온 황리단길점","황남·보문","한식·백반","육전 · 육회비빔밥","경상북도 경주시 첨성로81번길 22-12 1층"],
+// 추가 (2026-12-10)
+// 용황
+["행포케 용황점","용황","가벼운식사","생연어 포케 · 두부버섯 포케","경상북도 경주시 용황로9길 12-3"],
+["오유미당 용황점","용황","중식·일식","특등심 돈까스 · 왕돈까스","경상북도 경주시 용황로7길 8"],
+["한티재 경주용황점","용황","국밥·찌개","순두부전골 · 보쌈","경상북도 경주시 용황로11길 26-14"],
+["다왕갈비탕 경주직영점","용황","국밥·찌개","다왕갈비탕 · 다왕갈비찜","경상북도 경주시 용황로11길 6-5"],
+["산더미미성돼지국밥 경주용황점","용황","국밥·찌개","돼지국밥 · 애호박돼지국밥","경상북도 경주시 용황로 91-16"],
+// 황성
+["명가국밥","황성","국밥·찌개","고기국밥","경상북도 경주시 황성로 35-5 1층 104호"],
+["경주이가국밥","황성","국밥·찌개","돼지국밥 · 한우곰탕","경상북도 경주시 갓뒤길3번길 1-2"],
+["황성가야밀면","황성","면·분식","물밀면 · 온밀면","경상북도 경주시 용담로92번길 72"],
+["정화한정식","황성","한식·백반","정화정찬 · 간장게장정찬","경상북도 경주시 용담로 104"],
+["교리김밥 황성직영점","황성","가벼운식사","계란김밥 도시락 (포장)","경상북도 경주시 황성로 31"],
+// 동천
+["선주식당","동천","면·분식","잔치국수","경상북도 경주시 동천로 13-1"],
+["한올면옥","동천","면·분식","물냉면 · 비빔냉면","경상북도 경주시 백률로53번길 23"],
+["범천매운탕","동천","국밥·찌개","어탕 · 매운탕","경상북도 경주시 백률로 63"],
+["금오정","동천","한식·백반","보리밥정식","경상북도 경주시 백률로58번길 25"],
+["고향할매아구찜","동천","한식·백반","아구찜","경상북도 경주시 탈해로 60-1"],
+// 현곡
+["백돈 경주현곡점","현곡","중식·일식","등심돈카츠 · 메밀소바","경상북도 경주시 현곡면 새안현로 21 B동 1층 111호"],
+["에키초밥","현곡","중식·일식","초밥","경상북도 경주시 현곡면 용담로 531"],
+["영천얼큰돼지국밥 현곡점","현곡","국밥·찌개","얼큰돼지국밥","경상북도 경주시 현곡면 새안현로 21"],
+// 성건
+["소문난돼지국밥","성건","국밥·찌개","돼지국밥","경상북도 경주시 화랑로 42"],
+["한줄기손칼국수","성건","면·분식","손칼국수","경상북도 경주시 알천남로 86"],
+["고니김밥","성건","가벼운식사","참치김밥 · 치즈김밥","경상북도 경주시 공영주택길 1"],
+["천하손칼국수","성건","면·분식","손칼국수","경상북도 경주시 금성로396번길 13"],
+["삼미식당","성건","한식·백반","백반","경상북도 경주시 원효로51번길 1"],
+// 용강
+["가얏골감자탕","용강","국밥·찌개","감자탕","경상북도 경주시 다불로 36"],
+["맛있는추어탕","용강","국밥·찌개","추어탕","경상북도 경주시 양정로 306"],
+["두번째로잘하는국밥집","용강","국밥·찌개","국밥","경상북도 경주시 양정로 314"],
+["용강가야밀면","용강","면·분식","물밀면 · 비빔밀면","경상북도 경주시 승삼북길 13"],
+// 충효
+["정담","충효","한식·백반","정담정식 · 굴비정식","경상북도 경주시 충현로2길 24-6"],
+["경주꽃게장","충효","한식·백반","간장게장 · 양념게장","경상북도 경주시 알마을길 6-27"],
+["허밍","충효","중식·일식","돈까스 · 알밥","경상북도 경주시 태종로 472-6"],
+["팔조리맷돌순두부","충효","국밥·찌개","맷돌순두부 · 버섯전","경상북도 경주시 충효녹지길 94-5"],
+["충효민물매운탕","충효","국밥·찌개","어탕+돌솥밥 · 뼈추린매운탕","경상북도 경주시 중마을길 18"],
+["석하한정식","충효","한식·백반","석하특선 · 굴비정식","경상북도 경주시 흥무로 51-14"],
+// 석장
+["석장식당","석장","한식·백반","김치찌개 · 두루치기","경상북도 경주시 석장길 45 2층"],
+["한솥도시락 경주석장점","석장","가벼운식사","도시락","경상북도 경주시 석장길 58"],
+["송화촌","석장","국밥·찌개","보양탕","경상북도 경주시 부엉길 11-55"],
+["부엉손두부(원조)","석장","국밥·찌개","손두부","경상북도 경주시 부엉길 21"],
+// 현곡 (금장리)
+["금장칼국수","현곡","면·분식","들깨칼국수 · 맑은칼국수","경상북도 경주시 현곡면 금장5길 6"],
+["꽁당보리밥","현곡","한식·백반","옹기보리밥 · 쌈밥","경상북도 경주시 현곡면 금장2길 25"],
+["경주김치찜","현곡","국밥·찌개","김치찜","경상북도 경주시 현곡면 가삼골2길 1-21"],
+["금장참가자미회","현곡","한식·백반","참가자미회","경상북도 경주시 현곡면 금장2길 8"],
+["미성생아구","현곡","한식·백반","생아구찜","경상북도 경주시 현곡면 금장5길 11"],
+// 시내(성동·노서)
+["은미밀면","시내(성동·노서)","면·분식","물밀면 · 비빔밀면","경상북도 경주시 금성로 256"],
+["강동미엔","시내(성동·노서)","중식·일식","강동부추짜장면 · 강동부추짬뽕","경상북도 경주시 봉황로 41"],
+["우일식당","시내(성동·노서)","국밥·찌개","돼지찌개 · 김치찌개","경상북도 경주시 금성로247번길 28"],
+["본가추어탕","시내(성동·노서)","국밥·찌개","추어탕","경상북도 경주시 원효로 30"],
+["재일식당","시내(성동·노서)","한식·백반","백반","경상북도 경주시 원효로52번길 19"],
+// 황남·보문
+["쿠우동","황남·보문","면·분식","니쿠우동 · 에비텐카레우동","경상북도 경주시 포석로1068번길 15-4"],
+["고유한우국밥","황남·보문","국밥·찌개","한우국밥 · 한우육회비빔밥","경상북도 경주시 포석로 1058-13 1층"],
+["온목당 경주황리단길본점","황남·보문","국밥·찌개","맑은한돈곰탕 · 들기름칼국수","경상북도 경주시 사정로57번길 6"],
+["경주 단향회","황남·보문","면·분식","메밀물막국수 · 비빔막국수","경상북도 경주시 첨성로81번길 28-1"],
+["경주 백년손님","황남·보문","한식·백반","고추장석쇠불고기 백반","경상북도 경주시 첨성로99번길 20"],
+["경주 복길","황남·보문","한식·백반","전복솥밥 · 한우불고기솥밥","경상북도 경주시 첨성로 71"],
+// 추가 (2026-12-10, 2차)
+["금화왕돈까스 경주용황점","용황","중식·일식","옛날돈까스 · 냉모밀","경상북도 경주시 용황로 103 1층"],
+["국수나무 용황지구점","용황","면·분식","해물칼국수 · 돈코츠라멘","경상북도 경주시 용황로 87"],
+["아비꼬 경주용황점","용황","중식·일식","100시간카레 · 규동","경상북도 경주시 용황로7길 8 302동 503호"],
+["등촌샤브칼국수 경주점","용황","면·분식","소고기샤브칼국수 · 볶음밥","경상북도 경주시 용황로 91-32"],
+["마라공방 황성동점","황성","중식·일식","마라탕 · 마라샹궈","경상북도 경주시 황성로28번길 10 1층"],
+["장터손칼국수 황성점","황성","면·분식","칼국수 · 콩국수","경상북도 경주시 갓뒤동녘길 33"],
+["동진강칼국수","황성","면·분식","팥칼국수 · 바지락칼국수","경상북도 경주시 유림로97번길 35-3"],
+["경주무지개비빔밥뷔페 황성본점","황성","한식·백반","비빔밥 뷔페","경상북도 경주시 원지길12번길 23 1층"],
+["녹원전통비빔밥","동천","한식·백반","전통비빔밥 · 돌솥비빔밥","경상북도 경주시 백률로39번길 3"],
+["황해도순대","동천","국밥·찌개","순대국밥 · 황해도정식","경상북도 경주시 양정로 237 1층"],
+["온반","동천","국밥·찌개","김치찌개 · 된장찌개 · 제육볶음","경상북도 경주시 백률로 70 101호"],
+["등촌샤브칼국수 경주시청점","동천","면·분식","샤브칼국수 · 볶음밥","경상북도 경주시 백률로39번길 2"],
+["연화춘","현곡","중식·일식","짜장 · 짬뽕","경상북도 경주시 현곡면 용담로 583-2"],
+["여우애김밥 경주현곡푸르지오점","현곡","가벼운식사","김밥","경상북도 경주시 현곡면 용담로 548 1층 9호"],
+["웰빙황토우렁이쌈밥","현곡","한식·백반","우렁이쌈밥 정식","경상북도 경주시 현곡면 용담로 847"],
+["물방아감자탕","성건","국밥·찌개","감자탕 · 내장탕","경상북도 경주시 공영주택길 8"],
+["광명반점","성건","중식·일식","짬뽕 · 짜장면","경상북도 경주시 금성로408번길 16 101호"],
+["경아곰탕","성건","국밥·찌개","소머리곰탕 · 소머리수육","경상북도 경주시 금성로 295 경주중앙시장 10동"],
+["삼성반점","성건","중식·일식","짬뽕 · 짜장면 · 탕수육","경상북도 경주시 공영주택길 4"],
+["반갑소선지해장국전문점","용강","국밥·찌개","선지해장국 · 곰탕","경상북도 경주시 양정로317번길 18"],
+["시골나들이 용강점","용강","면·분식","칼국수 · 수제비 · 콩국수","경상북도 경주시 승삼1길 6-8"],
+["경주반점","용강","중식·일식","탕수육 · 볶음밥 · 짬뽕","경상북도 경주시 승삼1길 6-12"],
+["용강해물손칼국수","용강","면·분식","해물칼국수 · 파전","경상북도 경주시 다불로 38"],
+["달구지수육국밥","충효","국밥·찌개","얼큰수육국밥 · 양푼이갈비찜","경상북도 경주시 충효3길 10"],
+["정성한우국밥","충효","국밥·찌개","한우소고기국밥 · 육국수","경상북도 경주시 충효녹지길 52"],
+["보리향내음","충효","한식·백반","보리밥 비빔밥 · 가자미조림","경상북도 경주시 충효5길 24-17"],
+["등뼈가 경주충효점","충효","국밥·찌개","감자탕 · 해장국","경상북도 경주시 충효녹지길 38"],
+["황금시락국","석장","국밥·찌개","시락국 · 닭개장 (평일 점심만)","경상북도 경주시 석현로 98 1층"],
+["황궁쟁반짜장","석장","중식·일식","짜장면 · 짬뽕 · 탕수육","경상북도 경주시 석장길 66-3"],
+["이태리한국식당","석장","가벼운식사","소불고기덮밥 · 불닭 까르보나라","경상북도 경주시 석현로 60-9"],
+["뉴욕버거 동국대WISE점","석장","가벼운식사","뉴욕버거 · 뉴욕통쉬림프 (평일만)","경상북도 경주시 석장1길 12"],
+["금장명가밀면&수제돈까스","현곡","면·분식","물밀면 · 비빔밀면 · 수제돈까스","경상북도 경주시 현곡면 금장2길 8 1층"],
+["물방아감자탕 금장점","현곡","국밥·찌개","감자탕","경상북도 경주시 현곡면 금장5길 15"],
+["가삼골전복순두부","현곡","국밥·찌개","전복순두부 · 들깨순두부","경상북도 경주시 현곡면 가삼골2길 21"],
+["고봉민김밥인금장점","현곡","가벼운식사","참치김밥 · 고봉민김밥","경상북도 경주시 현곡면 안현로 9"],
+["정이품쭈꾸미","시내(성동·노서)","한식·백반","쭈꾸미 철판볶음","경상북도 경주시 원화로 273"],
+["류대협명인곰탕 성동점","시내(성동·노서)","국밥·찌개","한우곰탕 · 한우우거지국밥","경상북도 경주시 원화로309번길 8 1층"],
+["중화요리 읍성","시내(성동·노서)","중식·일식","짜장면 · 해물짬뽕","경상북도 경주시 동문로 22-1"],
+["햇님식당","시내(성동·노서)","한식·백반","백반","경상북도 경주시 금성로247번길 38"],
+["경주동","황남·보문","중식·일식","사케동 (연어덮밥)","경상북도 경주시 포석로 1089-12"],
+["취향가옥","황남·보문","한식·백반","소갈비찜 · 소고기치즈감자전","경상북도 경주시 포석로1095번길 7"],
+["딤타오 경주점","황남·보문","중식·일식","소룡포 · 우육탕면","경상북도 경주시 사정로 51"],
+["경주 소옥","황남·보문","한식·백반","소갈비찜","경상북도 경주시 포석로1050번길 29"]
+];
+var AREAS = ["전체","용황","황성","동천","현곡","성건","용강","충효","석장","시내(성동·노서)","황남·보문"];
+var MENUS = ["전체","한식·백반","국밥·찌개","면·분식","중식·일식","가벼운식사"];
+var selArea = "전체", selMenu = "전체", lastPick = null, spinning = false;
 
-      <div class="rec-box" id="recBox" style="display:none;">
-        <div class="rec-head">
-          <span class="rec-title" id="recTitle">
-            <svg class="icon"><use href="#ico-store"/></svg>
-            <span>함께 추천하는 식당</span>
-          </span>
-          <span class="rec-note" id="recNote">주소·지도 바로 연결</span>
-        </div>
-        <div id="recList"></div>
-      </div>
-
-      <button type="button" class="pick-btn" id="pickBtn">
-        <svg class="icon"><use href="#ico-dice"/></svg>
-        <span>오늘 점심 메뉴 + 식당 추천받기</span>
-      </button>
-
-      <div class="sub-actions">
-        <a href="https://map.naver.com" target="_blank" rel="noopener" class="sub-btn" id="naverMapBtn">
-          <svg class="icon"><use href="#ico-map"/></svg>
-          <span>네이버지도 주변검색</span>
-        </a>
-        <a href="https://map.kakao.com" target="_blank" rel="noopener" class="sub-btn kakao" id="kakaoMapBtn">
-          <svg class="icon"><use href="#ico-pin"/></svg>
-          <span>카카오맵 주변검색</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="card" id="logSection">
-      <div class="section-label">
-        <span class="section-label-left">
-          <svg class="icon"><use href="#ico-book"/></svg>
-          <span>내 경주 식당 수첩 (추천에 우선 반영)</span>
-        </span>
-        <span class="section-sub" id="placeCount">0곳 저장됨</span>
-      </div>
-      <div class="form-grid">
-        <select class="select-field" id="placeArea">
-          <option value="용황동">용황동</option>
-          <option value="황성동">황성동</option>
-          <option value="동천동">동천동</option>
-          <option value="현곡">현곡</option>
-          <option value="성건동">성건동</option>
-          <option value="용강동">용강동</option>
-          <option value="충효동">충효동</option>
-          <option value="석장동">석장동</option>
-          <option value="금장">금장</option>
-          <option value="시내(성동·노서)">시내(성동·노서)</option>
-          <option value="황남·보문">황남·보문</option>
-        </select>
-        <select class="select-field" id="placeCat">
-          <option value="한식·백반">한식·백반</option>
-          <option value="국밥·찌개">국밥·찌개</option>
-          <option value="면·분식">면·분식</option>
-          <option value="중식·일식">중식·일식</option>
-          <option value="가벼운식사">가벼운식사</option>
-        </select>
-      </div>
-      <div class="full-row">
-        <input type="text" class="input-field" id="placeName" placeholder="단골 식당 이름 추가 (예: 황성동 할매국밥)" />
-      </div>
-      <div class="full-row">
-        <input type="text" class="input-field" id="placeMemo" placeholder="한줄 메모 (예: 수육백반 깔끔함, 주차 편함)" />
-      </div>
-      <button type="button" class="save-place-btn" id="savePlaceBtn">+ 내 식당 수첩에 저장하기</button>
-
-      <div class="list-header-bar">
-        <span id="listFilterLabel">전체 동네 저장 목록</span>
-        <button type="button" class="reset-btn" id="resetDefaultBtn">기본식당 복원</button>
-      </div>
-
-      <div id="placeList"></div>
-    </section>
-  </div>
-
-  <script>
-    const MENUS = [
-      { id: "m1", name: "돼지국밥 · 순대국밥", cat: "국밥·찌개", search: "돼지국밥", tip: "뜨끈한 국물에 부추 듬뿍 넣어 든든하게 한 끼!" },
-      { id: "m2", name: "김치찌개 · 제육볶음 정식", cat: "국밥·찌개", search: "김치찌개", tip: "실패 없는 직장인 점심의 정석 조합" },
-      { id: "m3", name: "순두부찌개 · 돌솥밥", cat: "국밥·찌개", search: "순두부찌개", tip: "보글보글 끓는 찌개에 누룽지까지 완벽" },
-      { id: "m4", name: "소고기국밥 · 갈비탕", cat: "국밥·찌개", search: "갈비탕", tip: "깊고 진한 국물로 오후 기운 충전" },
-      { id: "m5", name: "생선구이 백반", cat: "한식·백반", search: "생선구이", tip: "노릇하게 구운 생선과 집밥 스타일 반찬" },
-      { id: "m6", name: "쌈밥 정식 · 불고기 백반", cat: "한식·백반", search: "쌈밥", tip: "신선한 쌈 채소와 고기로 건강하고 푸짐하게" },
-      { id: "m7", name: "비빔밥 · 돌솥비빔밥", cat: "한식·백반", search: "비빔밥", tip: "나물 듬뿍 넣고 고추장에 쓱쓱 비벼 먹기" },
-      { id: "m8", name: "보리밥 정식 · 된장찌개", cat: "한식·백반", search: "보리밥", tip: "속 편하고 구수한 한 상 차림" },
-      { id: "m9", name: "칼국수 · 수제비", cat: "면·분식", search: "칼국수", tip: "따뜻하고 시원한 육수 한 그릇" },
-      { id: "m10", name: "잔치국수 · 비빔국수 + 김밥", cat: "면·분식", search: "국수", tip: "부담 없이 빠르고 맛있게 즐기는 분식 조합" },
-      { id: "m11", name: "밀면 · 냉면", cat: "면·분식", search: "밀면", tip: "입맛 없을 때 새콤달콤 시원하게 입맛 돋우기" },
-      { id: "m12", name: "짬뽕 · 짜장면 · 탕수육", cat: "중식·일식", search: "중식당", tip: "불향 가득한 면 요리가 당기는 날" },
-      { id: "m13", name: "돈까스 · 모밀소바", cat: "중식·일식", search: "돈까스", tip: "바삭한 등심 돈까스에 깔끔한 장국 곁들이기" },
-      { id: "m14", name: "초밥 · 회덮밥 · 우동", cat: "중식·일식", search: "초밥", tip: "깔끔하고 정갈하게 즐기는 일식 한 끼" },
-      { id: "m15", name: "샌드위치 · 샐러드 · 커피", cat: "가벼운식사", search: "샌드위치", tip: "점심시간 여유롭게 산책하며 가볍게 먹기" },
-      { id: "m16", name: "토스트 · 브런치 플레이트", cat: "가벼운식사", search: "브런치", tip: "기분 전환이 필요할 때 카페식 점심" }
-    ];
-
-    // 실제 주소와 동네가 검증된 경주 식당 목록
-    const INITIAL_PLACES = [
-      // 용황동 (용황지구)
-      { id: 101, area: "용황동", cat: "한식·백반", name: "포춘백반 경주본점", memo: "연탄 양념등심 백반 정식 (용황지구)" },
-      { id: 102, area: "용황동", cat: "한식·백반", name: "샤브20 경주점", memo: "샤브샤브·월남쌈 (용황구획3길 41)" },
-      { id: 103, area: "용황동", cat: "국밥·찌개", name: "한촌설렁탕 경주용황점", memo: "설렁탕·소머리곰탕 (용황지구)" },
-      { id: 104, area: "용황동", cat: "국밥·찌개", name: "다왕갈비탕 경주직영점", memo: "갈비탕·갈비찜·육전 (용황로11길 6-5)" },
-      { id: 105, area: "용황동", cat: "면·분식", name: "국수나무 용황지구점", memo: "생면 국수·돈까스 (용황지구)" },
-      { id: 106, area: "용황동", cat: "중식·일식", name: "오유미당 경주용황점", memo: "돈카츠·쌀국수 (용황지구)" },
-
-      // 황성동
-      { id: 201, area: "황성동", cat: "국밥·찌개", name: "이가국밥", memo: "돼지국밥·순대국밥·한우곰탕 (황성동)" },
-      { id: 202, area: "황성동", cat: "한식·백반", name: "담다", memo: "황성동 현진에버빌 인근 한식 (현진앞2길 32)" },
-
-      // 동천동
-      { id: 301, area: "동천동", cat: "국밥·찌개", name: "경상도추어탕", memo: "추어정식·추어튀김 (동천동)" },
-      { id: 302, area: "동천동", cat: "한식·백반", name: "홍은식당", memo: "소갈비찜·한식 식사 (동천동)" },
-      { id: 303, area: "동천동", cat: "한식·백반", name: "동천 부경숯불갈비", memo: "갈비탕·된장찌개·갈비 (백률로 76)" },
-      { id: 304, area: "동천동", cat: "가벼운식사", name: "벤자마스카페", memo: "동천동 브런치·베이커리" },
-
-      // 현곡 (이백칼국수 실제 위치 포함)
-      { id: 901, area: "현곡", cat: "면·분식", name: "이백칼국수", memo: "바지락 칼국수 (현곡면 안현로 54-9)" },
-      { id: 902, area: "현곡", cat: "한식·백반", name: "신토불이밥상", memo: "현곡 한식 백반 (하구고천2길 10)" },
-      { id: 903, area: "현곡", cat: "중식·일식", name: "에키초밥", memo: "현곡 초밥·일식 (현곡면 용담로 531)" },
-      { id: 904, area: "현곡", cat: "중식·일식", name: "백돈 경주현곡점", memo: "현곡 돈카츠 (현곡면 새안현로 21)" },
-      { id: 905, area: "현곡", cat: "중식·일식", name: "현곡당", memo: "현곡 중식 (현곡면 용담로 538-7)" },
-
-      // 성건동
-      { id: 401, area: "성건동", cat: "한식·백반", name: "홍시", memo: "불고기한정식·낙지볶음 (성건동)" },
-      { id: 402, area: "성건동", cat: "면·분식", name: "사랑채국시집", memo: "손국시·김치만두 (성건동)" },
-      { id: 403, area: "성건동", cat: "중식·일식", name: "영양반점앤밀면", memo: "짜장·짬뽕·밀면 (성건동)" },
-
-      // 용강동
-      { id: 501, area: "용강동", cat: "면·분식", name: "우리밀면", memo: "물밀면·비빔밀면 (유림로13번길 156)" },
-      { id: 502, area: "용강동", cat: "중식·일식", name: "용문각", memo: "짬뽕·간짜장·탕수육 (소금강로41번길 18)" },
-      { id: 503, area: "용강동", cat: "중식·일식", name: "태스시", memo: "특선초밥·수제돈카츠 (용강동)" },
-
-      // 충효동
-      { id: 601, area: "충효동", cat: "한식·백반", name: "정담", memo: "충효동 정담정식·돌솥밥" },
-      { id: 602, area: "충효동", cat: "국밥·찌개", name: "팔조리맷돌순두부", memo: "순두부찌개 정식 (충효동)" },
-      { id: 603, area: "충효동", cat: "면·분식", name: "금산재칼국수", memo: "들깨칼국수·칼국수·부추전 (충효동)" },
-      { id: 604, area: "충효동", cat: "중식·일식", name: "선도소바", memo: "메밀소바·돈가스 (충효동)" },
-
-      // 시내(성동·노서)
-      { id: 701, area: "시내(성동·노서)", cat: "한식·백반", name: "신구돌솥밥", memo: "영양돌솥밥·된장찌개 (노서동)" },
-      { id: 702, area: "시내(성동·노서)", cat: "면·분식", name: "교리김밥", memo: "계란지단 김밥·잔치국수" },
-      { id: 703, area: "시내(성동·노서)", cat: "중식·일식", name: "강동미엔", memo: "부추백짬뽕·중식 (노서동)" },
-
-      // 황남·보문
-      { id: 801, area: "황남·보문", cat: "한식·백반", name: "향화정", memo: "꼬막비빔밥·육회비빔밥 (황남동)" },
-      { id: 802, area: "황남·보문", cat: "국밥·찌개", name: "경주 맷돌순두부", memo: "보문 순두부찌개" },
-      { id: 803, area: "황남·보문", cat: "면·분식", name: "신라제면", memo: "칼국수·해물파전 (황남동)" }
-    ];
-
-    const AREA_FOCUS = {
-      "전체": { naver: "경주시", kakao: "경주" },
-      "용황동": { naver: "경주시 용황로", kakao: "경주 용황동" },
-      "황성동": { naver: "경주시 유림로", kakao: "경주 황성동" },
-      "동천동": { naver: "경주시 양정로", kakao: "경주 동천동" },
-      "현곡": { naver: "경주시 현곡면 용담로", kakao: "경주 현곡면" },
-      "성건동": { naver: "경주시 성건동", kakao: "경주 성건동" },
-      "용강동": { naver: "경주시 용강동", kakao: "경주 용강동" },
-      "충효동": { naver: "경주시 충효동", kakao: "경주 충효동" },
-      "석장동": { naver: "경주시 석장동", kakao: "경주 석장동" },
-      "금장": { naver: "경주시 현곡면 금장리", kakao: "경주 금장리" },
-      "시내(성동·노서)": { naver: "경주시 원화로", kakao: "경주 성동동" },
-      "황남·보문": { naver: "경주시 보문로", kakao: "경주 보문단지" }
-    };
-
-    let selectedArea = "전체";
-    let selectedCat = "전체";
-    let currentMenu = null;
-    const skippedIds = new Set();
-    const STORAGE_KEY = "gyeongju_lunch_places_v4";
-
-    function loadPlaces() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw === null) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_PLACES));
-          return [...INITIAL_PLACES];
-        }
-        return JSON.parse(raw) || [];
-      } catch (e) {
-        return [...INITIAL_PLACES];
-      }
+function pool(){
+  return DATA.filter(function(r){
+    return (selArea==="전체" || r[1]===selArea) && (selMenu==="전체" || r[2]===selMenu);
+  });
+}
+function countFor(area, menu){
+  return DATA.filter(function(r){
+    return (area==="전체" || r[1]===area) && (menu==="전체" || r[2]===menu);
+  }).length;
+}
+function chip(label, count, pressed, onClick){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "chip";
+  b.setAttribute("aria-pressed", pressed ? "true" : "false");
+  b.appendChild(document.createTextNode(label));
+  var s = document.createElement("small"); s.textContent = count + "곳"; b.appendChild(s);
+  if (count === 0 && !pressed) b.disabled = true;
+  b.addEventListener("click", onClick);
+  return b;
+}
+function renderChips(){
+  var ac = document.getElementById("areaChips"); ac.innerHTML = "";
+  AREAS.forEach(function(a){
+    ac.appendChild(chip(a, countFor(a, selMenu), selArea===a, function(){ selArea=a; renderChips(); updateBtn(); }));
+  });
+  var mc = document.getElementById("menuChips"); mc.innerHTML = "";
+  MENUS.forEach(function(m){
+    mc.appendChild(chip(m, countFor(selArea, m), selMenu===m, function(){ selMenu=m; renderChips(); updateBtn(); }));
+  });
+}
+function updateBtn(){
+  var n = pool().length, btn = document.getElementById("drawBtn");
+  var scope;
+  if (selArea === "전체" && selMenu === "전체") scope = "경주 전체에서";
+  else if (selMenu === "전체") scope = selArea + "에서";
+  else if (selArea === "전체") scope = selMenu + " 메뉴로";
+  else scope = selArea + "에서 " + selMenu + " 메뉴로";
+  document.getElementById("poolLine").textContent =
+    n === 0 ? scope + " 뽑을 수 있는 식당이 없어요"
+            : scope + " 뽑을 수 있는 식당 " + n + "곳";
+  btn.disabled = n === 0;
+  btn.textContent = n === 0 ? "이 조합은 식당이 없어요" : (lastPick ? "다시 뽑기" : "뽑기");
+}
+function showResult(r){
+  var box = document.getElementById("result");
+  box.classList.remove("spinning");
+  box.innerHTML = "";
+  var tags = document.createElement("div"); tags.className = "tags";
+  tags.textContent = r[1] + " · " + r[2];
+  var name = document.createElement("div"); name.className = "name"; name.textContent = r[0];
+  var menu = document.createElement("div"); menu.className = "menu"; menu.textContent = r[3];
+  var addr = document.createElement("div"); addr.className = "addr"; addr.textContent = r[4];
+  var maps = document.createElement("div"); maps.className = "maps";
+  var core = r[4].replace(/^경상북도 경주시\s*/, "");
+  var cm = core.match(/^((?:현곡면\s+)?\S+?\s+\d+(?:-\d+)?)/);
+  if (cm) core = cm[1];
+  var q = encodeURIComponent(r[0] + " 경주 " + core);
+  var naver = document.createElement("a");
+  naver.href = "https://map.naver.com/p/search/" + q;
+  naver.target = "_blank"; naver.rel = "noopener"; naver.textContent = "네이버지도에서 보기";
+  var kakao = document.createElement("a");
+  kakao.href = "https://map.kakao.com/?q=" + q;
+  kakao.target = "_blank"; kakao.rel = "noopener"; kakao.textContent = "카카오맵에서 보기";
+  maps.appendChild(naver); maps.appendChild(kakao);
+  box.appendChild(tags); box.appendChild(name); box.appendChild(menu);
+  box.appendChild(addr); box.appendChild(maps);
+}
+function draw(){
+  if (spinning) return;
+  var p = pool();
+  if (!p.length) return;
+  var candidates = p.length > 1 && lastPick ? p.filter(function(r){ return r !== lastPick; }) : p;
+  var pick = candidates[Math.floor(Math.random() * candidates.length)];
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || p.length === 1){
+    lastPick = pick; showResult(pick); updateBtn(); return;
+  }
+  spinning = true;
+  var box = document.getElementById("result");
+  box.classList.add("spinning");
+  var ticks = 0;
+  var timer = setInterval(function(){
+    var r = p[Math.floor(Math.random() * p.length)];
+    box.innerHTML = "";
+    var name = document.createElement("div"); name.className = "name"; name.textContent = r[0];
+    box.appendChild(name);
+    ticks++;
+    if (ticks >= 9){
+      clearInterval(timer);
+      spinning = false;
+      lastPick = pick;
+      showResult(pick);
+      updateBtn();
     }
+  }, 70);
+}
+document.getElementById("drawBtn").addEventListener("click", draw);
+document.getElementById("countBadge").textContent = "식당 " + DATA.length + "곳";
+document.getElementById("foot").textContent =
+  "도로명 주소가 확인된 식당 " + DATA.length + "곳만 담았어요. (2026년 12월 10일 확인) 폐업·이전했을 수 있으니, 가기 전에 지도에서 영업 여부를 확인해 주세요.";
+renderChips();
+updateBtn();
 
-    function savePlaces(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    }
-
-    function updateBadges() {
-      const areaText = selectedArea === "전체" ? "경주 전체" : `경주 ${selectedArea}`;
-      const catText = selectedCat === "전체" ? "전체 메뉴" : selectedCat;
-      document.getElementById("badgeArea").innerHTML =
-        `<svg class="icon"><use href="#ico-pin"/></svg><span>${areaText}</span>`;
-      document.getElementById("badgeCat").innerHTML =
-        `<svg class="icon"><use href="#ico-utensils"/></svg><span>${catText}</span>`;
-    }
-
-    function pickMenuAndShop() {
-      let pool = MENUS.filter(m =>
-        (selectedCat === "전체" || m.cat === selectedCat) && !skippedIds.has(m.id)
-      );
-
-      if (pool.length === 0) {
-        const catPool = MENUS.filter(m => selectedCat === "전체" || m.cat === selectedCat);
-        catPool.forEach(m => skippedIds.delete(m.id));
-        pool = catPool;
-      }
-
-      const candidates = pool.length > 1 && currentMenu
-        ? pool.filter(m => m.id !== currentMenu.id)
-        : pool;
-
-      const picked = candidates[Math.floor(Math.random() * candidates.length)];
-      currentMenu = picked;
-
-      document.getElementById("menuName").textContent = picked.name;
-      document.getElementById("menuTip").textContent = `${picked.cat} · ${picked.tip}`;
-      document.getElementById("quickActions").style.display = "flex";
-
-      const focus = AREA_FOCUS[selectedArea] || AREA_FOCUS["전체"];
-      document.getElementById("naverMapBtn").href =
-        `https://map.naver.com/p/search/${encodeURIComponent(`${focus.naver} ${picked.search}`)}`;
-      document.getElementById("kakaoMapBtn").href =
-        `https://map.kakao.com/?q=${encodeURIComponent(`${focus.kakao} ${picked.search}`)}`;
-
-      renderMatchedShops(picked);
-    }
-
-    function renderMatchedShops(pickedMenu) {
-      const allPlaces = loadPlaces();
-      const focus = AREA_FOCUS[selectedArea] || AREA_FOCUS["전체"];
-
-      const exactMatches = allPlaces.filter(p =>
-        (selectedArea === "전체" || p.area === selectedArea) &&
-        p.cat === pickedMenu.cat
-      );
-
-      const areaFallbackMatches = (exactMatches.length === 0 && selectedArea !== "전체")
-        ? allPlaces.filter(p => p.area === selectedArea)
-        : [];
-
-      const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
-      const chosenShops = exactMatches.length > 0
-        ? shuffle(exactMatches).slice(0, 3)
-        : shuffle(areaFallbackMatches).slice(0, 2);
-
-      const recBox = document.getElementById("recBox");
-      const recTitle = document.getElementById("recTitle");
-      const recNote = document.getElementById("recNote");
-      const recList = document.getElementById("recList");
-
-      recBox.style.display = "block";
-
-      if (chosenShops.length > 0) {
-        const isExact = exactMatches.length > 0;
-        recTitle.innerHTML = isExact
-          ? `<svg class="icon"><use href="#ico-store"/></svg><span>${selectedArea === "전체" ? "경주" : selectedArea} "${pickedMenu.cat}" 추천 식당</span>`
-          : `<svg class="icon"><use href="#ico-store"/></svg><span>${selectedArea} 등록 식당 (다른 메뉴도 함께 보기)</span>`;
-        recNote.textContent = "가게명으로 네이버·카카오 바로 검색";
-
-        recList.innerHTML = chosenShops.map(shop => {
-          const isUserAdded = shop.id > 10000;
-          const naverUrl = `https://map.naver.com/p/search/${encodeURIComponent(`경주시 ${shop.name}`)}`;
-          const kakaoUrl = `https://map.kakao.com/?q=${encodeURIComponent(`경주 ${shop.name}`)}`;
-          const badge = isUserAdded
-            ? `<span class="tag-mine">내 단골</span>`
-            : `<span class="tag-area">${shop.area}</span>`;
-
-          return `
-            <div class="rec-item ${isUserAdded ? "mine" : ""}">
-              <div class="rec-info">
-                <div class="rec-shop-name">
-                  ${badge}
-                  <span>${shop.name}</span>
-                </div>
-                <div class="rec-shop-sub">${shop.cat}${shop.memo ? ` · ${shop.memo}` : ""}</div>
-              </div>
-              <div class="rec-btns">
-                <a class="rec-map-btn" href="${naverUrl}" target="_blank" rel="noopener">네이버</a>
-                <a class="rec-map-btn kakao" href="${kakaoUrl}" target="_blank" rel="noopener">카카오</a>
-              </div>
-            </div>
-          `;
-        }).join("");
-      } else {
-        recTitle.innerHTML = `<svg class="icon"><use href="#ico-store"/></svg><span>${selectedArea} 주변 지도 찾기</span>`;
-        recNote.textContent = "수첩에 추가하면 가게 이름이 뜹니다";
-
-        const naverUrl = `https://map.naver.com/p/search/${encodeURIComponent(`${focus.naver} ${pickedMenu.search}`)}`;
-        const kakaoUrl = `https://map.kakao.com/?q=${encodeURIComponent(`${focus.kakao} ${pickedMenu.search}`)}`;
-
-        recList.innerHTML = `
-          <div class="rec-item">
-            <div class="rec-info">
-              <div class="rec-shop-name">
-                <span class="tag-area">${selectedArea}</span>
-                <span>${selectedArea} "${pickedMenu.search}" 주변 식당</span>
-              </div>
-              <div class="rec-shop-sub">아래 수첩에 ${selectedArea} 단골집을 저장해 두시면 다음부터 바로 표시됩니다</div>
-            </div>
-            <div class="rec-btns">
-              <a class="rec-map-btn" href="${naverUrl}" target="_blank" rel="noopener">네이버</a>
-              <a class="rec-map-btn kakao" href="${kakaoUrl}" target="_blank" rel="noopener">카카오</a>
-            </div>
-          </div>
-        `;
-      }
-    }
-
-    document.getElementById("areaChips").addEventListener("click", (e) => {
-      const btn = e.target.closest(".chip");
-      if (!btn) return;
-      document.querySelectorAll("#areaChips .chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-      selectedArea = btn.dataset.area;
-      if (selectedArea !== "전체") {
-        document.getElementById("placeArea").value = selectedArea;
-      }
-      updateBadges();
-      renderPlaceList();
-      pickMenuAndShop();
-    });
-
-    document.getElementById("catChips").addEventListener("click", (e) => {
-      const btn = e.target.closest(".chip");
-      if (!btn) return;
-      document.querySelectorAll("#catChips .chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-      selectedCat = btn.dataset.cat;
-      if (selectedCat !== "전체") {
-        document.getElementById("placeCat").value = selectedCat;
-      }
-      updateBadges();
-      pickMenuAndShop();
-    });
-
-    document.getElementById("pickBtn").addEventListener("click", pickMenuAndShop);
-    document.getElementById("rerollBtn").addEventListener("click", pickMenuAndShop);
-
-    document.getElementById("skipMenuBtn").addEventListener("click", () => {
-      if (!currentMenu) return;
-      skippedIds.add(currentMenu.id);
-      pickMenuAndShop();
-    });
-
-    document.getElementById("prefillLogBtn").addEventListener("click", () => {
-      if (selectedArea !== "전체") {
-        document.getElementById("placeArea").value = selectedArea;
-      }
-      if (currentMenu) {
-        document.getElementById("placeCat").value = currentMenu.cat;
-      }
-      document.getElementById("logSection").scrollIntoView({ behavior: "smooth" });
-      document.getElementById("placeName").focus();
-    });
-
-    document.getElementById("scrollLogBtn").addEventListener("click", () => {
-      document.getElementById("logSection").scrollIntoView({ behavior: "smooth" });
-    });
-
-    document.getElementById("savePlaceBtn").addEventListener("click", () => {
-      const area = document.getElementById("placeArea").value;
-      const cat = document.getElementById("placeCat").value;
-      const name = document.getElementById("placeName").value.trim();
-      const memo = document.getElementById("placeMemo").value.trim();
-
-      if (!name) {
-        alert("식당 이름을 입력해 주세요!");
-        document.getElementById("placeName").focus();
-        return;
-      }
-
-      const list = loadPlaces();
-      list.unshift({ id: Date.now(), area, cat, name, memo });
-      savePlaces(list);
-
-      document.getElementById("placeName").value = "";
-      document.getElementById("placeMemo").value = "";
-      renderPlaceList();
-      if (currentMenu) {
-        renderMatchedShops(currentMenu);
-      }
-    });
-
-    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
-      if (!confirm("검증된 기본 경주 식당 목록을 다시 불러올까요? (직접 추가한 식당도 유지됩니다)")) return;
-      const current = loadPlaces();
-      const existingNames = new Set(current.map(item => item.name));
-      const toAdd = INITIAL_PLACES.filter(item => !existingNames.has(item.name));
-      savePlaces([...current, ...toAdd]);
-      renderPlaceList();
-      if (currentMenu) {
-        renderMatchedShops(currentMenu);
-      }
-    });
-
-    function renderPlaceList() {
-      const all = loadPlaces();
-      const filtered = selectedArea === "전체"
-        ? all
-        : all.filter(item => item.area === selectedArea);
-
-      const container = document.getElementById("placeList");
-      document.getElementById("placeCount").textContent = `전체 ${all.length}곳 저장됨`;
-      document.getElementById("listFilterLabel").textContent =
-        selectedArea === "전체"
-          ? `전체 동네 목록 (${filtered.length}곳)`
-          : `${selectedArea} 목록 (${filtered.length}곳)`;
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-msg">${selectedArea}에 저장된 식당이 아직 없어요. 위 입력칸에서 단골집을 추가해 보세요!</div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map(item => {
-        const naverQ = encodeURIComponent(`경주시 ${item.name}`);
-        const kakaoQ = encodeURIComponent(`경주 ${item.name}`);
-        return `
-          <div class="place-item">
-            <div class="place-info">
-              <div class="place-meta">${item.area} · ${item.cat}</div>
-              <div class="place-title">${item.name}</div>
-              ${item.memo ? `<div class="place-memo">${item.memo}</div>` : ""}
-            </div>
-            <div class="place-actions">
-              <a class="place-map-link" href="https://map.naver.com/p/search/${naverQ}" target="_blank" rel="noopener">네이버</a>
-              <a class="place-map-link kakao" href="https://map.kakao.com/?q=${kakaoQ}" target="_blank" rel="noopener">카카오</a>
-              <button type="button" class="del-btn" onclick="deletePlace(${item.id})">삭제</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    window.deletePlace = function(id) {
-      const updated = loadPlaces().filter(item => item.id !== id);
-      savePlaces(updated);
-      renderPlaceList();
-      if (currentMenu) {
-        renderMatchedShops(currentMenu);
-      }
-    };
-
-    renderPlaceList();
-  </script>
+// 위젯: 오늘의 한 곳을 날짜 기준으로 보여준다
+(function(){
+  var now = new Date();
+  var seed = now.getFullYear() * 372 + (now.getMonth() + 1) * 31 + now.getDate();
+  var r = DATA[seed % DATA.length];
+  document.getElementById("widgetPick").textContent = r[0];
+  document.getElementById("widgetSub").textContent = r[1] + " · " + r[2];
+})();
+</script>
 </body>
 </html>
