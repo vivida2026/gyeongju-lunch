@@ -60,15 +60,16 @@
     color:var(--accent-ink);font-size:11px;font-weight:800;
   }
   .step .hint2{margin-left:auto;color:var(--sub);font-size:12px;font-weight:500}
-  .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 4px;align-items:center}
   .chip{
     appearance:none;border:1px solid transparent;background:var(--chip);color:var(--ink);
-    font:inherit;font-size:13px;font-weight:600;padding:7px 3px;border-radius:10px;
-    cursor:pointer;min-height:50px;line-height:1.25;word-break:keep-all;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    font:inherit;font-size:11px;font-weight:600;letter-spacing:-.02em;
+    padding:5px 6px;border-radius:999px;
+    cursor:pointer;min-height:32px;line-height:1.25;word-break:keep-all;
+    justify-self:center;white-space:nowrap;
     text-align:center;
   }
-  .chip small{color:var(--sub);font-weight:500;font-size:11px}
+  .chip small{color:var(--sub);font-weight:500;font-size:9.5px;margin-left:3px;white-space:nowrap}
   .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
   .chip[aria-pressed="true"] small{color:inherit;opacity:.75}
   #menuChips .chip[aria-pressed="true"]{background:var(--amber);color:var(--amber-ink)}
@@ -506,7 +507,19 @@ var DATA = [
 ["황남양옥","황남","한식·백반","비빔밥","경상북도 경주시 포석로1068번길 15-12"],
 ["황남두꺼비식당 황남본점","황남","한식·백반","등갈비찜 · 비빔밥","경상북도 경주시 포석로1050번길 16"],
 ["황남면가","황남","면·분식","맵칼 · 불백","경상북도 경주시 사정로 57"],
-["황남가","황남","중식·일식","사케동 · 치즈돈까스","경상북도 경주시 포석로 1065"]
+["황남가","황남","중식·일식","사케동 · 치즈돈까스","경상북도 경주시 포석로 1065"],
+// 추가 (2026-12-11, 보문·황남·황성·시내)
+// 보문
+["향택별미원","보문","한식·백반","삼치곤드레밥 · 소불고기덮밥","경상북도 경주시 숲머리길 172 1층"],
+// 황남
+["반듯이","황남","한식·백반","갈비찜 · 국수","경상북도 경주시 포석로 1072-2"],
+["브런치바이트","황남","가벼운식사","에그 오픈 샌드위치 · 파스타 · 샐러드","경상북도 경주시 중앙로 20 1층"],
+// 황성
+["송정각","황성","중식·일식","짜장면 · 짬뽕 · 탕수육","경상북도 경주시 원지길30번길 2"],
+// 시내(성동·노서)
+["양포문어식당","시내(성동·노서)","한식·백반","한식뷔페 · 문어숙회","경상북도 경주시 원화로281번길 14"],
+["자매분식","시내(성동·노서)","면·분식","잔치국수 · 칼국수 · 비빔밥","경상북도 경주시 화랑로 137-44"],
+["우리분식","시내(성동·노서)","면·분식","쌀떡볶이 · 김밥 · 셀프 라면","경상북도 경주시 화랑로 137-31"]
 ];
 var AREAS = ["전체","용황","황성","동천","현곡","성건","용강","충효","석장","구황","황오","시내(성동·노서)","황남","보문"];
 var MENUS = ["전체","한식·백반","국밥·찌개","면·분식","중식·일식","가벼운식사"];
@@ -590,6 +603,8 @@ function chip(label, count, pressed, onClick){
   var b = document.createElement("button");
   b.type = "button"; b.className = "chip";
   b.setAttribute("aria-pressed", pressed ? "true" : "false");
+  b.setAttribute("aria-label", label + " " + count + "곳");
+  if (label === "시내(성동·노서)") label = "시내";
   b.appendChild(document.createTextNode(label));
   var s = document.createElement("small"); s.textContent = count + "곳"; b.appendChild(s);
   if (count === 0 && !pressed) b.disabled = true;
