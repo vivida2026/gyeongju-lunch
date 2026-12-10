@@ -47,6 +47,8 @@
   header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 2px 14px}
   h1{font-size:21px;line-height:1.25;margin:0;letter-spacing:-.03em;font-weight:800}
   .lede{color:var(--sub);font-size:13px;margin:4px 0 0}
+  .header-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+  .byline{color:var(--sub);font-size:11px;font-weight:600;letter-spacing:.04em;opacity:.8;line-height:1;padding-right:2px}
   .badge{
     flex:none;font-size:12px;font-weight:700;color:var(--accent);
     background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 10px;
@@ -157,7 +159,6 @@
   }
   .row-check[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
   footer{margin-top:14px;color:var(--sub);font-size:11.5px;line-height:1.6;text-align:center;padding:0 6px}
-  .byline{margin-top:14px;color:var(--sub);font-size:11.5px;font-weight:600;letter-spacing:.04em;text-align:center;opacity:.75}
   @media (prefers-reduced-motion: reduce){ #drawBtn:active{transform:none} }
   /* widget */
   #widget{display:none}
@@ -189,7 +190,10 @@
       <p class="lede">경주에서 갈 만한 곳, 뽑아서 정해요.</p>
       <p class="visited-line" id="visitedLine"></p>
     </div>
-    <span class="badge" id="countBadge"></span>
+    <div class="header-side">
+      <span class="byline">by 정원</span>
+      <span class="badge" id="countBadge"></span>
+    </div>
   </header>
 
   <section class="panel">
@@ -215,7 +219,6 @@
   </section>
 
   <footer id="foot"></footer>
-  <p class="byline">by 정원</p>
 </main>
 <div class="drawbar"><button class="unvisited-toggle" id="unvisitedToggle" type="button" role="switch" aria-checked="false"><span>안 가본 곳만 보기</span><span class="switch" aria-hidden="true"><span class="knob"></span></span></button><p class="pool-line" id="poolLine" aria-live="polite"></p><button id="drawBtn" type="button">뽑기</button></div>
 
