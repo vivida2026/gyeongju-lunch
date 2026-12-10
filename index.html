@@ -41,7 +41,7 @@
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-    padding-bottom:calc(152px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    padding-bottom:calc(216px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
   }
   main{max-width:600px;margin:0 auto;padding:18px 14px 10px}
   header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 2px 14px}
@@ -157,6 +157,7 @@
   }
   .row-check[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
   footer{margin-top:14px;color:var(--sub);font-size:11.5px;line-height:1.6;text-align:center;padding:0 6px}
+  .byline{margin-top:14px;color:var(--sub);font-size:11.5px;font-weight:600;letter-spacing:.04em;text-align:center;opacity:.75}
   @media (prefers-reduced-motion: reduce){ #drawBtn:active{transform:none} }
   /* widget */
   #widget{display:none}
@@ -214,6 +215,7 @@
   </section>
 
   <footer id="foot"></footer>
+  <p class="byline">by 정원</p>
 </main>
 <div class="drawbar"><button class="unvisited-toggle" id="unvisitedToggle" type="button" role="switch" aria-checked="false"><span>안 가본 곳만 보기</span><span class="switch" aria-hidden="true"><span class="knob"></span></span></button><p class="pool-line" id="poolLine" aria-live="polite"></p><button id="drawBtn" type="button">뽑기</button></div>
 
