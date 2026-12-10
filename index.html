@@ -41,7 +41,7 @@
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-    padding-bottom:calc(110px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    padding-bottom:calc(152px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
   }
   main{max-width:600px;margin:0 auto;padding:18px 14px 10px}
   header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 2px 14px}
@@ -99,6 +99,27 @@
   .pool-line{
     max-width:572px;margin:0 auto 6px;text-align:center;
     font-size:13px;font-weight:700;color:var(--accent);line-height:1.4;
+  }
+  .unvisited-toggle{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;max-width:572px;margin:0 auto 2px;padding:4px 0;
+    appearance:none;background:none;border:0;cursor:pointer;
+    font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);min-height:36px;
+  }
+  .unvisited-toggle .switch{
+    flex:none;position:relative;width:46px;height:26px;border-radius:999px;
+    background:var(--chip);border:1px solid var(--line);
+    transition:background .18s ease;
+  }
+  .unvisited-toggle .knob{
+    position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;
+    background:var(--card);border:1px solid var(--line);
+    transition:transform .18s ease;
+  }
+  .unvisited-toggle[aria-checked="true"] .switch{background:var(--accent);border-color:transparent}
+  .unvisited-toggle[aria-checked="true"] .knob{transform:translateX(20px);background:#fff;border-color:transparent}
+  @media (prefers-reduced-motion: reduce){
+    .unvisited-toggle .switch,.unvisited-toggle .knob{transition:none}
   }
   #drawBtn{
     display:block;width:100%;max-width:572px;margin:0 auto;padding:14px;border:0;border-radius:14px;
@@ -194,7 +215,7 @@
 
   <footer id="foot"></footer>
 </main>
-<div class="drawbar"><p class="pool-line" id="poolLine" aria-live="polite"></p><button id="drawBtn" type="button">뽑기</button></div>
+<div class="drawbar"><button class="unvisited-toggle" id="unvisitedToggle" type="button" role="switch" aria-checked="false"><span>안 가본 곳만 보기</span><span class="switch" aria-hidden="true"><span class="knob"></span></span></button><p class="pool-line" id="poolLine" aria-live="polite"></p><button id="drawBtn" type="button">뽑기</button></div>
 
 <section id="widget" aria-label="오늘 점심 뽑기">
   <div class="q">오늘 점심 뭐 먹지?</div>
@@ -485,6 +506,7 @@ var DATA = [
 var AREAS = ["전체","용황","황성","동천","현곡","성건","용강","충효","석장","구황","황오","시내(성동·노서)","황남","보문"];
 var MENUS = ["전체","한식·백반","국밥·찌개","면·분식","중식·일식","가벼운식사"];
 var selArea = "전체", selMenu = "전체", lastPick = null, spinning = false;
+var onlyUnvisited = false;
 
 // '가봤어요' 체크: 이 폰 브라우저에만 저장 (로그인·서버 없음, 사람마다 자기 체크만 보임)
 var VISITED_KEY = "gyeongju-jeomsim-visited-v1";
@@ -506,7 +528,8 @@ function toggleVisited(r){
   if (visited[k]) delete visited[k]; else visited[k] = true;
   saveVisited();
   updateVisitedLine();
-  renderList();
+  renderChips();
+  updateBtn();
   if (lastPick) showResult(lastPick);
 }
 function updateVisitedLine(){
@@ -518,8 +541,9 @@ function renderList(){
   var p = pool();
   var scope = (selArea === "전체" && selMenu === "전체") ? "경주 전체"
     : (selMenu === "전체" ? selArea : (selArea === "전체" ? selMenu : selArea + " · " + selMenu));
-  document.getElementById("listNote").textContent =
-    scope + " 식당 " + p.length + "곳 · 내가 가본 곳 " + visitedCount() + "곳. 체크는 이 폰에만 저장돼요.";
+  document.getElementById("listNote").textContent = onlyUnvisited
+    ? scope + " 안 가본 식당 " + p.length + "곳 · 내가 가본 곳 " + visitedCount() + "곳. 체크는 이 폰에만 저장돼요."
+    : scope + " 식당 " + p.length + "곳 · 내가 가본 곳 " + visitedCount() + "곳. 체크는 이 폰에만 저장돼요.";
   var list = document.getElementById("restList");
   list.innerHTML = "";
   p.forEach(function(r){
@@ -547,12 +571,14 @@ function renderList(){
 
 function pool(){
   return DATA.filter(function(r){
-    return (selArea==="전체" || r[1]===selArea) && (selMenu==="전체" || r[2]===selMenu);
+    return (selArea==="전체" || r[1]===selArea) && (selMenu==="전체" || r[2]===selMenu)
+      && (!onlyUnvisited || !isVisited(r));
   });
 }
 function countFor(area, menu){
   return DATA.filter(function(r){
-    return (area==="전체" || r[1]===area) && (menu==="전체" || r[2]===menu);
+    return (area==="전체" || r[1]===area) && (menu==="전체" || r[2]===menu)
+      && (!onlyUnvisited || !isVisited(r));
   }).length;
 }
 function chip(label, count, pressed, onClick){
@@ -583,9 +609,15 @@ function updateBtn(){
   else if (selMenu === "전체") scope = selArea + "에서";
   else if (selArea === "전체") scope = selMenu + " 메뉴로";
   else scope = selArea + "에서 " + selMenu + " 메뉴로";
+  if (onlyUnvisited && n === 0){
+    document.getElementById("poolLine").textContent = "이 조건에서 안 가본 곳이 없어요";
+    btn.disabled = false;
+    btn.textContent = lastPick ? "다시 뽑기" : "뽑기";
+    return;
+  }
   document.getElementById("poolLine").textContent =
     n === 0 ? scope + " 뽑을 수 있는 식당이 없어요"
-            : scope + " 뽑을 수 있는 식당 " + n + "곳";
+            : scope + (onlyUnvisited ? " 안 가본 식당 " : " 뽑을 수 있는 식당 ") + n + "곳";
   btn.disabled = n === 0;
   btn.textContent = n === 0 ? "이 조합은 식당이 없어요" : (lastPick ? "다시 뽑기" : "뽑기");
 }
@@ -622,7 +654,20 @@ function showResult(r){
 function draw(){
   if (spinning) return;
   var p = pool();
-  if (!p.length) return;
+  if (!p.length){
+    if (onlyUnvisited){
+      var box = document.getElementById("result");
+      box.classList.remove("spinning");
+      box.innerHTML = "";
+      var hint = document.createElement("p"); hint.className = "hint";
+      hint.textContent = "이 조건에서 안 가본 곳이 없어요";
+      var sub = document.createElement("p"); sub.className = "hint";
+      sub.textContent = "동네나 메뉴를 바꾸거나, '안 가본 곳만 보기'를 꺼보세요.";
+      box.appendChild(hint); box.appendChild(sub);
+      box.scrollIntoView({block:"center"});
+    }
+    return;
+  }
   var candidates = p.length > 1 && lastPick ? p.filter(function(r){ return r !== lastPick; }) : p;
   var pick = candidates[Math.floor(Math.random() * candidates.length)];
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -649,6 +694,12 @@ function draw(){
   }, 70);
 }
 document.getElementById("drawBtn").addEventListener("click", draw);
+document.getElementById("unvisitedToggle").addEventListener("click", function(){
+  onlyUnvisited = !onlyUnvisited;
+  this.setAttribute("aria-checked", onlyUnvisited ? "true" : "false");
+  renderChips();
+  updateBtn();
+});
 document.getElementById("listToggle").addEventListener("click", function(){
   var wrap = document.getElementById("listWrap");
   var open = wrap.hidden;
