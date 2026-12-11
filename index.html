@@ -109,6 +109,14 @@
     background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:700;text-decoration:none;
     border:1px solid rgba(255,255,255,.22);
   }
+  .naver-review-btn{
+    align-self:stretch;display:flex;align-items:center;justify-content:center;
+    min-height:52px;margin-top:12px;padding:13px 16px;border-radius:14px;
+    background:#03c75a;color:#04331a;font-size:15.5px;font-weight:800;
+    letter-spacing:-.01em;text-decoration:none;word-break:keep-all;
+  }
+  .naver-review-btn:active{transform:scale(.985)}
+  @media (prefers-reduced-motion: reduce){ .naver-review-btn:active{transform:none} }
   .drawbar{
     position:fixed;left:0;right:0;bottom:0;z-index:10;
     padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
@@ -745,8 +753,10 @@ function showResult(r){
   if (cm) core = cm[1];
   var q = encodeURIComponent(r[0] + " 경주 " + core);
   var naver = document.createElement("a");
+  naver.className = "naver-review-btn";
   naver.href = "https://map.naver.com/p/search/" + q;
-  naver.target = "_blank"; naver.rel = "noopener"; naver.textContent = "네이버지도에서 보기";
+  naver.target = "_blank"; naver.rel = "noopener"; naver.textContent = "네이버 리뷰·별점 보기";
+  naver.setAttribute("aria-label", r[0] + " 네이버 리뷰·별점 보기");
   var kakao = document.createElement("a");
   kakao.href = "https://map.kakao.com/?q=" + q;
   kakao.target = "_blank"; kakao.rel = "noopener"; kakao.textContent = "카카오맵에서 보기";
@@ -756,9 +766,9 @@ function showResult(r){
   check.textContent = isVisited(r) ? "✓ 가봤어요" : "가봤어요";
   check.addEventListener("click", function(){ toggleVisited(r); });
   maps.appendChild(check);
-  maps.appendChild(naver); maps.appendChild(kakao);
+  maps.appendChild(kakao);
   box.appendChild(tags); box.appendChild(name); box.appendChild(menu);
-  box.appendChild(addr); box.appendChild(maps);
+  box.appendChild(addr); box.appendChild(maps); box.appendChild(naver);
 }
 function draw(){
   if (spinning) return;
