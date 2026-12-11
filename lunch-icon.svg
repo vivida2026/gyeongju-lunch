@@ -1,1 +1,31 @@
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' fill='#0f6e56'/><g fill='none' stroke='#f2b04a' stroke-width='24' stroke-linecap='round'><path d='M192 176c-24-24 24-40 0-72'/><path d='M256 176c-24-24 24-40 0-72'/><path d='M320 176c-24-24 24-40 0-72'/></g><path d='M104 224h304c0 84-68 152-152 152S104 308 104 224z' fill='#ffffff'/><rect x='96' y='210' width='320' height='26' rx='13' fill='#ffffff'/><rect x='192' y='396' width='128' height='24' rx='12' fill='#ffffff'/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0f6e56"/>
+  <circle cx="256" cy="256" r="208" fill="#fff3d6"/>
+  <!-- steam -->
+  <path d="M206 168 q-14 -20 0 -40 q14 -20 0 -40" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" opacity="0.9"/>
+  <path d="M306 168 q-14 -20 0 -40 q14 -20 0 -40" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" opacity="0.9"/>
+  <!-- chopsticks -->
+  <polygon points="318,96 330,104 252,262 240,254" fill="#8d5a2b"/>
+  <polygon points="348,108 360,116 282,272 270,264" fill="#a06a35"/>
+  <!-- rice mound -->
+  <ellipse cx="256" cy="252" rx="152" ry="46" fill="#fffdf4"/>
+  <!-- fried egg -->
+  <ellipse cx="302" cy="222" rx="46" ry="30" fill="#ffffff"/>
+  <circle cx="302" cy="222" r="20" fill="#f2a93b"/>
+  <!-- veggie bits -->
+  <circle cx="196" cy="228" r="11" fill="#7cb342"/>
+  <circle cx="232" cy="210" r="9" fill="#7cb342"/>
+  <polygon points="168,240 190,232 186,252 166,254" fill="#ef6c3a"/>
+  <polygon points="336,246 356,238 354,256 336,258" fill="#ef6c3a"/>
+  <!-- bowl -->
+  <path d="M96 252 h320 c0 88 -72 158 -160 158 s-160 -70 -160 -158 z" fill="#ffffff" stroke="#e5d9b8" stroke-width="6"/>
+  <rect x="88" y="238" width="336" height="28" rx="14" fill="#ffffff" stroke="#e5d9b8" stroke-width="6"/>
+  <!-- face -->
+  <circle cx="214" cy="322" r="10" fill="#2b2b2b"/>
+  <circle cx="298" cy="322" r="10" fill="#2b2b2b"/>
+  <path d="M228 344 Q256 366 284 344" fill="none" stroke="#2b2b2b" stroke-width="9" stroke-linecap="round"/>
+  <ellipse cx="188" cy="346" rx="15" ry="10" fill="#ffb3a7" opacity="0.85"/>
+  <ellipse cx="324" cy="346" rx="15" ry="10" fill="#ffb3a7" opacity="0.85"/>
+  <!-- bowl foot -->
+  <rect x="216" y="406" width="80" height="16" rx="8" fill="#e5d9b8"/>
+</svg>
