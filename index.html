@@ -180,6 +180,13 @@
   }
   .install-btn svg,.share-btn svg{width:14px;height:14px;flex:none}
   .install-btn:active,.share-btn:active{transform:scale(.97)}
+  .install-row{margin-top:12px;text-align:center}
+  .install-row .install-btn{
+    font-size:11.5px;min-height:32px;padding:5px 10px;
+    background:transparent;color:var(--sub);border-color:var(--line);
+  }
+  .install-row .install-btn svg{width:12px;height:12px}
+  .install-btn[hidden]{display:none}
   .share-toast{
     position:fixed;left:50%;transform:translateX(-50%);z-index:60;
     bottom:calc(158px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
@@ -255,7 +262,6 @@
         <span class="byline">by 정원</span>
         <span class="badge" id="countBadge"></span>
       </div>
-      <button class="install-btn" id="installBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>홈 화면에 추가</button>
       <button class="share-btn" id="shareBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>공유하기</button>
     </div>
   </header>
@@ -283,6 +289,9 @@
   </section>
 
   <footer id="foot"></footer>
+  <div class="install-row">
+    <button class="install-btn" id="installBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>홈 화면에 추가</button>
+  </div>
 </main>
 
 <div class="install-overlay" id="installOverlay" hidden>
