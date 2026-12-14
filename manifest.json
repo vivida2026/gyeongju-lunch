@@ -1,0 +1,32 @@
+{
+  "name": "오늘 점심 뭐 먹지?",
+  "short_name": "오늘 점심 뭐 먹지?",
+  "description": "경주에서 오늘 점심 갈 식당을 동네와 메뉴로 뽑아줘요.",
+  "lang": "ko",
+  "start_url": "https://vivida2026.github.io/gyeongju-lunch/",
+  "scope": "https://vivida2026.github.io/gyeongju-lunch/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef2f0",
+  "theme_color": "#0f6e56",
+  "icons": [
+    {
+      "src": "https://vivida2026.github.io/gyeongju-lunch/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://vivida2026.github.io/gyeongju-lunch/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://vivida2026.github.io/gyeongju-lunch/lunch-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
