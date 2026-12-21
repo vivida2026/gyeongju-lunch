@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="오늘 점심 뭐 먹지?" />
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%EC%98%A4%EB%8A%98%20%EC%A0%90%EC%8B%AC%20%EB%AD%90%20%EB%A8%B9%EC%A7%80%3F%22%2C%22short_name%22%3A%22%EC%98%A4%EB%8A%98%20%EC%A0%90%EC%8B%AC%20%EB%AD%90%20%EB%A8%B9%EC%A7%80%3F%22%2C%22description%22%3A%22%EA%B2%BD%EC%A3%BC%EC%97%90%EC%84%9C%20%EC%98%A4%EB%8A%98%20%EC%A0%90%EC%8B%AC%20%EA%B0%88%20%EC%8B%9D%EB%8B%B9%EC%9D%84%20%EB%8F%99%EB%84%A4%EC%99%80%20%EB%A9%94%EB%89%B4%EB%A1%9C%20%EB%BD%91%EC%95%84%EC%A4%98%EC%9A%94.%22%2C%22lang%22%3A%22ko%22%2C%22start_url%22%3A%22https%3A%2F%2Fvivida2026.github.io%2Fgyeongju-lunch%2F%22%2C%22scope%22%3A%22https%3A%2F%2Fvivida2026.github.io%2Fgyeongju-lunch%2F%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23eef2f0%22%2C%22theme_color%22%3A%22%230f6e56%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22https%3A%2F%2Fvivida2026.github.io%2Fgyeongju-lunch%2Ficon-192.png%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%22%7D%2C%7B%22src%22%3A%22https%3A%2F%2Fvivida2026.github.io%2Fgyeongju-lunch%2Ficon-512.png%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%20maskable%22%7D%2C%7B%22src%22%3A%22https%3A%2F%2Fvivida2026.github.io%2Fgyeongju-lunch%2Flunch-icon.svg%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%22%7D%5D%7D" />
 <link rel="icon" type="image/svg+xml" href="https://vivida2026.github.io/gyeongju-lunch/lunch-icon.svg" />
 <link rel="icon" type="image/png" sizes="192x192" href="https://vivida2026.github.io/gyeongju-lunch/icon-192.png" />
 <link rel="apple-touch-icon" href="https://vivida2026.github.io/gyeongju-lunch/icon-192.png" />
@@ -264,6 +264,7 @@
   html[data-hatch-size="small"] #widget .s, html[data-hatch-size="watch"] #widget .s,
   html[data-hatch-size="watch_round"] #widget .s{font-size:13px}
 </style>
+<link rel="manifest" href="manifest.json">
 </head>
 <body>
 <main>
@@ -782,7 +783,13 @@ var DATA = [
 ["키친 메이드","황성","가벼운식사","샌드위치 · 도시락","경상북도 경주시 황성로 61-9 1층"],
 ["동궁 반점","보문","중식·일식","순두부짬뽕 · 매운고추짜장면","경상북도 경주시 북군길 27"],
 ["료코","황남","중식·일식","료코 카츠 · 료무라이스","경상북도 경주시 첨성로99번길 24"],
-["소소함박 황리단길점","황남","가벼운식사","한돈함박 · 한우함박","경상북도 경주시 손효자길 21"]
+["소소함박 황리단길점","황남","가벼운식사","한돈함박 · 한우함박","경상북도 경주시 손효자길 21"],
+// 추가 (2026-12-22, 구황·황오·충효·보문·용황 5곳)
+["고미사","구황","가벼운식사","홈메이드샌드위치 · 과일산도","경상북도 경주시 원효로 273-1"],
+["소사이어티나귀","황오","가벼운식사","두더지피자 · 파스타","경상북도 경주시 임해로 127 1층"],
+["행복식당","충효","한식·백반","한식뷔페","경상북도 경주시 태종로 434"],
+["풀잎채 경주보문점","보문","한식·백반","한식뷔페","경상북도 경주시 엑스포로 80 미탐시티 2층"],
+["정칼짱 경주 용강점","용황","면·분식","바지락칼국수 · 알곤칼국수","경상북도 경주시 용황로11길 26-13 1층"]
 ];
 var AREAS = ["전체","용황","황성","동천","현곡","성건","용강","충효","석장","구황","황오","시내(성동·노서)","황남","보문"];
 var MENUS = ["전체","한식·백반","국밥·찌개","면·분식","중식·일식","가벼운식사"];
@@ -1170,5 +1177,6 @@ updateBtn();
   document.getElementById("widgetSub").textContent = r[1] + " · " + r[2];
 })();
 </script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(function(){});}</script></body>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(function(){});}</script>
+</body>
 </html>
