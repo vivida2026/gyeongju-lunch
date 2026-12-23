@@ -100,8 +100,34 @@
     border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 10px;
   }
   .result .name{font-size:21px;font-weight:800;line-height:1.3;letter-spacing:-.02em;margin:3px 0 0}
-  .result .menu{font-size:13.5px;color:var(--amber);font-weight:700}
-  .result .addr{font-size:13px;color:#b9d2c6;line-height:1.5}
+  .today-pick{
+    align-self:stretch;text-align:left;margin-top:9px;
+    padding:12px 14px 13px;border-radius:14px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(242,176,74,.42);
+  }
+  .today-pick-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .today-pick-label{color:var(--amber);font-size:11.5px;font-weight:800;letter-spacing:.05em;line-height:1.3}
+  .today-pick-kind{
+    flex:none;color:#cfe6da;font-size:11px;font-weight:700;line-height:1.3;
+    border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 8px;
+  }
+  .today-pick-menu{
+    color:#fff;font-size:15px;font-weight:800;line-height:1.45;
+    letter-spacing:-.01em;word-break:keep-all;margin-top:6px;
+  }
+  .today-pick-promo{
+    display:flex;align-items:flex-start;gap:8px;
+    margin-top:11px;padding-top:11px;
+    border-top:1px dashed rgba(255,255,255,.3);
+  }
+  .today-pick-promo-badge{
+    flex:none;background:var(--amber);color:var(--amber-ink);
+    font-size:11px;font-weight:800;line-height:1.3;
+    border-radius:999px;padding:3px 8px;margin-top:1px;
+  }
+  .today-pick-promo-text{color:#f2f7f4;font-size:13px;font-weight:700;line-height:1.5;word-break:keep-all}
+  .result .addr{font-size:13px;color:#b9d2c6;line-height:1.5;margin-top:2px}
   .result.spinning .name{opacity:.45}
   .maps{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap;justify-content:center}
   .result-actions{display:flex;gap:7px;align-self:stretch;margin-top:11px}
@@ -798,6 +824,12 @@ var MENUS = ["전체","한식·백반","국밥·찌개","면·분식","중식·�
 var selArea = "전체", selMenu = "전체", lastPick = null, spinning = false;
 var onlyUnvisited = false;
 
+// '오늘의 추천' 홍보 자리: 식당과 제휴가 생기면 여기에만 추가한다.
+// 키는 "식당 이름|도로명 주소", 값은 { badge: "쿠폰", text: "홍보 문구" } 형태.
+// 등록된 식당만 결과 카드의 오늘의 추천 아래에 점선으로 구분돼 보이고,
+// 등록이 없으면 대표 메뉴 한 줄만 보인다.
+var PROMOS = {};
+
 // '가봤어요' 체크: 이 폰 브라우저에만 저장 (로그인·서버 없음, 사람마다 자기 체크만 보임)
 var VISITED_KEY = "gyeongju-jeomsim-visited-v1";
 var visited = {};
@@ -920,7 +952,44 @@ function showResult(r){
   var tags = document.createElement("div"); tags.className = "tags";
   tags.textContent = r[1] + " · " + r[2];
   var name = document.createElement("div"); name.className = "name"; name.textContent = r[0];
-  var menu = document.createElement("div"); menu.className = "menu"; menu.textContent = r[3];
+  var menuText = (r[3] || "").trim();
+  var promo = PROMOS[restKey(r)];
+  var promoText = promo && typeof promo.text === "string" ? promo.text.trim() : "";
+  var todayPick = null;
+  if (menuText || promoText){
+    todayPick = document.createElement("div");
+    todayPick.className = "today-pick";
+    todayPick.setAttribute("role", "group");
+    todayPick.setAttribute("aria-label", "오늘의 추천");
+    var head = document.createElement("div"); head.className = "today-pick-head";
+    var label = document.createElement("span"); label.className = "today-pick-label";
+    label.textContent = "오늘의 추천";
+    head.appendChild(label);
+    if (menuText){
+      var kind = document.createElement("span"); kind.className = "today-pick-kind";
+      kind.textContent = "대표 메뉴";
+      head.appendChild(kind);
+    }
+    todayPick.appendChild(head);
+    if (menuText){
+      var menu = document.createElement("div"); menu.className = "today-pick-menu";
+      menu.textContent = menuText;
+      todayPick.appendChild(menu);
+    }
+    if (promoText){
+      var promoRow = document.createElement("div"); promoRow.className = "today-pick-promo";
+      var badgeText = typeof promo.badge === "string" ? promo.badge.trim() : "";
+      if (badgeText){
+        var badge = document.createElement("span"); badge.className = "today-pick-promo-badge";
+        badge.textContent = badgeText;
+        promoRow.appendChild(badge);
+      }
+      var promoLine = document.createElement("span"); promoLine.className = "today-pick-promo-text";
+      promoLine.textContent = promoText;
+      promoRow.appendChild(promoLine);
+      todayPick.appendChild(promoRow);
+    }
+  }
   var addr = document.createElement("div"); addr.className = "addr"; addr.textContent = r[4];
   var maps = document.createElement("div"); maps.className = "maps";
   var core = r[4].replace(/^경상북도 경주시\s*/, "");
@@ -945,7 +1014,8 @@ function showResult(r){
   check.textContent = isVisited(r) ? "✓ 가봤어요" : "가봤어요";
   check.addEventListener("click", function(){ toggleVisited(r); });
   maps.appendChild(check);
-  box.appendChild(tags); box.appendChild(name); box.appendChild(menu);
+  box.appendChild(tags); box.appendChild(name);
+  if (todayPick) box.appendChild(todayPick);
   box.appendChild(addr); box.appendChild(actions); box.appendChild(maps);
 }
 function draw(){
