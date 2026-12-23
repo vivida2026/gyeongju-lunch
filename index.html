@@ -76,6 +76,11 @@
   }
   .step .hint2{margin-left:auto;color:var(--sub);font-size:12px;font-weight:500}
   .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 4px;align-items:center}
+  .area-group-head{display:flex;align-items:center;gap:8px;margin:13px 0 7px}
+  .area-group-head:first-child{margin-top:0}
+  .area-group-title{flex:none;font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.02em;line-height:1.3}
+  .area-group-head::after{content:"";flex:1;height:1px;background:var(--line)}
+  .area-group-head .chip{order:1;flex:none}
   .chip{
     appearance:none;border:1px solid transparent;background:var(--chip);color:var(--ink);
     font:inherit;font-size:11px;font-weight:600;letter-spacing:-.02em;
@@ -310,7 +315,7 @@
 
   <section class="panel">
     <p class="step"><span class="n">1</span>동네<span class="hint2">안 고르면 경주 전체</span></p>
-    <div class="chips" id="areaChips" role="group" aria-label="동네 선택"></div>
+    <div id="areaChips" role="group" aria-label="동네 선택"></div>
   </section>
 
   <section class="panel">
@@ -856,7 +861,10 @@ var DATA = [
 ["초원석쇠불고기","불리단길","한식·백반","석쇠불고기정식·육회비빔밥","경상북도 경주시 진현로2길 54"],
 ["초대받은 손님","불리단길","한식·백반","열무강된장비빔밥·찐스팸 김치찜","경상북도 경주시 진티길 7 1층"]
 ];
-var AREAS = ["전체","용황","황성","동천","현곡","성건","용강","충효","석장","구황","황오","시내(성동·노서)","황리단길","보문","안강","양북","양남","외동","천북","건천","불리단길"];
+var AREA_GROUPS = [
+  { title: "시내권", areas: ["용황","황성","동천","현곡","성건","용강","충효","석장","시내(성동·노서)","황리단길","보문","구황","황오"] },
+  { title: "외곽", areas: ["안강","양북","양남","외동","천북","건천","불리단길"] }
+];
 var MENUS = ["전체","한식·백반","국밥·찌개","면·분식","중식·일식","가벼운식사"];
 var selArea = "전체", selMenu = "전체", lastPick = null, spinning = false;
 var onlyUnvisited = false;
@@ -954,8 +962,22 @@ function chip(label, count, pressed, onClick){
 }
 function renderChips(){
   var ac = document.getElementById("areaChips"); ac.innerHTML = "";
-  AREAS.forEach(function(a){
-    ac.appendChild(chip(a, countFor(a, selMenu), selArea===a, function(){ selArea=a; renderChips(); updateBtn(); }));
+  AREA_GROUPS.forEach(function(g, gi){
+    var head = document.createElement("div"); head.className = "area-group-head";
+    var title = document.createElement("span"); title.className = "area-group-title";
+    title.textContent = g.title;
+    head.appendChild(title);
+    if (gi === 0){
+      head.appendChild(chip("전체", countFor("전체", selMenu), selArea==="전체", function(){ selArea="전체"; renderChips(); updateBtn(); }));
+    }
+    ac.appendChild(head);
+    var grid = document.createElement("div"); grid.className = "chips";
+    grid.setAttribute("role", "group");
+    grid.setAttribute("aria-label", g.title + " 동네 선택");
+    g.areas.forEach(function(a){
+      grid.appendChild(chip(a, countFor(a, selMenu), selArea===a, function(){ selArea=a; renderChips(); updateBtn(); }));
+    });
+    ac.appendChild(grid);
   });
   var mc = document.getElementById("menuChips"); mc.innerHTML = "";
   MENUS.forEach(function(m){
