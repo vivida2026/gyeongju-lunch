@@ -1,6 +1,6 @@
 {
-  "name": "경주 뭐 먹지?",
-  "short_name": "경주 뭐 먹지?",
+  "name": "경주 점심·카페 뽑기",
+  "short_name": "경주 점심·카페 뽑기",
   "description": "경주에서 오늘 점심 갈 식당과 카페를 동네와 메뉴로 뽑아줘요.",
   "lang": "ko",
   "start_url": "https://vivida2026.github.io/gyeongju-lunch/",
