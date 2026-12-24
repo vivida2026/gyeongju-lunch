@@ -102,7 +102,6 @@
     #tabLunch[aria-selected="true"]{background:#2fae87;color:#06231a;border-color:#2fae87;box-shadow:none}
     #tabCafe[aria-selected="true"]{background:#d9a05b;color:#241505;border-color:#d9a05b;box-shadow:none}
   }
-  body[data-mode="cafe"] .lunch-only{display:none!important}
   body[data-mode="cafe"] h1{font-size:17px}
   .place-line{color:var(--sub);font-size:11.5px;font-weight:600;line-height:1.3;margin:0 0 1px;letter-spacing:.01em}
   h1{font-size:19px;line-height:1.3;margin:0;letter-spacing:-.03em;font-weight:800;white-space:nowrap}
@@ -234,7 +233,6 @@
     margin:0;text-align:right;
     font-size:12px;font-weight:600;color:var(--sub);line-height:1.35;word-break:keep-all;
   }
-  body[data-mode="cafe"] .pool-line{grid-column:1/-1;text-align:center;margin-bottom:4px}
   .unvisited-toggle{
     display:flex;align-items:center;justify-content:flex-start;gap:7px;
     margin:0;padding:3px 0;white-space:nowrap;
@@ -421,7 +419,7 @@
         </svg>
       </span>
       <div>
-        <p class="place-line">여긴 경주. <span class="visited-line lunch-only" id="visitedLine"></span></p>
+        <p class="place-line">여긴 경주. <span class="visited-line" id="visitedLine"></span></p>
         <h1 id="pageTitle">오늘 점심 뭐 먹지?</h1>
       </div>
     </div>
@@ -448,7 +446,7 @@
     <p class="hint">뽑기를 누르면 갈 만한 식당이 바로 나와요.</p>
   </section>
 
-  <section class="panel lunch-only">
+  <section class="panel">
     <button class="list-toggle" id="listToggle" type="button" aria-expanded="false">식당 목록에서 가본 곳 체크하기</button>
     <div id="listWrap" hidden>
       <p class="list-note" id="listNote"></p>
@@ -471,7 +469,7 @@
   </div>
 </div>
 <div class="share-toast" id="shareToast" role="status" aria-live="polite" hidden></div>
-<div class="drawbar"><button class="unvisited-toggle lunch-only" id="unvisitedToggle" type="button" role="switch" aria-checked="false"><span>안 가본 곳만 보기</span><span class="switch" aria-hidden="true"><span class="knob"></span></span></button><p class="pool-line" id="poolLine" aria-live="polite"></p><button id="drawBtn" type="button">뽑기</button></div>
+<div class="drawbar"><button class="unvisited-toggle" id="unvisitedToggle" type="button" role="switch" aria-checked="false"><span>안 가본 곳만 보기</span><span class="switch" aria-hidden="true"><span class="knob"></span></span></button><p class="pool-line" id="poolLine" aria-live="polite"></p><button id="drawBtn" type="button">뽑기</button></div>
 
 <section id="widget" aria-label="오늘 점심 뽑기">
   <div class="q">오늘 점심 뭐 먹지?</div>
@@ -1150,13 +1148,15 @@ var selCafeArea = "전체", selKind = "전체", lastCafe = null;
 function cafePool(){
   return CAFES.filter(function(c){
     return (selCafeArea === "전체" || c[1] === selCafeArea) &&
-           (selKind === "전체" || cafeKind(c) === selKind);
+           (selKind === "전체" || cafeKind(c) === selKind) &&
+           (!onlyUnvisitedCafe || !isCafeVisited(c));
   });
 }
 function cafeCountFor(area, kind){
   return CAFES.filter(function(c){
     return (area === "전체" || c[1] === area) &&
-           (kind === "전체" || cafeKind(c) === kind);
+           (kind === "전체" || cafeKind(c) === kind) &&
+           (!onlyUnvisitedCafe || !isCafeVisited(c));
   }).length;
 }
 // 뽑은 뒤 결과 카드 전체가 하단 뽑기 버튼 위 화면 안에 들어오게 스크롤한다
@@ -1201,6 +1201,14 @@ function showCafe(c, scroll){
   share.addEventListener("click", function(){ shareCafe(c); });
   var actions = document.createElement("div"); actions.className = "result-actions";
   actions.appendChild(naver); actions.appendChild(kakao); actions.appendChild(share);
+  var maps = document.createElement("div"); maps.className = "maps";
+  var check = document.createElement("button");
+  check.type = "button"; check.className = "check-btn";
+  check.setAttribute("aria-pressed", isCafeVisited(c) ? "true" : "false");
+  check.setAttribute("aria-label", c[0] + " 가봤어요 체크");
+  check.textContent = isCafeVisited(c) ? "✓ 가봤어요" : "가봤어요";
+  check.addEventListener("click", function(){ toggleCafeVisited(c); });
+  maps.appendChild(check);
   var imgUrl = CAFE_IMAGES[c[0]];
   if (imgUrl){
     var img = document.createElement("img");
@@ -1212,7 +1220,7 @@ function showCafe(c, scroll){
     box.appendChild(img);
   }
   box.appendChild(tags); box.appendChild(name); box.appendChild(menu);
-  box.appendChild(addr); box.appendChild(actions);
+  box.appendChild(addr); box.appendChild(actions); box.appendChild(maps);
   if (scroll) scrollResultIntoView();
 }
 function shareCafe(c){
@@ -1236,7 +1244,20 @@ function shareCafe(c){
 function drawCafe(){
   if (spinning) return;
   var p = cafePool();
-  if (!p.length) return;
+  if (!p.length){
+    if (onlyUnvisitedCafe){
+      var box = document.getElementById("result");
+      box.classList.remove("spinning");
+      box.innerHTML = "";
+      var hint = document.createElement("p"); hint.className = "hint";
+      hint.textContent = "이 조건에서 안 가본 카페가 없어요";
+      var sub = document.createElement("p"); sub.className = "hint";
+      sub.textContent = "동네나 종류를 바꾸거나, '안 가본 곳만 보기'를 꺼보세요.";
+      box.appendChild(hint); box.appendChild(sub);
+      scrollResultIntoView();
+    }
+    return;
+  }
   var candidates = p.length > 1 && lastCafe ? p.filter(function(c){ return c !== lastCafe; }) : p;
   var pick = candidates[Math.floor(Math.random() * candidates.length)];
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1286,6 +1307,11 @@ function setMode(next){
     if (lastPick) showResult(lastPick);
     else box.innerHTML = '<p class="hint">뽑기를 누르면 갈 만한 식당이 바로 나와요.</p>';
   }
+  document.getElementById("unvisitedToggle").setAttribute("aria-checked",
+    (next === "cafe" ? onlyUnvisitedCafe : onlyUnvisited) ? "true" : "false");
+  updateVisitedLine();
+  updateListToggleLabel();
+  updateFoot();
   renderChips();
   updateBtn();
   document.querySelector("main").scrollTop = 0;
@@ -1293,6 +1319,7 @@ function setMode(next){
 
 var selArea = "전체", selMenu = "전체", lastPick = null, spinning = false;
 var onlyUnvisited = false;
+var onlyUnvisitedCafe = false;
 
 // '오늘의 추천' 홍보 자리: 식당과 제휴가 생기면 여기에만 추가한다.
 // 키는 "식당 이름|도로명 주소", 값은 { badge: "쿠폰", text: "홍보 문구" } 형태.
@@ -1301,6 +1328,7 @@ var onlyUnvisited = false;
 var PROMOS = {};
 
 // '가봤어요' 체크: 이 폰 브라우저에만 저장 (로그인·서버 없음, 사람마다 자기 체크만 보임)
+// 식당과 카페는 따로 저장한다
 var VISITED_KEY = "gyeongju-jeomsim-visited-v1";
 var visited = {};
 try {
@@ -1324,25 +1352,70 @@ function toggleVisited(r){
   updateBtn();
   if (lastPick) showResult(lastPick);
 }
+var CAFE_VISITED_KEY = "gyeongju-cafe-visited-v1";
+var cafeVisited = {};
+try {
+  var savedCafeVisited = JSON.parse(localStorage.getItem(CAFE_VISITED_KEY) || "[]");
+  if (Array.isArray(savedCafeVisited)) savedCafeVisited.forEach(function(k){ cafeVisited[k] = true; });
+} catch (e) { cafeVisited = {}; }
+function cafeKey(c){ return c[0] + "|" + c[4]; }
+function isCafeVisited(c){ return !!cafeVisited[cafeKey(c)]; }
+function cafeVisitedCount(){
+  return CAFES.filter(isCafeVisited).length;
+}
+function saveCafeVisited(){
+  try { localStorage.setItem(CAFE_VISITED_KEY, JSON.stringify(Object.keys(cafeVisited))); } catch (e) {}
+}
+function toggleCafeVisited(c){
+  var k = cafeKey(c);
+  if (cafeVisited[k]) delete cafeVisited[k]; else cafeVisited[k] = true;
+  saveCafeVisited();
+  updateVisitedLine();
+  renderChips();
+  updateBtn();
+  if (lastCafe) showCafe(lastCafe);
+}
 function updateVisitedLine(){
-  document.getElementById("visitedLine").textContent = "내가 가본 곳 " + visitedCount() + "곳";
+  document.getElementById("visitedLine").textContent = mode === "cafe"
+    ? "내가 가본 카페 " + cafeVisitedCount() + "곳"
+    : "내가 가본 곳 " + visitedCount() + "곳";
+}
+function updateListToggleLabel(){
+  var open = !document.getElementById("listWrap").hidden;
+  document.getElementById("listToggle").textContent = mode === "cafe"
+    ? (open ? "카페 목록 접기" : "카페 목록에서 가본 곳 체크하기")
+    : (open ? "식당 목록 접기" : "식당 목록에서 가본 곳 체크하기");
+}
+function updateFoot(){
+  document.getElementById("foot").textContent = mode === "cafe"
+    ? "주소가 확인된 카페 " + CAFES.length + "곳만 담았어요. 폐업·이전했을 수 있으니, 가기 전에 지도에서 영업 여부를 확인해 주세요."
+    : "도로명 주소가 확인된 식당 " + DATA.length + "곳만 담았어요. (2026년 12월 12일 확인) 폐업·이전했을 수 있으니, 가기 전에 지도에서 영업 여부를 확인해 주세요.";
 }
 function renderList(){
   var wrap = document.getElementById("listWrap");
   if (wrap.hidden) return;
-  var p = pool();
-  var scope = (selArea === "전체" && selMenu === "전체") ? "경주 전체"
-    : (selMenu === "전체" ? selArea : (selArea === "전체" ? selMenu : selArea + " · " + selMenu));
-  document.getElementById("listNote").textContent = onlyUnvisited
-    ? scope + " 안 가본 식당 " + p.length + "곳 · 내가 가본 곳 " + visitedCount() + "곳. 체크는 이 폰에만 저장돼요."
-    : scope + " 식당 " + p.length + "곳 · 내가 가본 곳 " + visitedCount() + "곳. 체크는 이 폰에만 저장돼요.";
+  var cafe = mode === "cafe";
+  var p = cafe ? cafePool() : pool();
+  var scope = cafe
+    ? ((selCafeArea === "전체" && selKind === "전체") ? "경주 전체"
+      : (selKind === "전체" ? selCafeArea : (selCafeArea === "전체" ? selKind : selCafeArea + " · " + selKind)))
+    : ((selArea === "전체" && selMenu === "전체") ? "경주 전체"
+      : (selMenu === "전체" ? selArea : (selArea === "전체" ? selMenu : selArea + " · " + selMenu)));
+  document.getElementById("listNote").textContent = cafe
+    ? (onlyUnvisitedCafe
+      ? scope + " 안 가본 카페 " + p.length + "곳 · 내가 가본 카페 " + cafeVisitedCount() + "곳. 체크는 이 폰에만 저장돼요."
+      : scope + " 카페 " + p.length + "곳 · 내가 가본 카페 " + cafeVisitedCount() + "곳. 체크는 이 폰에만 저장돼요.")
+    : (onlyUnvisited
+      ? scope + " 안 가본 식당 " + p.length + "곳 · 내가 가본 곳 " + visitedCount() + "곳. 체크는 이 폰에만 저장돼요."
+      : scope + " 식당 " + p.length + "곳 · 내가 가본 곳 " + visitedCount() + "곳. 체크는 이 폰에만 저장돼요.");
   var list = document.getElementById("restList");
   list.innerHTML = "";
   p.forEach(function(r){
+    var done = cafe ? isCafeVisited(r) : isVisited(r);
     var row = document.createElement("div"); row.className = "rest-row";
     var info = document.createElement("div"); info.className = "rest-info";
     var name = document.createElement("div"); name.className = "rest-name";
-    if (isVisited(r)){
+    if (done){
       var tick = document.createElement("span"); tick.className = "tick"; tick.textContent = "✓";
       name.appendChild(tick);
     }
@@ -1352,10 +1425,12 @@ function renderList(){
     info.appendChild(name); info.appendChild(meta);
     var btn = document.createElement("button");
     btn.type = "button"; btn.className = "row-check";
-    btn.setAttribute("aria-pressed", isVisited(r) ? "true" : "false");
+    btn.setAttribute("aria-pressed", done ? "true" : "false");
     btn.setAttribute("aria-label", r[0] + " 가봤어요 체크");
-    btn.textContent = isVisited(r) ? "✓ 가봤어요" : "가봤어요";
-    btn.addEventListener("click", function(){ toggleVisited(r); });
+    btn.textContent = done ? "✓ 가봤어요" : "가봤어요";
+    btn.addEventListener("click", function(){
+      if (cafe) toggleCafeVisited(r); else toggleVisited(r);
+    });
     row.appendChild(info); row.appendChild(btn);
     list.appendChild(row);
   });
@@ -1438,15 +1513,23 @@ function renderChips(){
       mc.appendChild(chip(m, countFor(selArea, m), selMenu === m,
         function(){ selMenu = m; renderChips(); updateBtn(); }));
     });
-    renderList();
   }
+  renderList();
 }
 function updateBtn(){
   var btn = document.getElementById("drawBtn");
   if (mode === "cafe"){
     var cn = cafePool().length;
-    document.getElementById("poolLine").textContent =
-      cn > 0 ? "지금 조건에 맞는 카페 " + cn + "곳" : "지금 조건에 맞는 카페가 없어요";
+    if (onlyUnvisitedCafe && cn === 0){
+      document.getElementById("poolLine").textContent = "이 조건에서 안 가본 카페가 없어요";
+      btn.disabled = false;
+      btn.textContent = lastCafe ? "다시 뽑기" : "뽑기";
+      return;
+    }
+    document.getElementById("poolLine").textContent = cn > 0
+      ? (onlyUnvisitedCafe ? "지금 조건에서 안 가본 카페 " + cn + "곳"
+                           : "지금 조건에 맞는 카페 " + cn + "곳")
+      : "지금 조건에 맞는 카페가 없어요";
     btn.disabled = cn === 0;
     btn.textContent = cn === 0 ? "조건을 바꿔보세요" : (lastCafe ? "다시 뽑기" : "뽑기");
     return;
@@ -1592,8 +1675,10 @@ document.getElementById("drawBtn").addEventListener("click", function(){
 document.getElementById("tabLunch").addEventListener("click", function(){ setMode("lunch"); });
 document.getElementById("tabCafe").addEventListener("click", function(){ setMode("cafe"); });
 document.getElementById("unvisitedToggle").addEventListener("click", function(){
-  onlyUnvisited = !onlyUnvisited;
-  this.setAttribute("aria-checked", onlyUnvisited ? "true" : "false");
+  if (mode === "cafe") onlyUnvisitedCafe = !onlyUnvisitedCafe;
+  else onlyUnvisited = !onlyUnvisited;
+  this.setAttribute("aria-checked",
+    (mode === "cafe" ? onlyUnvisitedCafe : onlyUnvisited) ? "true" : "false");
   renderChips();
   updateBtn();
 });
@@ -1602,13 +1687,12 @@ document.getElementById("listToggle").addEventListener("click", function(){
   var open = wrap.hidden;
   wrap.hidden = !open;
   this.setAttribute("aria-expanded", open ? "true" : "false");
-  this.textContent = open ? "식당 목록 접기" : "식당 목록에서 가본 곳 체크하기";
+  updateListToggleLabel();
   renderList();
 });
 updateVisitedLine();
 document.getElementById("countBadge").textContent = "식당 " + DATA.length + "곳";
-document.getElementById("foot").textContent =
-  "도로명 주소가 확인된 식당 " + DATA.length + "곳만 담았어요. (2026년 12월 12일 확인) 폐업·이전했을 수 있으니, 가기 전에 지도에서 영업 여부를 확인해 주세요.";
+updateFoot();
 renderChips();
 updateBtn();
 
