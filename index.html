@@ -81,10 +81,27 @@
   .coffee-icon{display:none;flex:none;width:36px;height:36px;border-radius:12px;background:var(--city-bg,#f0dec3);align-items:center;justify-content:center}
   body[data-mode="cafe"] .coffee-icon{display:flex}
   .coffee-icon svg{width:28px;height:28px;display:block}
-  /* 점심 / 카페 탭 */
-  .tabs{flex:none;display:flex;gap:4px;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:4px}
-  .tab{flex:1;appearance:none;border:0;background:transparent;color:var(--sub);font:inherit;font-size:14px;font-weight:700;letter-spacing:-.02em;padding:6px;border-radius:9px;cursor:pointer;min-height:34px}
-  .tab[aria-selected="true"]{background:var(--card);color:var(--accent);box-shadow:0 1px 3px rgba(20,40,30,.10)}
+  /* 점심 / 커피 탭 — 점심은 민트, 커피는 브라운으로 또렷하게 구분 */
+  .tabs{flex:none;display:flex;gap:8px}
+  .tab{
+    flex:1;appearance:none;display:flex;align-items:center;justify-content:center;gap:8px;
+    font:inherit;font-size:18px;font-weight:800;letter-spacing:-.02em;
+    padding:10px 6px;border-radius:14px;cursor:pointer;min-height:52px;
+    border:2px solid transparent;
+  }
+  .tab svg{width:22px;height:22px;flex:none}
+  #tabLunch{background:#e0efe6;color:#14503c;border-color:#a9cdb8}
+  #tabCafe{background:#f3e7d3;color:#5f3d22;border-color:#d8bc92}
+  #tabLunch[aria-selected="true"]{background:#176b52;color:#ffffff;border-color:#176b52;box-shadow:0 3px 10px rgba(23,107,82,.35)}
+  #tabCafe[aria-selected="true"]{background:#6d4a2c;color:#fffaf2;border-color:#6d4a2c;box-shadow:0 3px 10px rgba(109,74,44,.35)}
+  .tab:active{transform:scale(.98)}
+  @media (prefers-reduced-motion: reduce){ .tab:active{transform:none} }
+  @media (prefers-color-scheme: dark){
+    #tabLunch{background:#1b352a;color:#b9e2cf;border-color:#2f5a47}
+    #tabCafe{background:#38291a;color:#ecd9bd;border-color:#5f472c}
+    #tabLunch[aria-selected="true"]{background:#2fae87;color:#06231a;border-color:#2fae87;box-shadow:none}
+    #tabCafe[aria-selected="true"]{background:#d9a05b;color:#241505;border-color:#d9a05b;box-shadow:none}
+  }
   body[data-mode="cafe"] .lunch-only{display:none!important}
   body[data-mode="cafe"] h1{font-size:17px}
   .place-line{color:var(--sub);font-size:11.5px;font-weight:600;line-height:1.3;margin:0 0 1px;letter-spacing:.01em}
@@ -338,7 +355,7 @@
     .area-zone{padding:7px 8px 8px}
     .chip{min-height:27px}
     .result{min-height:84px;padding:12px}
-    .tab{min-height:36px;padding:6px;font-size:14px}
+    .tab{min-height:46px;padding:8px 6px;font-size:17px}
     .coffee-icon{width:32px;height:32px}
     .coffee-icon svg{width:24px;height:24px}
     h1{font-size:16.5px}
@@ -382,9 +399,9 @@
 </head>
 <body data-mode="lunch">
 <main>
-  <nav class="tabs" role="tablist" aria-label="점심 카페 선택">
-    <button class="tab" id="tabLunch" type="button" role="tab" aria-selected="true">점심</button>
-    <button class="tab" id="tabCafe" type="button" role="tab" aria-selected="false">카페</button>
+  <nav class="tabs" role="tablist" aria-label="점심 커피 선택">
+    <button class="tab" id="tabLunch" type="button" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 6.5c0-1.4 1.4-1.6 1.4-3M13.5 6.5c0-1.4 1.4-1.6 1.4-3"/><path d="M3.5 11.5h17"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/></svg>점심</button>
+    <button class="tab" id="tabCafe" type="button" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 5.5c0-1.1.9-1.3.9-2.4M11.5 5.5c0-1.1.9-1.3.9-2.4"/><path d="M4 9h13v5.5a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5V9Z"/><path d="M17 10.2h1.4a2.6 2.6 0 0 1 0 5.2H17"/></svg>커피</button>
   </nav>
 
   <header>
