@@ -4,12 +4,12 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#c23b2a" />
+<meta name="theme-color" content="#b85a38" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="경주 점심·카페 뽑기" />
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/svg+xml" href="https://vivida2026.github.io/gyeongju-lunch/lunch-icon.svg" />
 <link rel="icon" type="image/png" sizes="192x192" href="https://vivida2026.github.io/gyeongju-lunch/icon-192.png" />
 <link rel="apple-touch-icon" href="https://vivida2026.github.io/gyeongju-lunch/icon-192.png" />
@@ -34,12 +34,12 @@
 </script>
 <style>
   :root{
-    --bg:#fdf4ee; --card:#ffffff; --ink:#2b1a16; --sub:#8a6f66;
-    --line:#f0ddd2; --chip:#faece3; --accent:#c23b2a; --accent-ink:#ffffff;
-    --amber:#c23b2a; --amber-ink:#ffffff; --deep:#7a2118;
-    --city-bg:#fbe3d6; --city-ink:#93301f;
-    --out-bg:#fdf0e7; --out-ink:#a85a44;
-    --zone-chip:#ffffff; --zone-chip-line:rgba(160,52,34,.14); --zone-line:rgba(160,52,34,.18);
+    --bg:#fbf3ec; --card:#ffffff; --ink:#33241a; --sub:#97826d;
+    --line:#ecdccb; --chip:#f7e9dc; --accent:#b85a38; --accent-ink:#ffffff;
+    --amber:#9c6535; --amber-ink:#ffffff; --deep:#6e3a24;
+    --city-bg:#f7e3d3; --city-ink:#8a4a2e;
+    --out-bg:#f9efe6; --out-ink:#9c6a4a;
+    --zone-chip:#ffffff; --zone-chip-line:rgba(140,80,50,.14); --zone-line:rgba(140,80,50,.18);
   }
   /* 카페 탭: 따뜻한 크림/커피 브라운 */
   body[data-mode="cafe"]{
@@ -52,12 +52,12 @@
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#1a110e; --card:#271a15; --ink:#f7ebe4; --sub:#c2a294;
-      --line:#402a22; --chip:#332019; --accent:#f0765c; --accent-ink:#2a0d07;
-      --amber:#f2a24a; --amber-ink:#3a1e03; --deep:#4a1710;
-      --city-bg:#3d2018; --city-ink:#f3c4b2;
-      --out-bg:#2c1a13; --out-ink:#d8a58f;
-      --zone-chip:#271a15; --zone-chip-line:rgba(247,235,228,.14); --zone-line:rgba(247,235,228,.18);
+      --bg:#1d150f; --card:#2a2016; --ink:#f4e9d8; --sub:#b39a7d;
+      --line:#3d2c1c; --chip:#3d2c1a; --accent:#e09a6c; --accent-ink:#2e1808;
+      --amber:#d9a05b; --amber-ink:#241505; --deep:#3a2617;
+      --city-bg:#3a2a1c; --city-ink:#ecc9a8;
+      --out-bg:#2c2013; --out-ink:#c9a87f;
+      --zone-chip:#241a10; --zone-chip-line:rgba(244,233,216,.14); --zone-line:rgba(244,233,216,.18);
     }
     body[data-mode="cafe"]{
       --bg:#1c140d; --card:#2a2016; --ink:#f4e9d8; --sub:#b39a7d;
@@ -81,7 +81,7 @@
   .coffee-icon{display:none;flex:none;width:36px;height:36px;border-radius:12px;background:var(--city-bg,#f0dec3);align-items:center;justify-content:center}
   body[data-mode="cafe"] .coffee-icon{display:flex}
   .coffee-icon svg{width:28px;height:28px;display:block}
-  /* 점심 / 커피 탭 — 점심은 맛있어 보이는 붉은색, 커피는 브라운으로 또렷하게 구분 */
+  /* 점심 / 커피 탭 — 점심은 따뜻한 감색(테라코타), 커피는 브라운 — 같은 따뜻한 갈색 계열로 어우러지게 */
   .tabs{flex:none;display:flex;gap:8px}
   .tab{
     flex:1;appearance:none;display:flex;align-items:center;justify-content:center;gap:8px;
@@ -90,16 +90,16 @@
     border:2px solid transparent;
   }
   .tab svg{width:22px;height:22px;flex:none}
-  #tabLunch{background:#fbe3d6;color:#8f2c1d;border-color:#efb49e}
+  #tabLunch{background:#f7e3d3;color:#8a4a2e;border-color:#e2bda3}
   #tabCafe{background:#f3e7d3;color:#5f3d22;border-color:#d8bc92}
-  #tabLunch[aria-selected="true"]{background:#c23b2a;color:#ffffff;border-color:#c23b2a;box-shadow:0 3px 10px rgba(194,59,42,.35)}
+  #tabLunch[aria-selected="true"]{background:#b85a38;color:#ffffff;border-color:#b85a38;box-shadow:0 3px 10px rgba(184,90,56,.32)}
   #tabCafe[aria-selected="true"]{background:#6d4a2c;color:#fffaf2;border-color:#6d4a2c;box-shadow:0 3px 10px rgba(109,74,44,.35)}
   .tab:active{transform:scale(.98)}
   @media (prefers-reduced-motion: reduce){ .tab:active{transform:none} }
   @media (prefers-color-scheme: dark){
-    #tabLunch{background:#3d2018;color:#f6c9b8;border-color:#6b382a}
+    #tabLunch{background:#3a2a1c;color:#f0cfae;border-color:#6b4a2e}
     #tabCafe{background:#38291a;color:#ecd9bd;border-color:#5f472c}
-    #tabLunch[aria-selected="true"]{background:#f0765c;color:#2a0d07;border-color:#f0765c;box-shadow:none}
+    #tabLunch[aria-selected="true"]{background:#e09a6c;color:#2e1808;border-color:#e09a6c;box-shadow:none}
     #tabCafe[aria-selected="true"]{background:#d9a05b;color:#241505;border-color:#d9a05b;box-shadow:none}
   }
   body[data-mode="cafe"] h1{font-size:17px}
