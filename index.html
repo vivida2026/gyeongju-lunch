@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="경주 점심·카페 뽑기" />
-<link rel="manifest" href="manifest.json" />
+<link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="https://vivida2026.github.io/gyeongju-lunch/lunch-icon.svg" />
 <link rel="icon" type="image/png" sizes="192x192" href="https://vivida2026.github.io/gyeongju-lunch/icon-192.png" />
 <link rel="apple-touch-icon" href="https://vivida2026.github.io/gyeongju-lunch/icon-192.png" />
@@ -34,7 +34,7 @@
 </script>
 <style>
   :root{
-    --bg:#fffdf8; --surface:#ffffff; --ink:#2d1b10; --sub:#8a6f5c;
+    --bg:#fffdf8; --surface:#ffffff; --ink:#54402f; --sub:#9a7f6b;
     --line:#eeddc9; --accent:#a9502e; --accent2:#c97a3d; --accent-ink:#ffffff;
     --band:#a9502e; --band-ink:#ffffff; --band-sub:rgba(255,255,255,.88);
     --band-visited:#ffe3b8; --band-share-bg:rgba(255,255,255,.14); --band-share-line:rgba(255,255,255,.55);
@@ -125,7 +125,7 @@
 
   /* ── 섹션: 카드 없이 큰 제목 + 구분선 ── */
   .section{padding:22px 18px 2px}
-  .step{display:flex;align-items:center;gap:8px;margin:0;font-size:21px;font-weight:900;letter-spacing:-.025em}
+  .step{display:flex;align-items:center;gap:8px;margin:0;font-size:21px;font-weight:750;letter-spacing:-.025em}
   .step .n{
     flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;
     display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;
@@ -147,7 +147,7 @@
   }
   .chip-icon svg{width:38px;height:38px;display:block}
   .chip-text{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
-  .chip-label{font-size:15px;font-weight:800;letter-spacing:-.03em;line-height:1.2;white-space:nowrap}
+  .chip-label{font-size:15px;font-weight:600;letter-spacing:-.03em;line-height:1.2;white-space:nowrap}
   .chip small{font-size:12px;font-weight:600;color:var(--sub);line-height:1.2}
   #menuChips .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
   #menuChips .chip[aria-pressed="true"] small{color:rgba(255,255,255,.85)}
@@ -160,7 +160,7 @@
   #areaChips .chips{display:flex;flex-wrap:wrap;gap:7px 6px;align-items:center}
   .area-cell-label{
     flex:1 0 100%;display:flex;align-items:center;gap:9px;
-    font-size:13.5px;font-weight:900;letter-spacing:.05em;color:var(--accent);
+    font-size:13.5px;font-weight:700;letter-spacing:.05em;color:var(--accent);opacity:.85;
     margin:0 2px 1px;
   }
   .area-cell-label::after{
@@ -177,20 +177,22 @@
   #areaChips .chip:nth-child(even){transform:rotate(.6deg);border-radius:999px 999px 16px 999px}
   #areaChips .chip:nth-child(3n){transform:rotate(0deg)}
   #areaChips .chip-text{flex-direction:row;align-items:baseline;gap:5px}
-  #areaChips .chip-label{font-size:14.5px;font-weight:800;line-height:1.2}
-  #areaChips .chip small{font-size:11.5px;font-weight:700;line-height:1.2;opacity:.72;color:inherit}
+  #areaChips .chip-label{font-size:14.5px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+  #areaChips .chip small{font-size:11.5px;font-weight:500;line-height:1.2;opacity:.58;color:inherit}
   /* 동네는 전부 한 가지 톤으로 통일 (점심=테라코타 틴트, 커피=라떼 틴트) */
-  #areaChips .chip[class*="tone-"]{background:var(--tint);color:var(--ink);border-color:var(--line)}
-  #areaChips .chip.all{background:#3a2417;color:#fff6ea;border-color:#3a2417;padding:7px 16px}
+  #areaChips .chip[class*="tone-"]{background:var(--tint);color:#715743;border-color:var(--line)}
+  #areaChips .chip.all{background:#84644c;color:#fff6ea;border-color:#84644c;padding:7px 16px}
   #areaChips .chip.all .chip-label{font-size:15px}
   @media (prefers-color-scheme: dark){
-    #areaChips .chip.all{background:#f0ddc4;color:#33241a;border-color:#f0ddc4}
+    #areaChips .chip[class*="tone-"]{color:#d8bfa5}
+    #areaChips .chip.all{background:#f0ddc4;color:#5a4232;border-color:#f0ddc4}
   }
   #areaChips .chip[aria-pressed="true"]{
     background:var(--accent);border-color:var(--accent);color:#fff;
     transform:rotate(0deg) scale(1.04);
     box-shadow:0 6px 16px rgba(130,85,45,.32);
   }
+  #areaChips .chip[aria-pressed="true"] .chip-label{font-weight:700}
   #areaChips .chip[aria-pressed="true"] small{opacity:.85}
   #areaChips .chip:active{transform:scale(.96)}
 
@@ -225,7 +227,7 @@
     font-size:13px;font-weight:800;color:var(--accent);background:var(--tint);
     border-radius:999px;padding:6px 13px;
   }
-  .result .name{font-size:30px;font-weight:900;line-height:1.25;letter-spacing:-.03em;word-break:keep-all}
+  .result .name{font-size:30px;font-weight:800;line-height:1.25;letter-spacing:-.03em;word-break:keep-all}
   .result.spinning .name{opacity:.4}
   .result .menu{font-size:15px;font-weight:700;color:var(--accent2);line-height:1.45;word-break:keep-all}
   .result .addr{font-size:14.5px;color:var(--sub);line-height:1.5;word-break:keep-all}
@@ -1973,5 +1975,5 @@ setEmptyResult();
   document.getElementById("widgetSub").textContent = r[1] + " · " + r[2];
 })();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script></body>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script></body>
 </html>
