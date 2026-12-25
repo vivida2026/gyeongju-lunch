@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="경주 점심·카페 뽑기" />
-<link rel="manifest" href="manifest.json" />
+<link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="https://vivida2026.github.io/gyeongju-lunch/lunch-icon.svg" />
 <link rel="icon" type="image/png" sizes="192x192" href="https://vivida2026.github.io/gyeongju-lunch/icon-192.png" />
 <link rel="apple-touch-icon" href="https://vivida2026.github.io/gyeongju-lunch/icon-192.png" />
@@ -70,9 +70,9 @@
   main{width:100%;max-width:640px;margin:0 auto;flex:1 1 auto;min-height:0;overflow-y:auto;padding-bottom:8px}
 
   /* ── 상단 간판: 클레이(점심)/라떼(커피) 밴드 + 식탁보 체크 ── */
-  .band{background:var(--band);color:var(--band-ink);padding:0 20px 46px;position:relative}
+  .band{background:var(--band);color:var(--band-ink);padding:0 20px 42px;position:relative}
   .band::before{
-    content:"";display:block;height:18px;margin:0 -20px 18px;
+    content:"";display:block;height:12px;margin:0 -20px 14px;
     background-color:#fff8f0;
     background-image:
       linear-gradient(90deg,var(--check) 50%,transparent 50%),
@@ -82,21 +82,21 @@
   .band-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
   .place-line{margin:0 0 6px;font-size:13.5px;font-weight:700;color:var(--band-sub);letter-spacing:.01em}
   .visited-line{font-weight:800;color:var(--band-visited)}
-  h1{margin:0;font-size:34px;line-height:1.16;font-weight:900;letter-spacing:-.03em}
+  h1{margin:0;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.03em}
   .lunch-icon,.coffee-icon{
-    display:none;flex:none;width:92px;height:92px;border-radius:50%;
+    display:none;flex:none;width:72px;height:72px;border-radius:50%;
     background:#fff8f0;align-items:center;justify-content:center;
     box-shadow:inset 0 0 0 5px rgba(255,255,255,.55),0 8px 20px rgba(0,0,0,.18);
   }
   body[data-mode="lunch"] .lunch-icon{display:flex}
   body[data-mode="cafe"] .coffee-icon{display:flex}
-  .lunch-icon svg,.coffee-icon svg{width:72px;height:72px;display:block}
-  .band-meta{display:flex;align-items:center;gap:10px;margin-top:16px}
+  .lunch-icon svg,.coffee-icon svg{width:57px;height:57px;display:block}
+  .band-meta{display:flex;align-items:center;gap:10px;margin-top:12px}
   .byline{font-size:13px;font-weight:800;letter-spacing:.03em}
   .badge{font-size:13px;font-weight:700;color:var(--band-sub)}
   .share-btn{
     margin-left:auto;appearance:none;cursor:pointer;font:inherit;
-    display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 15px;
+    display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 14px;
     border-radius:999px;background:var(--band-share-bg);color:var(--band-ink);
     border:1.5px solid var(--band-share-line);font-size:14px;font-weight:800;
   }
@@ -104,14 +104,18 @@
   .share-btn:active{transform:scale(.97)}
 
   /* ── 점심/커피 큰 간판 탭: 밴드 위에 겹쳐 뜬다 ── */
-  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:-30px 16px 2px;position:relative;z-index:2}
-  .tab{
-    appearance:none;cursor:pointer;font:inherit;min-height:62px;border-radius:20px;
-    display:flex;align-items:center;justify-content:center;gap:9px;
-    font-size:20px;font-weight:900;letter-spacing:-.02em;
-    background:var(--surface);border:2px solid var(--line);box-shadow:var(--shadow);
+  .tabs{
+    display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:-27px 16px 0;padding:5px;
+    position:relative;z-index:2;background:var(--surface);
+    border:1.5px solid var(--line);border-radius:999px;box-shadow:var(--shadow);
   }
-  .tab svg{width:26px;height:26px;flex:none}
+  .tab{
+    appearance:none;cursor:pointer;font:inherit;min-height:49px;border-radius:999px;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    font-size:18.5px;font-weight:800;letter-spacing:-.02em;
+    background:transparent;border:0;
+  }
+  .tab svg{width:24px;height:24px;flex:none}
   #tabLunch{color:#a9502e}
   #tabCafe{color:#8a5f36}
   #tabLunch[aria-selected="true"]{background:#a9502e;border-color:#a9502e;color:#fff}
@@ -124,91 +128,89 @@
   }
 
   /* ── 섹션: 카드 없이 큰 제목 + 구분선 ── */
-  .section{padding:22px 18px 2px}
-  .step{display:flex;align-items:center;gap:8px;margin:0;font-size:21px;font-weight:750;letter-spacing:-.025em}
+  .section{padding:18px 18px 0}
+  .step{display:flex;align-items:center;gap:8px;margin:0;font-size:19px;font-weight:750;letter-spacing:-.025em}
   .step .n{
-    flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;
+    flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;
     display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;
   }
   .step .phrase{font-size:15.5px;font-weight:700;color:var(--sub);letter-spacing:-.02em}
   .step .hint2{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--sub);white-space:nowrap}
 
   /* 메뉴/종류: 음식 그림 타일 */
-  #menuChips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}
+  #menuChips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
   #menuChips .chip{
     appearance:none;cursor:pointer;font:inherit;width:100%;
-    display:flex;flex-direction:column;align-items:center;gap:5px;
-    padding:13px 4px 11px;border-radius:20px;
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+    padding:10px 4px 9px;border-radius:18px;
     background:var(--surface);color:var(--ink);border:1.5px solid var(--line);
   }
   .chip-icon{
-    flex:none;width:48px;height:48px;border-radius:50%;background:var(--tint);
+    flex:none;width:38px;height:38px;border-radius:50%;background:var(--tint);
     display:flex;align-items:center;justify-content:center;
   }
-  .chip-icon svg{width:38px;height:38px;display:block}
-  .chip-text{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
-  .chip-label{font-size:15px;font-weight:600;letter-spacing:-.03em;line-height:1.2;white-space:nowrap}
-  .chip small{font-size:12px;font-weight:600;color:var(--sub);line-height:1.2}
+  .chip-icon svg{width:30px;height:30px;display:block}
+  #menuChips .chip-text{display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:4px;min-width:0}
+  .chip-label{font-size:13.5px;font-weight:650;letter-spacing:-.03em;line-height:1.2;white-space:nowrap}
+  .chip small{font-size:11px;font-weight:600;color:var(--sub);line-height:1.2;white-space:nowrap}
   #menuChips .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
   #menuChips .chip[aria-pressed="true"] small{color:rgba(255,255,255,.85)}
   #menuChips .chip[aria-pressed="true"] .chip-icon{background:#fff8f0}
   .chip:disabled{opacity:.35;cursor:default}
   .chip:active{transform:scale(.97)}
 
-  /* 동네: 격자 타일 대신, 같은 따뜻한 계열의 연한 투톤 알약이 자연스럽게 흐른다 (시내권=진한 살구, 외곽=연한 크림살구) */
-  .area-zone{margin-top:14px;padding:0 2px}
-  #areaChips .chips{display:flex;flex-wrap:wrap;gap:7px 6px;align-items:center}
-  .area-cell-label{
-    flex:1 0 100%;display:flex;align-items:center;gap:9px;
-    font-size:13.5px;font-weight:700;letter-spacing:.05em;color:var(--accent);opacity:.85;
-    margin:0 2px 1px;
+  /* 동네: 경주 전체는 한 줄 바, 시내권·외곽은 같은 계열 투톤 판 안에
+     반듯한 알약이 가운데로 모여 흐른다 (기울기·잎사귀 모서리 없음) */
+  #areaChips{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  #areaChips .chip{
+    appearance:none;cursor:pointer;font:inherit;min-height:39px;
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:7px 10px;border-radius:999px;text-align:center;
+    border:1px solid transparent;
   }
-  .area-cell-label::after{
-    content:"";flex:1;border-top:1.5px dashed var(--line);
+  #areaChips .chip-text{display:flex;flex-direction:row;align-items:baseline;gap:3px}
+  #areaChips .chip-label{font-size:13.5px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:inherit}
+  #areaChips .chip small{font-size:10.5px;font-weight:600;line-height:1.2;opacity:.55;color:inherit}
+  #areaChips .chip.all{
+    width:100%;min-height:45px;border-radius:16px;padding:8px 16px;
+    background:#fffaf2;color:#7c5a46;border-color:#e8cdb0;
+  }
+  #areaChips .chip.all .chip-text{flex:1;justify-content:space-between}
+  #areaChips .chip.all .chip-label{font-size:15px;font-weight:700}
+  #areaChips .chip.all small{font-size:12px;opacity:.85}
+  .area-zone{border-radius:22px;padding:12px 12px 14px;border:1px solid transparent}
+  .area-zone.city{background:#fae8d4;border-color:#f0d7ba}
+  .area-zone.out{background:#f4ecdd;border-color:#e7d9c0}
+  .area-cell-label{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    margin:0 4px 10px;font-size:13px;font-weight:750;letter-spacing:.06em;
   }
   .area-cell-label.city{color:#b26c4b}
-  .area-cell-label.city::after{border-top-color:#eed2ba}
   .area-cell-label.out{color:#a07d5f}
-  .area-cell-label.out::after{border-top-color:#e6d3b8}
-  #areaChips .chip{
-    appearance:none;cursor:pointer;font:inherit;min-height:41px;
-    display:inline-flex;align-items:center;justify-content:center;
-    padding:7px 13px;border-radius:999px;text-align:center;
-    border:1.5px solid transparent;
+  .area-count-note{font-size:11px;font-weight:600;letter-spacing:0;opacity:.75}
+  #areaChips .chips{display:flex;flex-wrap:wrap;gap:7px 6px;justify-content:center;align-items:center}
+  #areaChips .chips.city .chip:not([aria-pressed="true"]){
+    background:#fffaf2;color:#7c5a46;border-color:#eed0b2;
   }
-  /* 모서리와 기울기를 조금씩 달리해 스티커처럼 붙인 느낌 */
-  #areaChips .chip:nth-child(odd){transform:rotate(-.7deg);border-radius:999px 999px 999px 16px}
-  #areaChips .chip:nth-child(even){transform:rotate(.6deg);border-radius:999px 999px 16px 999px}
-  #areaChips .chip:nth-child(3n){transform:rotate(0deg)}
-  #areaChips .chip-text{flex-direction:row;align-items:baseline;gap:5px}
-  #areaChips .chip-label{font-size:14.5px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
-  #areaChips .chip small{font-size:11.5px;font-weight:500;line-height:1.2;opacity:.58;color:inherit}
-  /* 동네는 같은 따뜻한 계열의 연한 투톤으로 구분한다: 시내권=조금 진한 살구, 외곽=연한 크림살구 */
-  #areaChips .chips.city .chip[class*="tone-"]:not([aria-pressed="true"]){
-    background:#f8dcc3;color:#7c5a46;border-color:#eec9a8;
+  #areaChips .chips.out .chip:not([aria-pressed="true"]){
+    background:#fffdf7;color:#85705a;border-color:#e3d5bd;
   }
-  #areaChips .chips.out .chip[class*="tone-"]:not([aria-pressed="true"]){
-    background:#f4eadb;color:#8a6f57;border-color:#e6d3b8;
-  }
-  #areaChips .chip.all{background:#84644c;color:#fff6ea;border-color:#84644c;padding:7px 16px}
-  #areaChips .chip.all .chip-label{font-size:15px}
   @media (prefers-color-scheme: dark){
+    .area-zone.city{background:#38271a;border-color:#4d3524}
+    .area-zone.out{background:#2e2318;border-color:#423322}
     .area-cell-label.city{color:#d99a72}
-    .area-cell-label.city::after{border-top-color:#5a4230}
     .area-cell-label.out{color:#c2a37e}
-    .area-cell-label.out::after{border-top-color:#4d3a28}
-    #areaChips .chips.city .chip[class*="tone-"]:not([aria-pressed="true"]){
+    #areaChips .chips.city .chip:not([aria-pressed="true"]){
       background:#45301f;color:#ecc9a8;border-color:#63452d;
     }
-    #areaChips .chips.out .chip[class*="tone-"]:not([aria-pressed="true"]){
-      background:#33261b;color:#d8bf9f;border-color:#4d3a28;
+    #areaChips .chips.out .chip:not([aria-pressed="true"]){
+      background:#3a2c1e;color:#d8bf9f;border-color:#55402a;
     }
-    #areaChips .chip.all{background:#f0ddc4;color:#5a4232;border-color:#f0ddc4}
+    #areaChips .chip.all{background:#33241a;color:#ecc9a8;border-color:#55402a}
   }
   #areaChips .chip[aria-pressed="true"]{
     background:var(--accent);border-color:var(--accent);color:#fff;
-    transform:rotate(0deg) scale(1.04);
-    box-shadow:0 6px 16px rgba(130,85,45,.32);
+    box-shadow:0 6px 16px rgba(130,85,45,.30);
   }
   #areaChips .chip[aria-pressed="true"] .chip-label{font-weight:700}
   #areaChips .chip[aria-pressed="true"] small{opacity:.85}
@@ -216,25 +218,22 @@
 
   /* ── 결과: 뽑기 표(티켓) ── */
   .result{
-    margin:24px 16px 4px;padding:24px 18px 20px;text-align:center;position:relative;
-    background:var(--surface);border:2.5px solid var(--result-border);border-radius:26px;
+    margin:20px 16px 4px;padding:24px 18px 20px;text-align:center;position:relative;
+    background:var(--surface);border:1.5px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
     display:flex;flex-direction:column;align-items:center;gap:7px;min-height:120px;justify-content:center;
   }
-  .result::before,.result::after{
-    content:"";position:absolute;top:52px;width:22px;height:22px;border-radius:50%;
-    background:var(--bg);border:2.5px solid var(--result-border);
+  .result:has(.empty-foods){
+    flex-direction:row;text-align:left;gap:14px;min-height:0;
+    padding:15px 18px;border-style:dashed;border-color:var(--accent);
+    background:var(--tint);box-shadow:none;
   }
-  .result::before{left:-14px;border-left-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
-  .result::after{right:-14px;border-right-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
-  .result:has(.empty-foods){border-style:dashed;border-color:var(--accent);background:var(--tint)}
-  .result:has(.empty-foods)::before,.result:has(.empty-foods)::after{display:none}
-  .empty-foods{display:flex;gap:10px;justify-content:center}
+  .empty-foods{display:flex;gap:7px;flex:none}
   .empty-food{
-    width:54px;height:54px;border-radius:50%;background:#fff8f0;
+    width:41px;height:41px;border-radius:50%;background:#fff8f0;
     display:flex;align-items:center;justify-content:center;
   }
-  .empty-food svg{width:43px;height:43px;display:block}
-  .result .hint{margin:4px 0 0;font-size:16.5px;font-weight:700;line-height:1.5;color:var(--ink)}
+  .empty-food svg{width:33px;height:33px;display:block}
+  .result .hint{margin:0;font-size:15px;font-weight:650;line-height:1.5;color:var(--ink);word-break:keep-all}
   .result-top{display:flex;align-items:center;justify-content:center;gap:9px}
   .result-food{
     flex:none;width:48px;height:48px;border-radius:50%;background:var(--tint);
@@ -285,7 +284,7 @@
   .list-section{padding:18px 16px 30px}
   .list-toggle{
     appearance:none;width:100%;cursor:pointer;font:inherit;min-height:54px;
-    padding:10px 14px;border-radius:18px;background:var(--surface);color:var(--ink);
+    padding:10px 14px;border-radius:999px;background:var(--surface);color:var(--ink);
     border:1.5px solid var(--line);font-size:15.5px;font-weight:800;
   }
   .list-note{color:var(--sub);font-size:13px;margin:14px 2px 4px;line-height:1.55}
@@ -341,7 +340,7 @@
   .pool-line{margin:0;text-align:right;font-size:13.5px;font-weight:700;color:var(--sub);line-height:1.35;word-break:keep-all}
   #drawBtn{
     grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;
-    width:100%;margin:9px auto 0;min-height:60px;padding:12px;border:0;border-radius:20px;
+    width:100%;margin:9px auto 0;min-height:58px;padding:12px;border:0;border-radius:999px;
     background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
     font:inherit;font-size:21px;font-weight:900;letter-spacing:.02em;cursor:pointer;
     box-shadow:0 10px 24px rgba(130,85,45,.32);
@@ -388,14 +387,14 @@
   }
   @media (max-width:380px){
     h1{font-size:29px}
-    .lunch-icon,.coffee-icon{width:76px;height:76px}
-    .lunch-icon svg,.coffee-icon svg{width:60px;height:60px}
+    .lunch-icon,.coffee-icon{width:64px;height:64px}
+    .lunch-icon svg,.coffee-icon svg{width:51px;height:51px}
     .step{font-size:19px}
     .step .phrase{display:none}
     .chip-label{font-size:14px}
-    #menuChips .chip{padding:11px 2px 9px}
-    .chip-icon{width:42px;height:42px}
-    .chip-icon svg{width:33px;height:33px}
+    #menuChips .chip{padding:9px 2px 8px}
+    .chip-icon{width:35px;height:35px}
+    .chip-icon svg{width:28px;height:28px}
     .result .name{font-size:26px}
   }
   @media (prefers-reduced-motion: reduce){
@@ -1564,7 +1563,7 @@ function chip(label, count, pressed, onClick, showCount, icon){
   var lab = document.createElement("span"); lab.className = "chip-label"; lab.textContent = label;
   text.appendChild(lab);
   if (showCount !== false){
-    var s = document.createElement("small"); s.textContent = count + "곳"; text.appendChild(s);
+    var s = document.createElement("small"); s.textContent = showCount === "num" ? String(count) : count + "곳"; text.appendChild(s);
   }
   if (icon){
     var ic = document.createElement("span"); ic.className = "chip-icon";
@@ -1590,8 +1589,7 @@ function renderChips(){
     grid.setAttribute("aria-label", g.title + " 동네 선택");
     var title = document.createElement("span");
     title.className = "area-cell-label " + (gi === 0 ? "city" : "out");
-    title.textContent = g.title;
-    grid.appendChild(title);
+    title.innerHTML = g.title + '<span class="area-count-note">숫자는 곳 수</span>';
     if (gi === 0){
       var allChip = chip("경주 전체",
         cafe ? cafeCountFor("전체", selKind) : countFor("전체", selMenu),
@@ -1601,11 +1599,9 @@ function renderChips(){
           renderChips(); updateBtn();
         }, true);
       allChip.classList.add("all");
-      grid.appendChild(allChip);
+      ac.appendChild(allChip);
     }
-    // 동네마다 색 톤을 번갈아 입힌다 (옆 동네와 같은 색이 붙지 않게 건너뛰며)
-    var tones = [0, 2, 4, 1, 3, 5];
-    g.areas.forEach(function(a, ai){
+    g.areas.forEach(function(a){
       var areaChip = chip(a,
         cafe ? cafeCountFor(a, selKind) : countFor(a, selMenu),
         curArea === a,
@@ -1613,10 +1609,10 @@ function renderChips(){
           if (cafe) selCafeArea = (selCafeArea === a ? "전체" : a);
           else selArea = a;
           renderChips(); updateBtn();
-        }, true);
-      areaChip.classList.add("tone-" + tones[(ai + gi * 3) % tones.length]);
+        }, "num");
       grid.appendChild(areaChip);
     });
+    zone.appendChild(title);
     zone.appendChild(grid);
     ac.appendChild(zone);
   });
@@ -1993,5 +1989,5 @@ setEmptyResult();
   document.getElementById("widgetSub").textContent = r[1] + " · " + r[2];
 })();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script></body>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}</script></body>
 </html>
