@@ -159,52 +159,50 @@
   .chip:disabled{opacity:.35;cursor:default}
   .chip:active{transform:scale(.97)}
 
-  /* 동네: 경주 전체는 한 줄 바, 시내권·외곽은 같은 계열 투톤 판 안에
-     반듯한 알약이 가운데로 모여 흐른다 (기울기·잎사귀 모서리 없음) */
-  #areaChips{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  /* 동네: 가나다순으로 왼쪽부터 읽히는 네모 태그. 판(박스) 없이
+     시내권·외곽은 같은 계열 투톤으로 태그 색만 살짝 다르게 한다 */
+  #areaChips{display:flex;flex-direction:column;gap:14px;margin-top:12px}
   #areaChips .chip{
-    appearance:none;cursor:pointer;font:inherit;min-height:39px;
+    appearance:none;cursor:pointer;font:inherit;min-height:40px;
     display:inline-flex;align-items:center;justify-content:center;
-    padding:7px 10px;border-radius:999px;text-align:center;
+    padding:8px 10px;border-radius:12px;text-align:center;
     border:1px solid transparent;
   }
-  #areaChips .chip-text{display:flex;flex-direction:row;align-items:baseline;gap:3px}
-  #areaChips .chip-label{font-size:13.5px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:inherit}
-  #areaChips .chip small{font-size:10.5px;font-weight:600;line-height:1.2;opacity:.55;color:inherit}
+  #areaChips .chip-text{display:flex;flex-direction:row;align-items:baseline;gap:4px}
+  #areaChips .chip-label{font-size:14px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:inherit}
+  #areaChips .chip small{font-size:11px;font-weight:600;line-height:1.2;opacity:.55;color:inherit}
   #areaChips .chip.all{
-    width:100%;min-height:45px;border-radius:16px;padding:8px 16px;
+    width:100%;min-height:46px;border-radius:14px;padding:9px 16px;
     background:#fffaf2;color:#7c5a46;border-color:#e8cdb0;
   }
   #areaChips .chip.all .chip-text{flex:1;justify-content:space-between}
   #areaChips .chip.all .chip-label{font-size:15px;font-weight:700}
   #areaChips .chip.all small{font-size:12px;opacity:.85}
-  .area-zone{border-radius:22px;padding:12px 12px 14px;border:1px solid transparent}
-  .area-zone.city{background:#fae8d4;border-color:#f0d7ba}
-  .area-zone.out{background:#f4ecdd;border-color:#e7d9c0}
   .area-cell-label{
-    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
-    margin:0 4px 10px;font-size:13px;font-weight:750;letter-spacing:.06em;
+    display:flex;align-items:center;gap:10px;
+    margin:0 2px 9px;font-size:13px;font-weight:750;letter-spacing:.06em;
+  }
+  .area-cell-label::after{
+    content:"";flex:1;border-top:1.5px dotted var(--line);
   }
   .area-cell-label.city{color:#b26c4b}
   .area-cell-label.out{color:#a07d5f}
-  .area-count-note{font-size:11px;font-weight:600;letter-spacing:0;opacity:.75}
-  #areaChips .chips{display:flex;flex-wrap:wrap;gap:7px 6px;justify-content:center;align-items:center}
+  .area-count-note{font-size:11px;font-weight:600;letter-spacing:0;opacity:.75;order:1}
+  #areaChips .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-start;align-items:center}
   #areaChips .chips.city .chip:not([aria-pressed="true"]){
-    background:#fffaf2;color:#7c5a46;border-color:#eed0b2;
+    background:#fae8d4;color:#7c5a46;
   }
   #areaChips .chips.out .chip:not([aria-pressed="true"]){
-    background:#fffdf7;color:#85705a;border-color:#e3d5bd;
+    background:#f4ecdd;color:#85705a;
   }
   @media (prefers-color-scheme: dark){
-    .area-zone.city{background:#38271a;border-color:#4d3524}
-    .area-zone.out{background:#2e2318;border-color:#423322}
     .area-cell-label.city{color:#d99a72}
     .area-cell-label.out{color:#c2a37e}
     #areaChips .chips.city .chip:not([aria-pressed="true"]){
-      background:#45301f;color:#ecc9a8;border-color:#63452d;
+      background:#45301f;color:#ecc9a8;
     }
     #areaChips .chips.out .chip:not([aria-pressed="true"]){
-      background:#3a2c1e;color:#d8bf9f;border-color:#55402a;
+      background:#3a2c1e;color:#d8bf9f;
     }
     #areaChips .chip.all{background:#33241a;color:#ecc9a8;border-color:#55402a}
   }
@@ -1055,8 +1053,8 @@ var DATA = [
 ["파파존스 경주점","황성","가벼운식사","수퍼파파스 · 페퍼로니 피자","경상북도 경주시 용담로 24-8 105호"]
 ];
 var AREA_GROUPS = [
-  { title: "시내권", areas: ["용황","황성","동천","현곡","성건","용강","충효","석장","시내(성동·노서)","황리단길","보문","구황","황오"] },
-  { title: "외곽", areas: ["안강","양북","양남","외동","천북","건천","불리단길","내남","산내","서면","강동"] }
+  { title: "시내권", areas: ["구황","동천","보문","석장","성건","시내(성동·노서)","용강","용황","충효","현곡","황리단길","황성","황오"] },
+  { title: "외곽", areas: ["강동","건천","내남","불리단길","산내","서면","안강","양남","양북","외동","천북"] }
 ];
 var MENUS = ["전체","한식·백반","국밥·찌개","면·분식","중식·일식","가벼운식사"];
 // 카페 탭: 검증된 카페 68곳 [이름, 동네, 종류, 대표 메뉴, 주소]
@@ -1132,8 +1130,8 @@ var CAFES = [
 ["월성과자점", "황리단길", "베이커리카페", "목장의커피, 수제바닐라빈라떼", "포석로1068번길 17-7"]
 ];
 var CAFE_AREA_GROUPS = [
-  { title: "시내권", areas: ["용황","황성","동천","현곡","성건","용강","충효","석장","시내","황리단길","보문","구황","황오"] },
-  { title: "외곽", areas: ["안강","양북","양남","외동","천북","건천","불리단길","내남","산내","서면","강동"] }
+  { title: "시내권", areas: ["구황","동천","보문","석장","성건","시내","용강","용황","충효","현곡","황리단길","황성","황오"] },
+  { title: "외곽", areas: ["강동","건천","내남","불리단길","산내","서면","안강","양남","양북","외동","천북"] }
 ];
 var CAFE_KINDS = ["전체","베이커리","디저트","한옥","브런치","커피 전문","대형","전통차","일반"];
 // 메뉴 옆 음식 그림: 종류마다 한눈에 알아보는 작은 그림을 붙인다
@@ -1589,7 +1587,7 @@ function renderChips(){
     grid.setAttribute("aria-label", g.title + " 동네 선택");
     var title = document.createElement("span");
     title.className = "area-cell-label " + (gi === 0 ? "city" : "out");
-    title.innerHTML = g.title + '<span class="area-count-note">숫자는 곳 수</span>';
+    title.innerHTML = g.title + (gi === 0 ? '<span class="area-count-note">숫자는 곳 수</span>' : "");
     if (gi === 0){
       var allChip = chip("경주 전체",
         cafe ? cafeCountFor("전체", selKind) : countFor("전체", selMenu),
@@ -1989,5 +1987,5 @@ setEmptyResult();
   document.getElementById("widgetSub").textContent = r[1] + " · " + r[2];
 })();
 </script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}</script></body>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script></body>
 </html>
