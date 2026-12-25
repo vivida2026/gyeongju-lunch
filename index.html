@@ -371,18 +371,13 @@
     .pool-line{margin-bottom:3px;font-size:12px}
     #drawBtn{min-height:44px;padding:9px}
   }
-  /* 색상 보완 — 감색·커피색 위에 부드러운 사선 줄무늬 */
+  /* 색상 보완 — 사선 줄무늬는 버튼에만 */
   :root{
     --accent-2:#a44a2c; --deep-2:#8a4a2e;
-    --bg-stripe:rgba(184,90,56,.05); --stripe:rgba(255,255,255,.17);
+    --stripe:rgba(255,255,255,.17);
   }
   body[data-mode="cafe"]{
     --accent-2:#54371f; --deep-2:#654628;
-    --bg-stripe:rgba(109,74,44,.05);
-  }
-  body,.drawbar{
-    background-color:var(--bg);
-    background-image:repeating-linear-gradient(135deg,var(--bg-stripe) 0 2px,transparent 2px 16px);
   }
   #tabLunch{
     background-color:#f7e3d3;
@@ -404,9 +399,6 @@
       repeating-linear-gradient(135deg,var(--stripe) 0 6px,transparent 6px 14px),
       linear-gradient(135deg,#7a5636,#54371f);
   }
-  .area-zone{
-    background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.38) 0 5px,transparent 5px 13px);
-  }
   .chip[aria-pressed="true"],.area-zone .chip[aria-pressed="true"]{
     background-color:var(--accent);
     background-image:repeating-linear-gradient(135deg,var(--stripe) 0 5px,transparent 5px 12px);
@@ -414,12 +406,6 @@
   #menuChips .chip[aria-pressed="true"]{
     background-color:var(--amber);
     background-image:repeating-linear-gradient(135deg,var(--stripe) 0 5px,transparent 5px 12px);
-  }
-  .result{
-    background-color:var(--deep);
-    background-image:
-      repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 6px,transparent 6px 15px),
-      linear-gradient(135deg,var(--deep-2),var(--deep));
   }
   #drawBtn,.install-close{
     background-color:var(--accent);
@@ -434,7 +420,7 @@
   @media (prefers-color-scheme: dark){
     :root{
       --accent-2:#c97e4e; --deep-2:#54371f;
-      --bg-stripe:rgba(255,255,255,.025); --stripe:rgba(46,24,8,.13);
+      --stripe:rgba(46,24,8,.13);
     }
     body[data-mode="cafe"]{--accent-2:#b57f38; --deep-2:#4a331e}
     #tabLunch{
@@ -456,9 +442,6 @@
       background-image:
         repeating-linear-gradient(135deg,var(--stripe) 0 6px,transparent 6px 14px),
         linear-gradient(135deg,#d9a05b,#b57f38);
-    }
-    .area-zone{
-      background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 5px,transparent 5px 13px);
     }
   }
 
