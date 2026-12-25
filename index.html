@@ -402,9 +402,9 @@
   body[data-mode="cafe"] .chip-label{font-size:12.5px}
   body[data-mode="cafe"] .chip-icon{width:23px;height:23px}
   body[data-mode="cafe"] .chip-icon svg{width:18px;height:18px}
-  .area-zone{margin-top:6px}
-  .area-zone + .area-zone{margin-top:6px}
-  #areaChips .chips{gap:5px;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .area-zone{margin-top:4px}
+  .area-zone + .area-zone{margin-top:3px}
+  #areaChips .chips{gap:3px;grid-template-columns:repeat(5,minmax(0,1fr))}
   .area-cell-label{font-size:12px;grid-column:auto;justify-content:center;background:var(--tint);border-radius:11px}
   .area-cell-label::after{display:none}
   #areaChips .chip{height:clamp(37px,4.7dvh,41px);min-height:0;padding:3px 2px;border-radius:11px}
@@ -2043,6 +2043,5 @@ setEmptyResult();
   document.getElementById("widgetSub").textContent = r[1] + " · " + r[2];
 })();
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
-</body>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script></body>
 </html>
