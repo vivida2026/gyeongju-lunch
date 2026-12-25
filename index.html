@@ -155,28 +155,37 @@
   .chip:disabled{opacity:.35;cursor:default}
   .chip:active{transform:scale(.97)}
 
-  /* 동네: 알약 태그가 줄바꿈으로 흐른다 */
-  .area-zone{margin-top:9px}
-  #areaChips .chips{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+  /* 동네: 시내권/외곽 판 위에 반듯한 타일 격자 (줄 끝이 딱 맞는다) */
+  .area-zone{
+    margin-top:12px;background:var(--tint);border-radius:22px;padding:12px;
+  }
+  #areaChips .chips{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;
+  }
   .area-cell-label{
-    flex:0 0 100%;display:flex;align-items:center;gap:9px;
-    font-size:13px;font-weight:900;letter-spacing:.05em;color:var(--accent);margin-bottom:2px;
+    grid-column:1/-1;display:flex;align-items:center;gap:7px;
+    font-size:13.5px;font-weight:900;letter-spacing:.04em;color:var(--accent);
+    margin:0 3px 3px;
   }
-  .area-cell-label::after{content:"";flex:1;height:1.5px;background:var(--line)}
+  .area-cell-label::before{
+    content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);
+  }
   #areaChips .chip{
-    appearance:none;cursor:pointer;font:inherit;
-    display:inline-flex;align-items:center;padding:7px 11px;border-radius:999px;
-    background:var(--surface);color:var(--ink);border:1.5px solid var(--line);
+    appearance:none;cursor:pointer;font:inherit;min-height:47px;
+    display:flex;align-items:center;justify-content:center;
+    padding:7px 2px 6px;border-radius:15px;text-align:center;
+    background:var(--surface);color:var(--ink);border:1.5px solid transparent;
   }
-  #areaChips .chip-text{flex-direction:row;align-items:baseline;gap:5px}
-  #areaChips .chip-label{font-size:14.5px}
-  #areaChips .chip small{font-size:11.5px}
-  #areaChips .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-  #areaChips .chip[aria-pressed="true"] small{color:var(--bg);opacity:.75}
-  @media (prefers-color-scheme: dark){
-    #areaChips .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-    #areaChips .chip[aria-pressed="true"] small{color:#fff}
+  #areaChips .chip.wide{grid-column:span 2}
+  #areaChips .chip-text{flex-direction:column;align-items:center;gap:0}
+  #areaChips .chip-label{font-size:14.5px;line-height:1.2}
+  #areaChips .chip small{font-size:11px;line-height:1.25}
+  #areaChips .chip.all .chip-label{font-size:15.5px}
+  #areaChips .chip[aria-pressed="true"]{
+    background:var(--accent);border-color:var(--accent);color:#fff;
+    box-shadow:0 5px 14px rgba(130,85,45,.28);
   }
+  #areaChips .chip[aria-pressed="true"] small{color:rgba(255,255,255,.85)}
 
   /* ── 결과: 뽑기 표(티켓) ── */
   .result{
@@ -1557,23 +1566,28 @@ function renderChips(){
     title.textContent = g.title;
     grid.appendChild(title);
     if (gi === 0){
-      grid.appendChild(chip(cafe ? "경주 전체" : "전체",
+      var allChip = chip("경주 전체",
         cafe ? cafeCountFor("전체", selKind) : countFor("전체", selMenu),
         curArea === "전체",
         function(){
           if (cafe) selCafeArea = "전체"; else selArea = "전체";
           renderChips(); updateBtn();
-        }, !cafe));
+        }, true);
+      allChip.classList.add("wide", "all");
+      grid.appendChild(allChip);
     }
     g.areas.forEach(function(a){
-      grid.appendChild(chip(a,
+      var areaChip = chip(a,
         cafe ? cafeCountFor(a, selKind) : countFor(a, selMenu),
         curArea === a,
         function(){
           if (cafe) selCafeArea = (selCafeArea === a ? "전체" : a);
           else selArea = a;
           renderChips(); updateBtn();
-        }, !cafe));
+        }, true);
+      // 격자 줄 끝이 딱 맞도록 마지막 칸들을 두 칸 너비로
+      if (a === "황오" || a === "불리단길") areaChip.classList.add("wide");
+      grid.appendChild(areaChip);
     });
     zone.appendChild(grid);
     ac.appendChild(zone);
@@ -1951,5 +1965,5 @@ setEmptyResult();
   document.getElementById("widgetSub").textContent = r[1] + " · " + r[2];
 })();
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script></body>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}</script></body>
 </html>
