@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="경주 점심·카페 뽑기" />
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%EA%B2%BD%EC%A3%BC%20%EC%A0%90%EC%8B%AC%C2%B7%EC%B9%B4%ED%8E%98%20%EB%BD%91%EA%B8%B0%22%2C%22short_name%22%3A%22%EA%B2%BD%EC%A3%BC%20%EC%A0%90%EC%8B%AC%C2%B7%EC%B9%B4%ED%8E%98%20%EB%BD%91%EA%B8%B0%22%2C%22description%22%3A%22%EA%B2%BD%EC%A3%BC%EC%97%90%EC%84%9C%20%EC%A0%90%EC%8B%AC%20%EC%8B%9D%EB%8B%B9%EA%B3%BC%20%EC%B9%B4%ED%8E%98%EB%A5%BC%20%EB%8F%99%EB%84%A4%EC%99%80%20%EB%A9%94%EB%89%B4%EB%A1%9C%20%EB%BD%91%EC%95%84%EC%A4%98%EC%9A%94.%22%2C%22lang%22%3A%22ko%22%2C%22start_url%22%3A%22https%3A%2F%2Fvivida2026.github.io%2Fgyeongju-lunch%2F%22%2C%22scope%22%3A%22https%3A%2F%2Fvivida2026.github.io%2Fgyeongju-lunch%2F%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23fffdf8%22%2C%22theme_color%22%3A%22%23a9502e%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22https%3A%2F%2Fvivida2026.github.io%2Fgyeongju-lunch%2Ficon-192.png%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%22%7D%2C%7B%22src%22%3A%22https%3A%2F%2Fvivida2026.github.io%2Fgyeongju-lunch%2Ficon-512.png%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%20maskable%22%7D%2C%7B%22src%22%3A%22https%3A%2F%2Fvivida2026.github.io%2Fgyeongju-lunch%2Flunch-icon.svg%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%22%7D%5D%7D" />
 <link rel="icon" type="image/svg+xml" href="https://vivida2026.github.io/gyeongju-lunch/lunch-icon.svg" />
 <link rel="icon" type="image/png" sizes="192x192" href="https://vivida2026.github.io/gyeongju-lunch/icon-192.png" />
 <link rel="apple-touch-icon" href="https://vivida2026.github.io/gyeongju-lunch/icon-192.png" />
@@ -161,34 +161,34 @@
 
   /* 동네: 가나다순으로 왼쪽부터 읽히는 네모 태그. 판(박스) 없이
      시내권·외곽은 같은 계열 투톤으로 태그 색만 살짝 다르게 한다 */
-  #areaChips{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+  #areaChips{display:flex;flex-direction:column;gap:12px;margin-top:11px}
   #areaChips .chip{
-    appearance:none;cursor:pointer;font:inherit;min-height:40px;
+    appearance:none;cursor:pointer;font:inherit;min-height:43px;
     display:inline-flex;align-items:center;justify-content:center;
-    padding:8px 10px;border-radius:12px;text-align:center;
+    padding:5px 6px;border-radius:11px;text-align:center;
     border:1px solid transparent;
   }
-  #areaChips .chip-text{display:flex;flex-direction:row;align-items:baseline;gap:4px}
-  #areaChips .chip-label{font-size:14px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:inherit}
-  #areaChips .chip small{font-size:11px;font-weight:600;line-height:1.2;opacity:.55;color:inherit}
+  /* 곳 수는 동네 이름 아래에 둬서 태그를 좁게, 한 줄에 더 많이 들어간다 */
+  #areaChips .chips .chip-text{display:flex;flex-direction:column;align-items:center;gap:0}
+  #areaChips .chip-label{font-size:13.5px;font-weight:600;line-height:1.25;letter-spacing:-.02em;color:inherit;white-space:nowrap}
+  #areaChips .chip small{font-size:10px;font-weight:600;line-height:1.25;opacity:.6;color:inherit;white-space:nowrap}
   #areaChips .chip.all{
     width:100%;min-height:46px;border-radius:14px;padding:9px 16px;
     background:#fffaf2;color:#7c5a46;border-color:#e8cdb0;
   }
-  #areaChips .chip.all .chip-text{flex:1;justify-content:space-between}
+  #areaChips .chip.all .chip-text{display:flex;flex:1;flex-direction:row;align-items:baseline;justify-content:space-between}
   #areaChips .chip.all .chip-label{font-size:15px;font-weight:700}
   #areaChips .chip.all small{font-size:12px;opacity:.85}
   .area-cell-label{
     display:flex;align-items:center;gap:10px;
-    margin:0 2px 9px;font-size:13px;font-weight:750;letter-spacing:.06em;
+    margin:0 2px 7px;font-size:13px;font-weight:750;letter-spacing:.06em;
   }
   .area-cell-label::after{
     content:"";flex:1;border-top:1.5px dotted var(--line);
   }
   .area-cell-label.city{color:#b26c4b}
   .area-cell-label.out{color:#a07d5f}
-  .area-count-note{font-size:11px;font-weight:600;letter-spacing:0;opacity:.75;order:1}
-  #areaChips .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-start;align-items:center}
+  #areaChips .chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-start;align-items:center}
   #areaChips .chips.city .chip:not([aria-pressed="true"]){
     background:#fae8d4;color:#7c5a46;
   }
@@ -1587,7 +1587,7 @@ function renderChips(){
     grid.setAttribute("aria-label", g.title + " 동네 선택");
     var title = document.createElement("span");
     title.className = "area-cell-label " + (gi === 0 ? "city" : "out");
-    title.innerHTML = g.title + (gi === 0 ? '<span class="area-count-note">숫자는 곳 수</span>' : "");
+    title.textContent = g.title;
     if (gi === 0){
       var allChip = chip("경주 전체",
         cafe ? cafeCountFor("전체", selKind) : countFor("전체", selMenu),
@@ -1607,7 +1607,7 @@ function renderChips(){
           if (cafe) selCafeArea = (selCafeArea === a ? "전체" : a);
           else selArea = a;
           renderChips(); updateBtn();
-        }, "num");
+        }, true);
       grid.appendChild(areaChip);
     });
     zone.appendChild(title);
