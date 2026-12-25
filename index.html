@@ -229,8 +229,12 @@
     font-size:15px;font-weight:900;letter-spacing:-.01em;text-decoration:none;
     word-break:keep-all;line-height:1.3;border:none;cursor:pointer;
   }
-  .naver-review-btn{background:#03c75a;color:#04331a}
-  .kakao-map-btn{background:#fee500;color:#3a2a00}
+  .naver-review-btn{background:#e7ecdd;color:#435c3d;border:1.5px solid #ccd6bc!important}
+  .kakao-map-btn{background:#f6ecd2;color:#6d5626;border:1.5px solid #e4d2a8!important}
+  @media (prefers-color-scheme: dark){
+    .naver-review-btn{background:#2e3a2a;color:#c3d4b4;border-color:#46573e!important}
+    .kakao-map-btn{background:#3d3420;color:#e8d5a3;border-color:#5c4f2e!important}
+  }
   .cafe-share-btn{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)!important}
   .result-actions a:active,.result-actions button:active{transform:scale(.98)}
   .maps{display:flex;justify-content:center;margin-top:4px}
@@ -1947,5 +1951,5 @@ setEmptyResult();
   document.getElementById("widgetSub").textContent = r[1] + " · " + r[2];
 })();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script></body>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script></body>
 </html>
