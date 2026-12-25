@@ -159,49 +159,71 @@
   .chip:disabled{opacity:.35;cursor:default}
   .chip:active{transform:scale(.97)}
 
-  /* 동네: 가나다순으로 왼쪽부터 읽히는 네모 태그. 판(박스) 없이
-     시내권·외곽은 같은 계열 투톤으로 태그 색만 살짝 다르게 한다 */
-  #areaChips{display:flex;flex-direction:column;gap:12px;margin-top:11px}
+  /* 동네: 실제 위치대로 놓은 구역지도. 시내권은 가운데에 진한 살구색으로
+     모이고, 외곽은 그 둘레를 연한 같은 계열로 감싼다 */
+  #areaChips{display:flex;flex-direction:column;gap:8px;margin-top:11px}
   #areaChips .chip{
-    appearance:none;cursor:pointer;font:inherit;min-height:43px;
+    appearance:none;cursor:pointer;font:inherit;
     display:inline-flex;align-items:center;justify-content:center;
-    padding:5px 6px;border-radius:11px;text-align:center;
-    border:1px solid transparent;
+    text-align:center;border:1px solid transparent;
   }
-  /* 곳 수는 동네 이름 아래에 둬서 태그를 좁게, 한 줄에 더 많이 들어간다 */
-  #areaChips .chips .chip-text{display:flex;flex-direction:column;align-items:center;gap:0}
-  #areaChips .chip-label{font-size:13.5px;font-weight:600;line-height:1.25;letter-spacing:-.02em;color:inherit;white-space:nowrap}
-  #areaChips .chip small{font-size:10px;font-weight:600;line-height:1.25;opacity:.6;color:inherit;white-space:nowrap}
   #areaChips .chip.all{
-    width:100%;min-height:46px;border-radius:14px;padding:9px 16px;
+    width:100%;min-height:44px;border-radius:14px;padding:9px 16px;
     background:#fffaf2;color:#7c5a46;border-color:#e8cdb0;
   }
   #areaChips .chip.all .chip-text{display:flex;flex:1;flex-direction:row;align-items:baseline;justify-content:space-between}
   #areaChips .chip.all .chip-label{font-size:15px;font-weight:700}
   #areaChips .chip.all small{font-size:12px;opacity:.85}
-  .area-cell-label{
-    display:flex;align-items:center;gap:10px;
-    margin:0 2px 7px;font-size:13px;font-weight:750;letter-spacing:.06em;
+  .area-legend{
+    display:flex;align-items:center;gap:14px;margin:1px 2px 0;
+    font-size:12.5px;font-weight:700;color:var(--sub);
   }
-  .area-cell-label::after{
-    content:"";flex:1;border-top:1.5px dotted var(--line);
+  .area-legend .dot{
+    display:inline-block;width:11px;height:11px;border-radius:3.5px;
+    margin-right:5px;vertical-align:-1px;
   }
-  .area-cell-label.city{color:#b26c4b}
-  .area-cell-label.out{color:#a07d5f}
-  #areaChips .chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-start;align-items:center}
-  #areaChips .chips.city .chip:not([aria-pressed="true"]){
-    background:#fae8d4;color:#7c5a46;
+  .area-legend .dot.city{background:#f0cd9f}
+  .area-legend .dot.out{background:#f6ead9;box-shadow:inset 0 0 0 1.5px #e6d3b8}
+  .area-legend .north{margin-left:auto;font-weight:800;letter-spacing:.04em}
+  .area-map{
+    position:relative;overflow:hidden;border-radius:22px;padding:9px;
+    background-color:#fdf6ea;
+    background-image:radial-gradient(rgba(169,120,75,.16) 1.3px,transparent 1.4px);
+    background-size:17px 17px;
+    border:1.5px solid var(--line);
   }
-  #areaChips .chips.out .chip:not([aria-pressed="true"]){
-    background:#f4ecdd;color:#85705a;
+  .area-map-deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .map-sea{
+    position:absolute;right:4.2%;top:44%;z-index:0;pointer-events:none;
+    writing-mode:vertical-rl;font-size:11.5px;font-weight:800;
+    letter-spacing:.42em;color:#a8a184;
+  }
+  .area-grid{
+    position:relative;z-index:1;display:grid;gap:4px;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+  }
+  .area-grid .chip{
+    min-height:42px;padding:4px 1px;border-radius:12px;
+  }
+  .area-grid .chip-text{display:flex;flex-direction:column;align-items:center;gap:0;min-width:0}
+  .area-grid .chip-label{font-size:13px;font-weight:650;line-height:1.25;letter-spacing:-.03em;color:inherit;white-space:nowrap}
+  .area-grid .chip.long .chip-label{font-size:11.5px;letter-spacing:-.05em}
+  .area-grid .chip small{font-size:10px;font-weight:600;line-height:1.25;opacity:.62;color:inherit;white-space:nowrap}
+  .area-grid .chip.city:not([aria-pressed="true"]){
+    background:#f0cd9f;color:#6f4a33;
+  }
+  .area-grid .chip.out:not([aria-pressed="true"]){
+    background:#f6ead9;color:#7d6752;
   }
   @media (prefers-color-scheme: dark){
-    .area-cell-label.city{color:#d99a72}
-    .area-cell-label.out{color:#c2a37e}
-    #areaChips .chips.city .chip:not([aria-pressed="true"]){
-      background:#45301f;color:#ecc9a8;
+    .area-legend .dot.city{background:#6b4a2c}
+    .area-legend .dot.out{background:#3a2c1e;box-shadow:inset 0 0 0 1.5px #55402a}
+    .area-map{background-color:#241810;background-image:radial-gradient(rgba(220,180,140,.14) 1.3px,transparent 1.4px)}
+    .map-sea{color:#8a7f66}
+    .area-grid .chip.city:not([aria-pressed="true"]){
+      background:#6b4a2c;color:#f3ddc0;
     }
-    #areaChips .chips.out .chip:not([aria-pressed="true"]){
+    .area-grid .chip.out:not([aria-pressed="true"]){
       background:#3a2c1e;color:#d8bf9f;
     }
     #areaChips .chip.all{background:#33241a;color:#ecc9a8;border-color:#55402a}
@@ -210,8 +232,8 @@
     background:var(--accent);border-color:var(--accent);color:#fff;
     box-shadow:0 6px 16px rgba(130,85,45,.30);
   }
-  #areaChips .chip[aria-pressed="true"] .chip-label{font-weight:700}
-  #areaChips .chip[aria-pressed="true"] small{opacity:.85}
+  #areaChips .chip[aria-pressed="true"] .chip-label{font-weight:800}
+  #areaChips .chip[aria-pressed="true"] small{opacity:.88}
   #areaChips .chip:active{transform:scale(.96)}
 
   /* ── 결과: 뽑기 표(티켓) ── */
@@ -1573,32 +1595,51 @@ function chip(label, count, pressed, onClick, showCount, icon){
   b.addEventListener("click", onClick);
   return b;
 }
+// 구역지도 자리: [가로 칸, 세로 칸] — 실제 경주 위치를 본떠 놓았다
+// 시내권은 가운데, 외곽은 둘레(북쪽 안강·강동·천북, 서쪽 서면·건천·산내,
+// 동쪽 바닷가 양북·양남, 남쪽 내남·외동·불리단길)
+var AREA_POS = {
+  "안강":[1,1], "강동":[2,1], "천북":[4,1],
+  "서면":[1,2], "현곡":[2,2], "황성":[3,2], "용황":[4,2], "보문":[5,2], "양북":[6,2],
+  "건천":[1,3], "석장":[2,3], "용강":[3,3], "동천":[4,3], "구황":[5,3],
+  "충효":[2,4], "성건":[3,4], "시내":[4,4], "시내(성동·노서)":[4,4], "황오":[5,4],
+  "산내":[1,5], "내남":[2,5], "황리단길":[3,5], "외동":[4,5], "불리단길":[5,5], "양남":[6,5]
+};
 function renderChips(){
   var cafe = mode === "cafe";
   var groups = cafe ? CAFE_AREA_GROUPS : AREA_GROUPS;
   var curArea = cafe ? selCafeArea : selArea;
   var ac = document.getElementById("areaChips"); ac.innerHTML = "";
+  var allChip = chip("경주 전체",
+    cafe ? cafeCountFor("전체", selKind) : countFor("전체", selMenu),
+    curArea === "전체",
+    function(){
+      if (cafe) selCafeArea = "전체"; else selArea = "전체";
+      renderChips(); updateBtn();
+    }, true);
+  allChip.classList.add("all");
+  ac.appendChild(allChip);
+  var legend = document.createElement("div");
+  legend.className = "area-legend";
+  legend.setAttribute("aria-hidden", "true");
+  legend.innerHTML = "<span><span class='dot city'></span>시내권</span>" +
+    "<span><span class='dot out'></span>외곽</span>" +
+    "<span class='north'>↑ 북</span>";
+  ac.appendChild(legend);
+  var map = document.createElement("div");
+  map.className = "area-map";
+  // 강줄기와 점선 길: 지도 느낌만 살짝, 동네 칸 아래에 깔린다
+  map.innerHTML =
+    "<svg class='area-map-deco' viewBox='0 0 360 300' preserveAspectRatio='none' aria-hidden='true'>" +
+    "<path d='M-10 52 C70 78 120 52 185 88 C250 124 305 118 370 96' fill='none' stroke='#b3bfa4' stroke-width='8' stroke-linecap='round' opacity='.38'/>" +
+    "<path d='M118 310 C140 250 128 205 168 168 C205 134 255 140 300 168' fill='none' stroke='#b3bfa4' stroke-width='6' stroke-linecap='round' opacity='.30'/>" +
+    "<path d='M18 196 C110 178 210 186 342 160' fill='none' stroke='#c9a06b' stroke-width='2.4' stroke-dasharray='1 7' stroke-linecap='round' opacity='.75'/>" +
+    "</svg><span class='map-sea' aria-hidden='true'>동해</span>";
+  var grid = document.createElement("div");
+  grid.className = "area-grid";
+  grid.setAttribute("role", "group");
+  grid.setAttribute("aria-label", "구역지도에서 동네 선택");
   groups.forEach(function(g, gi){
-    var zone = document.createElement("div");
-    zone.className = "area-zone " + (gi === 0 ? "city" : "out");
-    var grid = document.createElement("div");
-    grid.className = "chips " + (gi === 0 ? "city" : "out");
-    grid.setAttribute("role", "group");
-    grid.setAttribute("aria-label", g.title + " 동네 선택");
-    var title = document.createElement("span");
-    title.className = "area-cell-label " + (gi === 0 ? "city" : "out");
-    title.textContent = g.title;
-    if (gi === 0){
-      var allChip = chip("경주 전체",
-        cafe ? cafeCountFor("전체", selKind) : countFor("전체", selMenu),
-        curArea === "전체",
-        function(){
-          if (cafe) selCafeArea = "전체"; else selArea = "전체";
-          renderChips(); updateBtn();
-        }, true);
-      allChip.classList.add("all");
-      ac.appendChild(allChip);
-    }
     g.areas.forEach(function(a){
       var areaChip = chip(a,
         cafe ? cafeCountFor(a, selKind) : countFor(a, selMenu),
@@ -1608,12 +1649,18 @@ function renderChips(){
           else selArea = a;
           renderChips(); updateBtn();
         }, true);
+      areaChip.classList.add(gi === 0 ? "city" : "out");
+      if (a.length === 4) areaChip.classList.add("long");
+      var pos = AREA_POS[a];
+      if (pos){
+        areaChip.style.gridColumn = pos[0];
+        areaChip.style.gridRow = pos[1];
+      }
       grid.appendChild(areaChip);
     });
-    zone.appendChild(title);
-    zone.appendChild(grid);
-    ac.appendChild(zone);
   });
+  map.appendChild(grid);
+  ac.appendChild(map);
   var mc = document.getElementById("menuChips"); mc.innerHTML = "";
   if (cafe){
     CAFE_KINDS.forEach(function(k){
@@ -1987,5 +2034,5 @@ setEmptyResult();
   document.getElementById("widgetSub").textContent = r[1] + " · " + r[2];
 })();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script></body>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script></body>
 </html>
