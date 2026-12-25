@@ -155,7 +155,7 @@
   .chip:disabled{opacity:.35;cursor:default}
   .chip:active{transform:scale(.97)}
 
-  /* 동네: 격자 타일 대신, 동네마다 다른 부드러운 색 톤의 알약이 자연스럽게 흐른다 */
+  /* 동네: 격자 타일 대신, 한 가지 톤의 알약이 자연스럽게 흐른다 */
   .area-zone{margin-top:14px;padding:0 2px}
   #areaChips .chips{display:flex;flex-wrap:wrap;gap:7px 6px;align-items:center}
   .area-cell-label{
@@ -179,21 +179,8 @@
   #areaChips .chip-text{flex-direction:row;align-items:baseline;gap:5px}
   #areaChips .chip-label{font-size:14.5px;font-weight:800;line-height:1.2}
   #areaChips .chip small{font-size:11.5px;font-weight:700;line-height:1.2;opacity:.72;color:inherit}
-  /* 동네별 색 톤: 복숭아·세이지·버터·장미·라떼·민트 */
-  #areaChips .chip.tone-0{background:#fbe3cf;color:#7a3f22;border-color:#f0c9a8}
-  #areaChips .chip.tone-1{background:#e3ecd6;color:#4d6038;border-color:#c8d8b0}
-  #areaChips .chip.tone-2{background:#f7e8bd;color:#75571e;border-color:#ecd69a}
-  #areaChips .chip.tone-3{background:#f9dcd8;color:#7d3f3a;border-color:#efc0ba}
-  #areaChips .chip.tone-4{background:#efe0cd;color:#6b4c2e;border-color:#dec7a8}
-  #areaChips .chip.tone-5{background:#dde8e4;color:#3f5d57;border-color:#bfd4cc}
-  @media (prefers-color-scheme: dark){
-    #areaChips .chip.tone-0{background:#4a3226;color:#f3cdb0;border-color:#654631}
-    #areaChips .chip.tone-1{background:#37402c;color:#cfe0b4;border-color:#4d5a3e}
-    #areaChips .chip.tone-2{background:#463d24;color:#eed9a0;border-color:#605434}
-    #areaChips .chip.tone-3{background:#4a2f2e;color:#f0c4bd;border-color:#654140}
-    #areaChips .chip.tone-4{background:#423325;color:#e6cdaa;border-color:#5a4732}
-    #areaChips .chip.tone-5{background:#2e3d3a;color:#bcd8d0;border-color:#41544f}
-  }
+  /* 동네는 전부 한 가지 톤으로 통일 (점심=테라코타 틴트, 커피=라떼 틴트) */
+  #areaChips .chip[class*="tone-"]{background:var(--tint);color:var(--ink);border-color:var(--line)}
   #areaChips .chip.all{background:#3a2417;color:#fff6ea;border-color:#3a2417;padding:7px 16px}
   #areaChips .chip.all .chip-label{font-size:15px}
   @media (prefers-color-scheme: dark){
@@ -1986,5 +1973,5 @@ setEmptyResult();
   document.getElementById("widgetSub").textContent = r[1] + " · " + r[2];
 })();
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script></body>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script></body>
 </html>
