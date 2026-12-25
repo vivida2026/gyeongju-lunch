@@ -73,7 +73,8 @@
       linear-gradient(var(--check) 50%,transparent 50%);
     background-size:30px 30px;
   }
-  .band-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .band-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .band-top>div{flex:1;min-width:0}
   .place-line{margin:0 0 6px;font-size:13.5px;font-weight:700;color:rgba(255,255,255,.88);letter-spacing:.01em}
   .visited-line{font-weight:800;color:#ffe3b8}
   h1{margin:0;font-size:34px;line-height:1.18;font-weight:750;letter-spacing:-.03em}
@@ -369,6 +370,98 @@
     .unvisited-toggle .switch,.unvisited-toggle .knob{transition:none}
   }
 
+  /* ── 한 화면 맞춤: 전체 크기를 줄여 스크롤 없이 보이게 ── */
+  main{padding-bottom:4px}
+  .band{padding:0 16px 14px;position:relative}
+  .band::before{height:8px;margin:0 -16px 6px;background-size:22px 22px}
+  .place-line{font-size:12px;margin-bottom:2px}
+  h1{font-size:clamp(19px,5.2vw,23px);line-height:1.15;white-space:nowrap}
+  .lunch-icon,.coffee-icon{width:42px;height:42px}
+  .lunch-icon svg,.coffee-icon svg{width:34px;height:34px}
+  .band-meta{margin-top:3px;gap:7px}
+  .byline,.badge{font-size:12px}
+  .share-btn{min-height:25px;padding:2px 11px;font-size:12.5px}
+  .tabs{gap:8px;margin:-13px 14px 0}
+  .tab{min-height:37px;border-radius:15px;font-size:16.5px;gap:7px}
+  .tab svg{width:21px;height:21px}
+  .section{padding:7px 14px 0}
+  .step{font-size:15.5px;gap:6px}
+  .step .n{width:19px;height:19px;font-size:11.5px}
+  .step .phrase{font-size:13.5px}
+  .step .hint2{font-size:11.5px}
+  #menuChips{gap:6px;margin-top:6px}
+  #menuChips .chip{height:clamp(43px,5.9dvh,49px);min-height:0;gap:1px;padding:3px 2px;border-radius:13px}
+  .chip-icon{width:26px;height:26px}
+  .chip-icon svg{width:21px;height:21px}
+  #menuChips .chip-text{flex-direction:row;align-items:baseline;gap:4px}
+  .chip-label{font-size:13.5px}
+  .chip small{font-size:10.5px}
+  body[data-mode="cafe"] #menuChips{grid-template-columns:repeat(5,minmax(0,1fr))}
+  body[data-mode="cafe"] #menuChips .chip{height:clamp(49px,6.7dvh,55px)}
+  body[data-mode="cafe"] #menuChips .chip-text{flex-direction:column;align-items:center;gap:0}
+  body[data-mode="cafe"] .chip-label{font-size:12.5px}
+  body[data-mode="cafe"] .chip-icon{width:23px;height:23px}
+  body[data-mode="cafe"] .chip-icon svg{width:18px;height:18px}
+  .area-zone{margin-top:6px}
+  .area-zone + .area-zone{margin-top:6px}
+  #areaChips .chips{gap:5px;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .area-cell-label{font-size:12px;grid-column:auto;justify-content:center;background:var(--tint);border-radius:11px}
+  .area-cell-label::after{display:none}
+  #areaChips .chip{height:clamp(28px,3.7dvh,32px);min-height:0;padding:3px 2px;border-radius:11px}
+  #areaChips .chip-text{flex-direction:row;align-items:baseline;gap:3px}
+  #areaChips .chip-label{font-size:12.5px}
+  #areaChips .chip small{font-size:10.5px}
+  .result-row{display:flex;gap:8px;margin:9px 14px 3px;align-items:stretch}
+  .result-row:has(.result-actions),.result-row:has(#listWrap:not([hidden])){flex-direction:column}
+  .result{flex:1.55;margin:0;padding:10px 14px;min-height:46px;gap:6px;border-radius:21px}
+  .result:has(.empty-foods){flex-direction:row;text-align:left}
+  .empty-foods{gap:8px;flex:none}
+  .empty-food:nth-child(n+2){display:none}
+  .empty-food{width:33px;height:33px}
+  .empty-food svg{width:26px;height:26px}
+  .result .hint{font-size:13.5px;line-height:1.45;margin-top:0}
+  .result-food{width:38px;height:38px}
+  .result-food svg{width:30px;height:30px}
+  .result .name{font-size:24px}
+  .result .menu{font-size:13.5px}
+  .result .addr{font-size:12.5px}
+  .result .cafe-img{height:150px;border-radius:17px}
+  .today-pick{padding:12px 14px;border-radius:16px}
+  .result-actions{margin-top:9px;gap:7px}
+  .result-actions a,.result-actions button{min-height:44px;font-size:13.5px}
+  .check-btn{min-height:38px;padding:6px 16px;font-size:13.5px}
+  .list-section{flex:1;padding:0 0 6px}
+  .list-toggle{height:100%;min-height:46px;font-size:13px;line-height:1.4;border-radius:13px;padding:7px 12px}
+  .drawbar{padding:5px 14px calc(9px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .unvisited-toggle{font-size:13.5px;min-height:27px;gap:7px}
+  .unvisited-toggle .switch{width:45px;height:26px}
+  .unvisited-toggle .knob{width:20px;height:20px}
+  .unvisited-toggle[aria-checked="true"] .knob{transform:translateX(19px)}
+  .pool-line{font-size:12.5px}
+  #drawBtn{min-height:44px;font-size:18.5px;margin-top:5px;gap:8px}
+  #drawBtn svg{width:23px;height:23px}
+  @media (max-width:380px){
+    .lunch-icon,.coffee-icon{width:40px;height:40px}
+    .lunch-icon svg,.coffee-icon svg{width:33px;height:33px}
+    .chip-label{font-size:13px}
+    body[data-mode="cafe"] .chip-label{font-size:12px}
+    #areaChips .chip-label{font-size:12.5px}
+    .result .name{font-size:22px}
+  }
+  @media (max-height:780px){
+    .band{padding-bottom:14px}
+    .lunch-icon,.coffee-icon{width:38px;height:38px}
+    .lunch-icon svg,.coffee-icon svg{width:31px;height:31px}
+    .tab{min-height:36px}
+    .section{padding-top:7px}
+    #menuChips .chip{height:43px}
+    body[data-mode="cafe"] #menuChips .chip{height:49px}
+    #areaChips .chip{height:28px}
+    .result{min-height:44px;padding:9px 12px}
+    .list-toggle{min-height:44px}
+    #drawBtn{min-height:43px}
+  }
+
   /* widget */
   #widget{display:none}
   html[data-hatch-view="widget"] main, html[data-hatch-view="widget"] .drawbar,
@@ -398,7 +491,8 @@
     <div class="band-top">
       <div>
         <p class="place-line">여긴 경주 · <span class="visited-line" id="visitedLine"></span></p>
-        <h1 id="pageTitle">오늘 점심<br>뭐 먹지?</h1>
+        <h1 id="pageTitle">오늘 점심 뭐 먹지?</h1>
+        <div class="band-meta"><span class="byline">by 정원</span><span class="badge" id="countBadge"></span><button class="share-btn" id="shareBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>공유하기</button></div>
       </div>
       <span class="lunch-icon" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
           <path d="M18 5c-1.7 2.3 1.7 3.5 0 5.8M28 5c-1.7 2.3 1.7 3.5 0 5.8" fill="none" stroke="#c96f4a" stroke-width="2.6" stroke-linecap="round"/>
@@ -425,11 +519,6 @@
           <ellipse cx="23" cy="39.8" rx="14" ry="2.8" fill="#fffaf1" stroke="#5f3d22" stroke-width="2"/>
         </svg></span>
     </div>
-    <div class="band-meta">
-      <span class="byline">by 정원</span>
-      <span class="badge" id="countBadge"></span>
-      <button class="share-btn" id="shareBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>공유하기</button>
-    </div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="점심 커피 선택">
@@ -447,6 +536,7 @@
     <div id="areaChips" role="group" aria-label="동네 선택"></div>
   </section>
 
+  <div class="result-row">
   <section class="result" id="result" aria-live="polite">
     <p class="hint">뽑기를 누르면 갈 만한 식당이 바로 나와요.</p>
   </section>
@@ -462,6 +552,7 @@
       </div>
     </div>
   </section>
+  </div>
 </main>
 
 <div class="install-overlay" id="installOverlay" hidden>
@@ -1356,7 +1447,7 @@ function setMode(next){
   var box = document.getElementById("result");
   box.classList.remove("spinning");
   if (next === "cafe"){
-    document.getElementById("pageTitle").innerHTML = "오늘 커피<br>어디서 마실까?";
+    document.getElementById("pageTitle").innerHTML = "오늘 커피 어디서 마실까?";
     document.getElementById("menuPhrase").textContent = "어떤 카페가 좋아요?";
     document.getElementById("areaPhrase").textContent = "어디서 마실까요?";
     document.getElementById("countBadge").textContent = "카페 " + CAFES.length + "곳";
@@ -1365,7 +1456,7 @@ function setMode(next){
     if (lastCafe) showCafe(lastCafe);
     else setEmptyResult();
   } else {
-    document.getElementById("pageTitle").innerHTML = "오늘 점심<br>뭐 먹지?";
+    document.getElementById("pageTitle").innerHTML = "오늘 점심 뭐 먹지?";
     document.getElementById("menuPhrase").textContent = "뭐가 땡겨요?";
     document.getElementById("areaPhrase").textContent = "어디서 먹을까요?";
     document.getElementById("countBadge").textContent = "식당 " + DATA.length + "곳";
@@ -1537,7 +1628,7 @@ function chip(label, count, pressed, onClick, showCount, icon){
     b.appendChild(ic);
   }
   b.appendChild(text);
-  if (count === 0 && !pressed && showCount !== false) b.disabled = true;
+  if (count === 0 && !pressed) b.disabled = true;
   b.addEventListener("click", onClick);
   return b;
 }
@@ -1564,7 +1655,7 @@ function renderChips(){
         function(){
           if (cafe) selCafeArea = "전체"; else selArea = "전체";
           renderChips(); updateBtn();
-        }, !cafe));
+        }, false));
     }
     g.areas.forEach(function(a){
       grid.appendChild(chip(a,
@@ -1574,7 +1665,7 @@ function renderChips(){
           if (cafe) selCafeArea = (selCafeArea === a ? "전체" : a);
           else selArea = a;
           renderChips(); updateBtn();
-        }, !cafe));
+        }, false));
     });
     zone.appendChild(grid);
     ac.appendChild(zone);
@@ -1952,5 +2043,5 @@ setEmptyResult();
   document.getElementById("widgetSub").textContent = r[1] + " · " + r[2];
 })();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script></body>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script></body>
 </html>
