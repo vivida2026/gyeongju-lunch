@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#0f6e56" />
+<meta name="theme-color" content="#c23b2a" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -34,12 +34,12 @@
 </script>
 <style>
   :root{
-    --bg:#f4f7f5; --card:#ffffff; --ink:#1c2a23; --sub:#7a8a81;
-    --line:#e3eae5; --chip:#f0f4f1; --accent:#176b52; --accent-ink:#ffffff;
-    --amber:#176b52; --amber-ink:#ffffff; --deep:#17463a;
-    --city-bg:#e2efe7; --city-ink:#33624f;
-    --out-bg:#f1f6f3; --out-ink:#5d7a6c;
-    --zone-chip:#ffffff; --zone-chip-line:rgba(15,81,63,.14); --zone-line:rgba(15,81,63,.18);
+    --bg:#fdf4ee; --card:#ffffff; --ink:#2b1a16; --sub:#8a6f66;
+    --line:#f0ddd2; --chip:#faece3; --accent:#c23b2a; --accent-ink:#ffffff;
+    --amber:#c23b2a; --amber-ink:#ffffff; --deep:#7a2118;
+    --city-bg:#fbe3d6; --city-ink:#93301f;
+    --out-bg:#fdf0e7; --out-ink:#a85a44;
+    --zone-chip:#ffffff; --zone-chip-line:rgba(160,52,34,.14); --zone-line:rgba(160,52,34,.18);
   }
   /* 카페 탭: 따뜻한 크림/커피 브라운 */
   body[data-mode="cafe"]{
@@ -52,12 +52,12 @@
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#101613; --card:#1a211d; --ink:#eef4f0; --sub:#9db0a5;
-      --line:#2b3831; --chip:#232e28; --accent:#2fae87; --accent-ink:#06231a;
-      --amber:#f2b04a; --amber-ink:#3a2703; --deep:#0c2b21;
-      --city-bg:#1b352a; --city-ink:#b9d8c8;
-      --out-bg:#15241d; --out-ink:#93b3a2;
-      --zone-chip:#1a211d; --zone-chip-line:rgba(238,244,240,.14); --zone-line:rgba(238,244,240,.18);
+      --bg:#1a110e; --card:#271a15; --ink:#f7ebe4; --sub:#c2a294;
+      --line:#402a22; --chip:#332019; --accent:#f0765c; --accent-ink:#2a0d07;
+      --amber:#f2a24a; --amber-ink:#3a1e03; --deep:#4a1710;
+      --city-bg:#3d2018; --city-ink:#f3c4b2;
+      --out-bg:#2c1a13; --out-ink:#d8a58f;
+      --zone-chip:#271a15; --zone-chip-line:rgba(247,235,228,.14); --zone-line:rgba(247,235,228,.18);
     }
     body[data-mode="cafe"]{
       --bg:#1c140d; --card:#2a2016; --ink:#f4e9d8; --sub:#b39a7d;
@@ -81,7 +81,7 @@
   .coffee-icon{display:none;flex:none;width:36px;height:36px;border-radius:12px;background:var(--city-bg,#f0dec3);align-items:center;justify-content:center}
   body[data-mode="cafe"] .coffee-icon{display:flex}
   .coffee-icon svg{width:28px;height:28px;display:block}
-  /* 점심 / 커피 탭 — 점심은 민트, 커피는 브라운으로 또렷하게 구분 */
+  /* 점심 / 커피 탭 — 점심은 맛있어 보이는 붉은색, 커피는 브라운으로 또렷하게 구분 */
   .tabs{flex:none;display:flex;gap:8px}
   .tab{
     flex:1;appearance:none;display:flex;align-items:center;justify-content:center;gap:8px;
@@ -90,16 +90,16 @@
     border:2px solid transparent;
   }
   .tab svg{width:22px;height:22px;flex:none}
-  #tabLunch{background:#e0efe6;color:#14503c;border-color:#a9cdb8}
+  #tabLunch{background:#fbe3d6;color:#8f2c1d;border-color:#efb49e}
   #tabCafe{background:#f3e7d3;color:#5f3d22;border-color:#d8bc92}
-  #tabLunch[aria-selected="true"]{background:#176b52;color:#ffffff;border-color:#176b52;box-shadow:0 3px 10px rgba(23,107,82,.35)}
+  #tabLunch[aria-selected="true"]{background:#c23b2a;color:#ffffff;border-color:#c23b2a;box-shadow:0 3px 10px rgba(194,59,42,.35)}
   #tabCafe[aria-selected="true"]{background:#6d4a2c;color:#fffaf2;border-color:#6d4a2c;box-shadow:0 3px 10px rgba(109,74,44,.35)}
   .tab:active{transform:scale(.98)}
   @media (prefers-reduced-motion: reduce){ .tab:active{transform:none} }
   @media (prefers-color-scheme: dark){
-    #tabLunch{background:#1b352a;color:#b9e2cf;border-color:#2f5a47}
+    #tabLunch{background:#3d2018;color:#f6c9b8;border-color:#6b382a}
     #tabCafe{background:#38291a;color:#ecd9bd;border-color:#5f472c}
-    #tabLunch[aria-selected="true"]{background:#2fae87;color:#06231a;border-color:#2fae87;box-shadow:none}
+    #tabLunch[aria-selected="true"]{background:#f0765c;color:#2a0d07;border-color:#f0765c;box-shadow:none}
     #tabCafe[aria-selected="true"]{background:#d9a05b;color:#241505;border-color:#d9a05b;box-shadow:none}
   }
   body[data-mode="cafe"] h1{font-size:17px}
@@ -162,17 +162,17 @@
   #menuChips .chip[aria-pressed="true"]{background:var(--amber);color:var(--amber-ink)}
   .chip:disabled{opacity:.35;cursor:default}
   .result{
-    background:var(--deep);color:#f2f7f4;border-radius:16px;
+    background:var(--deep);color:#fff6f0;border-radius:16px;
     padding:16px;text-align:center;flex:none;min-height:104px;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
   }
   body[data-mode="cafe"] .result{color:#fdf6ea}
   .result .cafe-img{align-self:stretch;width:100%;height:150px;object-fit:cover;border-radius:12px;display:block}
   .result .menu{font-size:13px;font-weight:700;color:#e8b878;line-height:1.45;margin-top:1px;word-break:keep-all}
-  .result .hint{color:#b9d2c6;font-size:13.5px;line-height:1.5;margin:0}
+  .result .hint{color:#f2c6b4;font-size:13.5px;line-height:1.5;margin:0}
   body[data-mode="cafe"] .result .hint{color:#d8bfa3}
   .result .tags{
-    font-size:11.5px;font-weight:700;color:#cfe6da;
+    font-size:11.5px;font-weight:700;color:#ffd8c7;
     border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 10px;
   }
   .result .name{font-size:20px;font-weight:800;line-height:1.3;letter-spacing:-.02em;margin:3px 0 0}
@@ -183,9 +183,9 @@
     border:1px solid rgba(255,255,255,.18);
   }
   .today-pick-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .today-pick-label{color:#d9e8df;font-size:11.5px;font-weight:800;letter-spacing:.05em;line-height:1.3}
+  .today-pick-label{color:#ffe3d3;font-size:11.5px;font-weight:800;letter-spacing:.05em;line-height:1.3}
   .today-pick-kind{
-    flex:none;color:#cfe6da;font-size:11px;font-weight:700;line-height:1.3;
+    flex:none;color:#ffd8c7;font-size:11px;font-weight:700;line-height:1.3;
     border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 8px;
   }
   .today-pick-menu{
@@ -202,8 +202,8 @@
     font-size:11px;font-weight:800;line-height:1.3;
     border-radius:999px;padding:3px 8px;margin-top:1px;
   }
-  .today-pick-promo-text{color:#f2f7f4;font-size:13px;font-weight:700;line-height:1.5;word-break:keep-all}
-  .result .addr{font-size:12.5px;color:#b9d2c6;line-height:1.45;margin-top:2px}
+  .today-pick-promo-text{color:#fff6f0;font-size:13px;font-weight:700;line-height:1.5;word-break:keep-all}
+  .result .addr{font-size:12.5px;color:#f2c6b4;line-height:1.45;margin-top:2px}
   body[data-mode="cafe"] .result .addr{color:#d8bfa3}
   body[data-mode="cafe"] .result .tags{color:#ecd9bd}
   .result.spinning .name{opacity:.45}
@@ -311,14 +311,14 @@
     position:fixed;left:50%;transform:translateX(-50%);z-index:60;
     bottom:calc(120px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     max-width:calc(100vw - 32px);text-align:center;word-break:keep-all;
-    background:var(--deep);color:#f2f7f4;font-size:13.5px;font-weight:700;line-height:1.45;
-    padding:11px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(10,20,16,.28);
+    background:var(--deep);color:#fff6f0;font-size:13.5px;font-weight:700;line-height:1.45;
+    padding:11px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(46,16,10,.28);
   }
   .share-toast[hidden]{display:none}
   @media (display-mode: standalone){ .install-btn{display:none} }
   .install-overlay{
     position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;
-    background:rgba(10,20,16,.48);padding:14px 14px calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:rgba(40,16,10,.48);padding:14px 14px calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
   }
   .install-overlay[hidden]{display:none}
   .install-card{
@@ -1878,6 +1878,5 @@ updateBtn();
   document.getElementById("widgetSub").textContent = r[1] + " · " + r[2];
 })();
 </script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(function(){});}</script>
-</body>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(function(){});}</script></body>
 </html>
