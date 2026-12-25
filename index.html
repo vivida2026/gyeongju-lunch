@@ -155,37 +155,57 @@
   .chip:disabled{opacity:.35;cursor:default}
   .chip:active{transform:scale(.97)}
 
-  /* 동네: 시내권/외곽 판 위에 반듯한 타일 격자 (줄 끝이 딱 맞는다) */
-  .area-zone{
-    margin-top:12px;background:var(--tint);border-radius:22px;padding:12px;
-  }
-  #areaChips .chips{
-    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;
-  }
+  /* 동네: 격자 타일 대신, 동네마다 다른 부드러운 색 톤의 알약이 자연스럽게 흐른다 */
+  .area-zone{margin-top:14px;padding:0 2px}
+  #areaChips .chips{display:flex;flex-wrap:wrap;gap:7px 6px;align-items:center}
   .area-cell-label{
-    grid-column:1/-1;display:flex;align-items:center;gap:7px;
-    font-size:13.5px;font-weight:900;letter-spacing:.04em;color:var(--accent);
-    margin:0 3px 3px;
+    flex:1 0 100%;display:flex;align-items:center;gap:9px;
+    font-size:13.5px;font-weight:900;letter-spacing:.05em;color:var(--accent);
+    margin:0 2px 1px;
   }
-  .area-cell-label::before{
-    content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);
+  .area-cell-label::after{
+    content:"";flex:1;border-top:1.5px dashed var(--line);
   }
   #areaChips .chip{
-    appearance:none;cursor:pointer;font:inherit;min-height:47px;
-    display:flex;align-items:center;justify-content:center;
-    padding:7px 2px 6px;border-radius:15px;text-align:center;
-    background:var(--surface);color:var(--ink);border:1.5px solid transparent;
+    appearance:none;cursor:pointer;font:inherit;min-height:41px;
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:7px 13px;border-radius:999px;text-align:center;
+    border:1.5px solid transparent;
   }
-  #areaChips .chip.wide{grid-column:span 2}
-  #areaChips .chip-text{flex-direction:column;align-items:center;gap:0}
-  #areaChips .chip-label{font-size:14.5px;line-height:1.2}
-  #areaChips .chip small{font-size:11px;line-height:1.25}
-  #areaChips .chip.all .chip-label{font-size:15.5px}
+  /* 모서리와 기울기를 조금씩 달리해 스티커처럼 붙인 느낌 */
+  #areaChips .chip:nth-child(odd){transform:rotate(-.7deg);border-radius:999px 999px 999px 16px}
+  #areaChips .chip:nth-child(even){transform:rotate(.6deg);border-radius:999px 999px 16px 999px}
+  #areaChips .chip:nth-child(3n){transform:rotate(0deg)}
+  #areaChips .chip-text{flex-direction:row;align-items:baseline;gap:5px}
+  #areaChips .chip-label{font-size:14.5px;font-weight:800;line-height:1.2}
+  #areaChips .chip small{font-size:11.5px;font-weight:700;line-height:1.2;opacity:.72;color:inherit}
+  /* 동네별 색 톤: 복숭아·세이지·버터·장미·라떼·민트 */
+  #areaChips .chip.tone-0{background:#fbe3cf;color:#7a3f22;border-color:#f0c9a8}
+  #areaChips .chip.tone-1{background:#e3ecd6;color:#4d6038;border-color:#c8d8b0}
+  #areaChips .chip.tone-2{background:#f7e8bd;color:#75571e;border-color:#ecd69a}
+  #areaChips .chip.tone-3{background:#f9dcd8;color:#7d3f3a;border-color:#efc0ba}
+  #areaChips .chip.tone-4{background:#efe0cd;color:#6b4c2e;border-color:#dec7a8}
+  #areaChips .chip.tone-5{background:#dde8e4;color:#3f5d57;border-color:#bfd4cc}
+  @media (prefers-color-scheme: dark){
+    #areaChips .chip.tone-0{background:#4a3226;color:#f3cdb0;border-color:#654631}
+    #areaChips .chip.tone-1{background:#37402c;color:#cfe0b4;border-color:#4d5a3e}
+    #areaChips .chip.tone-2{background:#463d24;color:#eed9a0;border-color:#605434}
+    #areaChips .chip.tone-3{background:#4a2f2e;color:#f0c4bd;border-color:#654140}
+    #areaChips .chip.tone-4{background:#423325;color:#e6cdaa;border-color:#5a4732}
+    #areaChips .chip.tone-5{background:#2e3d3a;color:#bcd8d0;border-color:#41544f}
+  }
+  #areaChips .chip.all{background:#3a2417;color:#fff6ea;border-color:#3a2417;padding:7px 16px}
+  #areaChips .chip.all .chip-label{font-size:15px}
+  @media (prefers-color-scheme: dark){
+    #areaChips .chip.all{background:#f0ddc4;color:#33241a;border-color:#f0ddc4}
+  }
   #areaChips .chip[aria-pressed="true"]{
     background:var(--accent);border-color:var(--accent);color:#fff;
-    box-shadow:0 5px 14px rgba(130,85,45,.28);
+    transform:rotate(0deg) scale(1.04);
+    box-shadow:0 6px 16px rgba(130,85,45,.32);
   }
-  #areaChips .chip[aria-pressed="true"] small{color:rgba(255,255,255,.85)}
+  #areaChips .chip[aria-pressed="true"] small{opacity:.85}
+  #areaChips .chip:active{transform:scale(.96)}
 
   /* ── 결과: 뽑기 표(티켓) ── */
   .result{
@@ -1573,10 +1593,12 @@ function renderChips(){
           if (cafe) selCafeArea = "전체"; else selArea = "전체";
           renderChips(); updateBtn();
         }, true);
-      allChip.classList.add("wide", "all");
+      allChip.classList.add("all");
       grid.appendChild(allChip);
     }
-    g.areas.forEach(function(a){
+    // 동네마다 색 톤을 번갈아 입힌다 (옆 동네와 같은 색이 붙지 않게 건너뛰며)
+    var tones = [0, 2, 4, 1, 3, 5];
+    g.areas.forEach(function(a, ai){
       var areaChip = chip(a,
         cafe ? cafeCountFor(a, selKind) : countFor(a, selMenu),
         curArea === a,
@@ -1585,8 +1607,7 @@ function renderChips(){
           else selArea = a;
           renderChips(); updateBtn();
         }, true);
-      // 격자 줄 끝이 딱 맞도록 마지막 칸들을 두 칸 너비로
-      if (a === "황오" || a === "불리단길") areaChip.classList.add("wide");
+      areaChip.classList.add("tone-" + tones[(ai + gi * 3) % tones.length]);
       grid.appendChild(areaChip);
     });
     zone.appendChild(grid);
@@ -1965,5 +1986,5 @@ setEmptyResult();
   document.getElementById("widgetSub").textContent = r[1] + " · " + r[2];
 })();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}</script></body>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script></body>
 </html>
