@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="경주 점심·카페 뽑기" />
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/svg+xml" href="https://vivida2026.github.io/gyeongju-lunch/lunch-icon.svg" />
 <link rel="icon" type="image/png" sizes="192x192" href="https://vivida2026.github.io/gyeongju-lunch/icon-192.png" />
 <link rel="apple-touch-icon" href="https://vivida2026.github.io/gyeongju-lunch/icon-192.png" />
@@ -119,7 +119,7 @@
   }
 
   /* ── 섹션: 카드 없이 큰 제목 + 구분선 ── */
-  .section{padding:22px 18px 2px}
+  .section{padding:20px 16px 2px}
   .step{display:flex;align-items:center;gap:8px;margin:0;font-size:21px;font-weight:700;letter-spacing:-.025em}
   .step .n{
     flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;
@@ -128,19 +128,19 @@
   .step .phrase{font-size:15.5px;font-weight:700;color:var(--sub);letter-spacing:-.02em}
   .step .hint2{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--sub);white-space:nowrap}
 
-  /* 메뉴/종류: 음식 그림 타일 */
-  #menuChips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}
+  /* 메뉴/종류·동네 공통: 같은 간격(8px), 같은 모서리, 칸마다 같은 크기 */
+  #menuChips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
   #menuChips .chip{
-    appearance:none;cursor:pointer;font:inherit;width:100%;
-    display:flex;flex-direction:column;align-items:center;gap:5px;
-    padding:13px 4px 11px;border-radius:20px;
+    appearance:none;cursor:pointer;font:inherit;width:100%;min-height:98px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    padding:10px 4px 9px;border-radius:16px;
     background:var(--surface);color:var(--ink);border:1.5px solid var(--line);
   }
   .chip-icon{
-    flex:none;width:48px;height:48px;border-radius:50%;background:var(--tint);
+    flex:none;width:42px;height:42px;border-radius:50%;background:var(--tint);
     display:flex;align-items:center;justify-content:center;
   }
-  .chip-icon svg{width:38px;height:38px;display:block}
+  .chip-icon svg{width:34px;height:34px;display:block}
   .chip-text{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
   .chip-label{font-size:15px;font-weight:600;letter-spacing:-.03em;line-height:1.2;white-space:nowrap}
   .chip small{font-size:12px;font-weight:600;color:var(--sub);line-height:1.2}
@@ -150,22 +150,23 @@
   .chip:disabled{opacity:.35;cursor:default}
   .chip:active{transform:scale(.97)}
 
-  /* 동네: 알약 태그가 줄바꿈으로 흐른다 */
-  .area-zone{margin-top:16px}
-  #areaChips .chips{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  /* 동네: 메뉴와 같은 8px 간격의 4열 격자, 칸마다 같은 너비·높이 */
+  .area-zone{margin-top:12px}
+  .area-zone + .area-zone{margin-top:16px}
+  #areaChips .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
   .area-cell-label{
-    flex:0 0 100%;display:flex;align-items:center;gap:9px;
-    font-size:13px;font-weight:900;letter-spacing:.05em;color:var(--accent);margin-bottom:2px;
+    grid-column:1/-1;display:flex;align-items:center;gap:9px;
+    font-size:13px;font-weight:900;letter-spacing:.05em;color:var(--accent);margin-bottom:0;
   }
   .area-cell-label::after{content:"";flex:1;height:1.5px;background:var(--line)}
   #areaChips .chip{
-    appearance:none;cursor:pointer;font:inherit;
-    display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;
+    appearance:none;cursor:pointer;font:inherit;width:100%;min-height:56px;
+    display:flex;align-items:center;justify-content:center;padding:7px 2px 6px;border-radius:16px;
     background:var(--surface);color:var(--ink);border:1.5px solid var(--line);
   }
-  #areaChips .chip-text{flex-direction:row;align-items:baseline;gap:5px}
-  #areaChips .chip-label{font-size:14.5px}
-  #areaChips .chip small{font-size:11.5px}
+  #areaChips .chip-text{flex-direction:column;align-items:center;gap:1px}
+  #areaChips .chip-label{font-size:15px}
+  #areaChips .chip small{font-size:12px}
   #areaChips .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
   #areaChips .chip[aria-pressed="true"] small{color:var(--bg);opacity:.75}
   @media (prefers-color-scheme: dark){
@@ -178,7 +179,7 @@
 
   /* ── 결과 카드: 얇은 글씨, 헤어라인, 통일된 색 ── */
   .result{
-    margin:26px 16px 6px;padding:28px 22px 24px;text-align:center;position:relative;
+    margin:22px 16px 6px;padding:28px 22px 24px;text-align:center;position:relative;
     background:var(--surface);border:1px solid var(--line);border-radius:30px;
     box-shadow:0 18px 40px rgba(84,74,32,.10),0 2px 8px rgba(84,74,32,.05);
     display:flex;flex-direction:column;align-items:center;gap:9px;min-height:120px;justify-content:center;
@@ -355,9 +356,11 @@
     .step{font-size:19px}
     .step .phrase{display:none}
     .chip-label{font-size:14px}
-    #menuChips .chip{padding:11px 2px 9px}
-    .chip-icon{width:42px;height:42px}
-    .chip-icon svg{width:33px;height:33px}
+    #menuChips .chip{min-height:90px;padding:9px 2px 8px}
+    .chip-icon{width:38px;height:38px}
+    .chip-icon svg{width:30px;height:30px}
+    #areaChips .chip{min-height:52px}
+    #areaChips .chip-label{font-size:13.5px}
     .result .name{font-size:25px}
   }
   @media (prefers-reduced-motion: reduce){
@@ -1949,5 +1952,5 @@ setEmptyResult();
   document.getElementById("widgetSub").textContent = r[1] + " · " + r[2];
 })();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script></body>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script></body>
 </html>
