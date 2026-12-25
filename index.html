@@ -92,7 +92,7 @@
   body[data-mode="cafe"] .coffee-icon{display:flex}
   .lunch-icon svg,.coffee-icon svg{width:57px;height:57px;display:block}
   .band-meta{display:flex;align-items:center;gap:10px;margin-top:12px}
-  .byline{font-size:13px;font-weight:800;letter-spacing:.03em}
+  .byline{grid-column:1/-1;margin-top:4px;text-align:center;font-size:11.5px;line-height:1.15;font-weight:600;letter-spacing:.03em;color:var(--sub);opacity:.85}
   .badge{font-size:13px;font-weight:700;color:var(--band-sub)}
   .share-btn{
     margin-left:auto;appearance:none;cursor:pointer;font:inherit;
@@ -339,7 +339,7 @@
   .drawbar{
     flex:none;width:100%;max-width:640px;margin:0 auto;z-index:10;
     display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;
-    padding:10px 16px calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    padding:7px 16px calc(7px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     background:var(--bg);border-top:1.5px solid var(--line);
   }
   .unvisited-toggle{
@@ -360,7 +360,7 @@
   .pool-line{margin:0;text-align:right;font-size:13.5px;font-weight:700;color:var(--sub);line-height:1.35;word-break:keep-all}
   #drawBtn{
     grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;
-    width:100%;margin:9px auto 0;min-height:58px;padding:12px;border:0;border-radius:999px;
+    width:100%;margin:6px auto 0;min-height:52px;padding:12px;border:0;border-radius:999px;
     background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
     font:inherit;font-size:21px;font-weight:900;letter-spacing:.02em;cursor:pointer;
     box-shadow:0 10px 24px rgba(130,85,45,.32);
@@ -480,7 +480,6 @@
         </svg></span>
     </div>
     <div class="band-meta">
-      <span class="byline">by 정원</span>
       <span class="badge" id="countBadge"></span>
       <button class="share-btn" id="shareBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>공유하기</button>
     </div>
@@ -527,7 +526,7 @@
   </div>
 </div>
 <div class="share-toast" id="shareToast" role="status" aria-live="polite" hidden></div>
-<div class="drawbar"><button class="unvisited-toggle" id="unvisitedToggle" type="button" role="switch" aria-checked="false"><span>안 가본 곳만 보기</span><span class="switch" aria-hidden="true"><span class="knob"></span></span></button><p class="pool-line" id="poolLine" aria-live="polite"></p><button id="drawBtn" type="button">뽑기</button></div>
+<div class="drawbar"><button class="unvisited-toggle" id="unvisitedToggle" type="button" role="switch" aria-checked="false"><span>안 가본 곳만 보기</span><span class="switch" aria-hidden="true"><span class="knob"></span></span></button><p class="pool-line" id="poolLine" aria-live="polite"></p><button id="drawBtn" type="button">뽑기</button><span class="byline">by 정원</span></div>
 
 <section id="widget" aria-label="오늘 점심 뽑기">
   <div class="q">오늘 점심 뭐 먹지?</div>
