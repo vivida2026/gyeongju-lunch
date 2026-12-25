@@ -407,8 +407,8 @@
   #areaChips .chips{gap:5px;grid-template-columns:repeat(5,minmax(0,1fr))}
   .area-cell-label{font-size:12px;grid-column:auto;justify-content:center;background:var(--tint);border-radius:11px}
   .area-cell-label::after{display:none}
-  #areaChips .chip{height:clamp(28px,3.7dvh,32px);min-height:0;padding:3px 2px;border-radius:11px}
-  #areaChips .chip-text{flex-direction:row;align-items:baseline;gap:3px}
+  #areaChips .chip{height:clamp(37px,4.7dvh,41px);min-height:0;padding:3px 2px;border-radius:11px}
+  #areaChips .chip-text{flex-direction:column;align-items:center;gap:0}
   #areaChips .chip-label{font-size:12.5px}
   #areaChips .chip small{font-size:10.5px}
   .result-row{display:flex;gap:8px;margin:9px 14px 3px;align-items:stretch}
@@ -456,7 +456,7 @@
     .section{padding-top:7px}
     #menuChips .chip{height:43px}
     body[data-mode="cafe"] #menuChips .chip{height:49px}
-    #areaChips .chip{height:28px}
+    #areaChips .chip{height:36px}
     .result{min-height:44px;padding:9px 12px}
     .list-toggle{min-height:44px}
     #drawBtn{min-height:43px}
@@ -1655,7 +1655,7 @@ function renderChips(){
         function(){
           if (cafe) selCafeArea = "전체"; else selArea = "전체";
           renderChips(); updateBtn();
-        }, false));
+        }, true));
     }
     g.areas.forEach(function(a){
       grid.appendChild(chip(a,
@@ -1665,7 +1665,7 @@ function renderChips(){
           if (cafe) selCafeArea = (selCafeArea === a ? "전체" : a);
           else selArea = a;
           renderChips(); updateBtn();
-        }, false));
+        }, true));
     });
     zone.appendChild(grid);
     ac.appendChild(zone);
@@ -2043,5 +2043,6 @@ setEmptyResult();
   document.getElementById("widgetSub").textContent = r[1] + " · " + r[2];
 })();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script></body>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+</body>
 </html>
