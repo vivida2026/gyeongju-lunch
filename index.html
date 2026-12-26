@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="경주 점심·카페 뽑기" />
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%EA%B2%BD%EC%A3%BC%20%EC%A0%90%EC%8B%AC%C2%B7%EC%B9%B4%ED%8E%98%20%EB%BD%91%EA%B8%B0%22%2C%22short_name%22%3A%22%EA%B2%BD%EC%A3%BC%20%EC%A0%90%EC%8B%AC%C2%B7%EC%B9%B4%ED%8E%98%20%EB%BD%91%EA%B8%B0%22%2C%22description%22%3A%22%EA%B2%BD%EC%A3%BC%EC%97%90%EC%84%9C%20%EC%A0%90%EC%8B%AC%20%EC%8B%9D%EB%8B%B9%EA%B3%BC%20%EC%B9%B4%ED%8E%98%EB%A5%BC%20%EB%8F%99%EB%84%A4%EC%99%80%20%EB%A9%94%EB%89%B4%EB%A1%9C%20%EB%BD%91%EC%95%84%EC%A4%98%EC%9A%94.%22%2C%22lang%22%3A%22ko%22%2C%22start_url%22%3A%22https%3A%2F%2Fvivida2026.github.io%2Fgyeongju-lunch%2F%22%2C%22scope%22%3A%22https%3A%2F%2Fvivida2026.github.io%2Fgyeongju-lunch%2F%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23fffdf8%22%2C%22theme_color%22%3A%22%23a9502e%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22https%3A%2F%2Fvivida2026.github.io%2Fgyeongju-lunch%2Ficon-192.png%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%22%7D%2C%7B%22src%22%3A%22https%3A%2F%2Fvivida2026.github.io%2Fgyeongju-lunch%2Ficon-512.png%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%20maskable%22%7D%2C%7B%22src%22%3A%22https%3A%2F%2Fvivida2026.github.io%2Fgyeongju-lunch%2Flunch-icon.svg%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%22%7D%5D%7D" />
 <link rel="icon" type="image/svg+xml" href="https://vivida2026.github.io/gyeongju-lunch/lunch-icon.svg" />
 <link rel="icon" type="image/png" sizes="192x192" href="https://vivida2026.github.io/gyeongju-lunch/icon-192.png" />
 <link rel="apple-touch-icon" href="https://vivida2026.github.io/gyeongju-lunch/icon-192.png" />
@@ -159,8 +159,7 @@
   .chip:disabled{opacity:.35;cursor:default}
   .chip:active{transform:scale(.97)}
 
-  /* 동네: 실제 위치대로 놓은 구역지도. 시내권은 가운데에 진한 살구색으로
-     모이고, 외곽은 그 둘레를 연한 같은 계열로 감싼다 */
+  /* 동네: 시내권/외곽 두 버튼으로 나눠 두고, 누르면 그 동네들이 펼쳐진다 */
   #areaChips{display:flex;flex-direction:column;gap:8px;margin-top:11px}
   #areaChips .chip{
     appearance:none;cursor:pointer;font:inherit;
@@ -168,47 +167,49 @@
     text-align:center;border:1px solid transparent;
   }
   #areaChips .chip.all{
-    width:100%;min-height:44px;border-radius:14px;padding:9px 16px;
+    width:100%;min-height:46px;border-radius:14px;padding:9px 16px;
     background:#fffaf2;color:#7c5a46;border-color:#e8cdb0;
   }
   #areaChips .chip.all .chip-text{display:flex;flex:1;flex-direction:row;align-items:baseline;justify-content:space-between}
   #areaChips .chip.all .chip-label{font-size:15px;font-weight:700}
   #areaChips .chip.all small{font-size:12px;opacity:.85}
-  .area-legend{
-    display:flex;align-items:center;gap:14px;margin:1px 2px 0;
-    font-size:12.5px;font-weight:700;color:var(--sub);
+  .area-groups{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .area-group-btn{
+    appearance:none;cursor:pointer;font:inherit;text-align:left;
+    display:flex;align-items:center;gap:8px;min-height:62px;
+    padding:10px 14px;border-radius:18px;border:1.5px solid transparent;
   }
-  .area-legend .dot{
-    display:inline-block;width:11px;height:11px;border-radius:3.5px;
-    margin-right:5px;vertical-align:-1px;
+  .area-group-btn.city{background:#f0cd9f;color:#6f4a33}
+  .area-group-btn.out{background:#f6ead9;color:#7d6752;border-color:#e6d3b8}
+  .area-group-btn .g-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .area-group-btn .g-title{font-size:18px;font-weight:850;letter-spacing:-.02em;line-height:1.2}
+  .area-group-btn .g-sub{font-size:12px;font-weight:650;line-height:1.3;opacity:.8;white-space:nowrap}
+  .area-group-btn .g-chev{flex:none;width:20px;height:20px;transition:transform .18s ease}
+  .area-group-btn .g-chev svg{width:100%;height:100%;display:block}
+  .area-group-btn[aria-expanded="true"]{border-color:var(--accent);box-shadow:0 6px 16px rgba(130,85,45,.22)}
+  .area-group-btn[aria-expanded="true"] .g-chev{transform:rotate(180deg)}
+  .area-group-btn.has-selection{background:var(--accent);border-color:var(--accent);color:#fff}
+  .area-group-btn:active{transform:scale(.97)}
+  .area-group-btn:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+  .area-panel{
+    border:1.5px solid var(--line);border-radius:20px;padding:10px;
+    background:#fdf6ea;
   }
-  .area-legend .dot.city{background:#f0cd9f}
-  .area-legend .dot.out{background:#f6ead9;box-shadow:inset 0 0 0 1.5px #e6d3b8}
-  .area-legend .north{margin-left:auto;font-weight:800;letter-spacing:.04em}
-  .area-map{
-    position:relative;overflow:hidden;border-radius:22px;padding:9px;
-    background-color:#fdf6ea;
-    background-image:radial-gradient(rgba(169,120,75,.16) 1.3px,transparent 1.4px);
-    background-size:17px 17px;
-    border:1.5px solid var(--line);
+  .area-panel .chip.group-all{
+    width:100%;min-height:46px;border-radius:14px;padding:9px 16px;
+    background:#fffaf2;color:#7c5a46;border-color:#e8cdb0;
   }
-  .area-map-deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .map-sea{
-    position:absolute;right:4.2%;top:44%;z-index:0;pointer-events:none;
-    writing-mode:vertical-rl;font-size:11.5px;font-weight:800;
-    letter-spacing:.42em;color:#a8a184;
-  }
+  .area-panel .chip.group-all .chip-text{display:flex;flex:1;flex-direction:row;align-items:baseline;justify-content:space-between}
+  .area-panel .chip.group-all .chip-label{font-size:15px;font-weight:750}
+  .area-panel .chip.group-all small{font-size:12px;opacity:.85}
   .area-grid{
-    position:relative;z-index:1;display:grid;gap:4px;
-    grid-template-columns:repeat(6,minmax(0,1fr));
+    display:grid;gap:7px;margin-top:7px;
+    grid-template-columns:repeat(3,minmax(0,1fr));
   }
-  .area-grid .chip{
-    min-height:42px;padding:4px 1px;border-radius:12px;
-  }
+  .area-grid .chip{min-height:52px;padding:6px 2px;border-radius:14px}
   .area-grid .chip-text{display:flex;flex-direction:column;align-items:center;gap:0;min-width:0}
-  .area-grid .chip-label{font-size:13px;font-weight:650;line-height:1.25;letter-spacing:-.03em;color:inherit;white-space:nowrap}
-  .area-grid .chip.long .chip-label{font-size:11.5px;letter-spacing:-.05em}
-  .area-grid .chip small{font-size:10px;font-weight:600;line-height:1.25;opacity:.62;color:inherit;white-space:nowrap}
+  .area-grid .chip-label{font-size:15px;font-weight:700;line-height:1.25;letter-spacing:-.03em;color:inherit;white-space:nowrap}
+  .area-grid .chip small{font-size:11px;font-weight:600;line-height:1.25;opacity:.65;color:inherit;white-space:nowrap}
   .area-grid .chip.city:not([aria-pressed="true"]){
     background:#f0cd9f;color:#6f4a33;
   }
@@ -216,10 +217,10 @@
     background:#f6ead9;color:#7d6752;
   }
   @media (prefers-color-scheme: dark){
-    .area-legend .dot.city{background:#6b4a2c}
-    .area-legend .dot.out{background:#3a2c1e;box-shadow:inset 0 0 0 1.5px #55402a}
-    .area-map{background-color:#241810;background-image:radial-gradient(rgba(220,180,140,.14) 1.3px,transparent 1.4px)}
-    .map-sea{color:#8a7f66}
+    .area-group-btn.city{background:#6b4a2c;color:#f3ddc0}
+    .area-group-btn.out{background:#3a2c1e;color:#d8bf9f;border-color:#55402a}
+    .area-panel{background:#241810}
+    .area-panel .chip.group-all{background:#33241a;color:#ecc9a8;border-color:#55402a}
     .area-grid .chip.city:not([aria-pressed="true"]){
       background:#6b4a2c;color:#f3ddc0;
     }
@@ -235,6 +236,10 @@
   #areaChips .chip[aria-pressed="true"] .chip-label{font-weight:800}
   #areaChips .chip[aria-pressed="true"] small{opacity:.88}
   #areaChips .chip:active{transform:scale(.96)}
+  @media (prefers-reduced-motion: reduce){
+    .area-group-btn .g-chev{transition:none}
+    .area-group-btn:active{transform:none}
+  }
 
   /* ── 결과: 뽑기 표(티켓) ── */
   .result{
@@ -1275,16 +1280,27 @@ var CAFE_IMAGES = {
 };
 var mode = "lunch";
 var selCafeArea = "전체", selKind = "전체", lastCafe = null;
+// 동네 선택값은 "전체" / "시내권" / "외곽" / 동네 이름 중 하나다
+function areaMatches(groups, sel, area){
+  if (sel === "전체") return true;
+  if (sel === "시내권" || sel === "외곽"){
+    for (var i = 0; i < groups.length; i++){
+      if (groups[i].title === sel) return groups[i].areas.indexOf(area) > -1;
+    }
+    return false;
+  }
+  return sel === area;
+}
 function cafePool(){
   return CAFES.filter(function(c){
-    return (selCafeArea === "전체" || c[1] === selCafeArea) &&
+    return areaMatches(CAFE_AREA_GROUPS, selCafeArea, c[1]) &&
            (selKind === "전체" || cafeKind(c) === selKind) &&
            (!onlyUnvisitedCafe || !isCafeVisited(c));
   });
 }
 function cafeCountFor(area, kind){
   return CAFES.filter(function(c){
-    return (area === "전체" || c[1] === area) &&
+    return areaMatches(CAFE_AREA_GROUPS, area, c[1]) &&
            (kind === "전체" || cafeKind(c) === kind) &&
            (!onlyUnvisitedCafe || !isCafeVisited(c));
   }).length;
@@ -1457,6 +1473,7 @@ function setMode(next){
 }
 
 var selArea = "전체", selMenu = "전체", lastPick = null, spinning = false;
+var openAreaGroup = null; // 펼쳐 둔 동네 분류 ("시내권"/"외곽", 접혀 있으면 null)
 var onlyUnvisited = false;
 var onlyUnvisitedCafe = false;
 
@@ -1581,13 +1598,13 @@ function renderList(){
 
 function pool(){
   return DATA.filter(function(r){
-    return (selArea==="전체" || r[1]===selArea) && (selMenu==="전체" || r[2]===selMenu)
+    return areaMatches(AREA_GROUPS, selArea, r[1]) && (selMenu==="전체" || r[2]===selMenu)
       && (!onlyUnvisited || !isVisited(r));
   });
 }
 function countFor(area, menu){
   return DATA.filter(function(r){
-    return (area==="전체" || r[1]===area) && (menu==="전체" || r[2]===menu)
+    return areaMatches(AREA_GROUPS, area, r[1]) && (menu==="전체" || r[2]===menu)
       && (!onlyUnvisited || !isVisited(r));
   }).length;
 }
@@ -1613,20 +1630,39 @@ function chip(label, count, pressed, onClick, showCount, icon){
   b.addEventListener("click", onClick);
   return b;
 }
-// 구역지도 자리: [가로 칸, 세로 칸] — 실제 경주 위치를 본떠 놓았다
-// 시내권은 가운데, 외곽은 둘레(북쪽 안강·강동·천북, 서쪽 서면·건천·산내,
-// 동쪽 바닷가 양북·양남, 남쪽 내남·외동·불리단길)
-var AREA_POS = {
-  "안강":[1,1], "강동":[2,1], "천북":[4,1],
-  "서면":[1,2], "현곡":[2,2], "황성":[3,2], "용황":[4,2], "보문":[5,2], "양북":[6,2],
-  "건천":[1,3], "석장":[2,3], "용강":[3,3], "동천":[4,3], "구황":[5,3],
-  "충효":[2,4], "성건":[3,4], "시내":[4,4], "시내(성동·노서)":[4,4], "황오":[5,4],
-  "산내":[1,5], "내남":[2,5], "황리단길":[3,5], "외동":[4,5], "불리단길":[5,5], "양남":[6,5]
-};
+// 동네 분류: 시내권/외곽 버튼을 누르면 그 분류의 동네들이 펼쳐지고,
+// 다시 누르면 접힌다. 펼쳐 둔 분류는 메뉴를 바꾸거나 가봤어요를 눌러
+// 다시 그려도 그대로 유지된다.
+function areaDisplayName(a){ return a === "시내(성동·노서)" ? "시내" : a; }
+// 펼친 동네 목록이 하단 뽑기 바에 가려지면, 분류 버튼은 보이게 둔 채
+// 목록이 화면 안에 들어오도록만 스크롤한다
+function scrollAreaPanelIntoView(){
+  requestAnimationFrame(function(){
+    var main = document.querySelector("main");
+    var panel = document.getElementById("areaPanel");
+    var groupRow = document.querySelector(".area-groups");
+    if (!main || !panel || !groupRow) return;
+    var mr = main.getBoundingClientRect();
+    var pr = panel.getBoundingClientRect();
+    if (pr.bottom <= mr.bottom) return;
+    var gr = groupRow.getBoundingClientRect();
+    var need = pr.bottom - mr.bottom + 10;
+    var room = gr.top - mr.top - 10;
+    var delta = Math.min(need, Math.max(room, 0));
+    if (delta <= 0) return;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    main.scrollBy({ top: delta, behavior: reduced ? "auto" : "smooth" });
+  });
+}
 function renderChips(){
   var cafe = mode === "cafe";
   var groups = cafe ? CAFE_AREA_GROUPS : AREA_GROUPS;
   var curArea = cafe ? selCafeArea : selArea;
+  function setArea(a){
+    if (cafe) selCafeArea = (selCafeArea === a ? "전체" : a);
+    else selArea = a;
+    renderChips(); updateBtn();
+  }
   var ac = document.getElementById("areaChips"); ac.innerHTML = "";
   var allChip = chip("경주 전체",
     cafe ? cafeCountFor("전체", selKind) : countFor("전체", selMenu),
@@ -1637,48 +1673,66 @@ function renderChips(){
     }, true);
   allChip.classList.add("all");
   ac.appendChild(allChip);
-  var legend = document.createElement("div");
-  legend.className = "area-legend";
-  legend.setAttribute("aria-hidden", "true");
-  legend.innerHTML = "<span><span class='dot city'></span>시내권</span>" +
-    "<span><span class='dot out'></span>외곽</span>" +
-    "<span class='north'>↑ 북</span>";
-  ac.appendChild(legend);
-  var map = document.createElement("div");
-  map.className = "area-map";
-  // 강줄기와 점선 길: 지도 느낌만 살짝, 동네 칸 아래에 깔린다
-  map.innerHTML =
-    "<svg class='area-map-deco' viewBox='0 0 360 300' preserveAspectRatio='none' aria-hidden='true'>" +
-    "<path d='M-10 52 C70 78 120 52 185 88 C250 124 305 118 370 96' fill='none' stroke='#b3bfa4' stroke-width='8' stroke-linecap='round' opacity='.38'/>" +
-    "<path d='M118 310 C140 250 128 205 168 168 C205 134 255 140 300 168' fill='none' stroke='#b3bfa4' stroke-width='6' stroke-linecap='round' opacity='.30'/>" +
-    "<path d='M18 196 C110 178 210 186 342 160' fill='none' stroke='#c9a06b' stroke-width='2.4' stroke-dasharray='1 7' stroke-linecap='round' opacity='.75'/>" +
-    "</svg><span class='map-sea' aria-hidden='true'>동해</span>";
-  var grid = document.createElement("div");
-  grid.className = "area-grid";
-  grid.setAttribute("role", "group");
-  grid.setAttribute("aria-label", "구역지도에서 동네 선택");
+  var groupRow = document.createElement("div");
+  groupRow.className = "area-groups";
   groups.forEach(function(g, gi){
-    g.areas.forEach(function(a){
+    var inGroup = g.areas.indexOf(curArea) > -1;
+    var expanded = openAreaGroup === g.title;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "area-group-btn " + (gi === 0 ? "city" : "out") +
+      ((inGroup || curArea === g.title) ? " has-selection" : "");
+    btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+    btn.setAttribute("aria-controls", "areaPanel");
+    btn.setAttribute("aria-label", g.title + " 동네 " + (expanded ? "접기" : "보기"));
+    var text = document.createElement("span"); text.className = "g-text";
+    var title = document.createElement("span"); title.className = "g-title";
+    title.textContent = g.title;
+    var sub = document.createElement("span"); sub.className = "g-sub";
+    var groupCount = cafe ? cafeCountFor(g.title, selKind) : countFor(g.title, selMenu);
+    sub.textContent = inGroup ? areaDisplayName(curArea) + " 선택 중"
+      : curArea === g.title ? g.title + " 전체 선택 중"
+      : g.areas.length + "개 동네 · " + groupCount + "곳";
+    text.appendChild(title); text.appendChild(sub);
+    var chev = document.createElement("span");
+    chev.className = "g-chev"; chev.setAttribute("aria-hidden", "true");
+    chev.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='m5 9 7 7 7-7'/></svg>";
+    btn.appendChild(text); btn.appendChild(chev);
+    btn.addEventListener("click", function(){
+      openAreaGroup = openAreaGroup === g.title ? null : g.title;
+      renderChips();
+      if (openAreaGroup) scrollAreaPanelIntoView();
+    });
+    groupRow.appendChild(btn);
+  });
+  ac.appendChild(groupRow);
+  var openGroup = null, openIndex = -1;
+  groups.forEach(function(g, gi){
+    if (g.title === openAreaGroup){ openGroup = g; openIndex = gi; }
+  });
+  if (openGroup){
+    var panel = document.createElement("div");
+    panel.className = "area-panel"; panel.id = "areaPanel";
+    panel.setAttribute("role", "group");
+    panel.setAttribute("aria-label", openGroup.title + " 동네 선택");
+    var groupAll = chip(openGroup.title + " 전체",
+      cafe ? cafeCountFor(openGroup.title, selKind) : countFor(openGroup.title, selMenu),
+      curArea === openGroup.title,
+      function(){ setArea(openGroup.title); }, true);
+    groupAll.classList.add("group-all");
+    panel.appendChild(groupAll);
+    var grid = document.createElement("div"); grid.className = "area-grid";
+    openGroup.areas.forEach(function(a){
       var areaChip = chip(a,
         cafe ? cafeCountFor(a, selKind) : countFor(a, selMenu),
         curArea === a,
-        function(){
-          if (cafe) selCafeArea = (selCafeArea === a ? "전체" : a);
-          else selArea = a;
-          renderChips(); updateBtn();
-        }, true);
-      areaChip.classList.add(gi === 0 ? "city" : "out");
-      if (a.length === 4) areaChip.classList.add("long");
-      var pos = AREA_POS[a];
-      if (pos){
-        areaChip.style.gridColumn = pos[0];
-        areaChip.style.gridRow = pos[1];
-      }
+        function(){ setArea(a); }, true);
+      areaChip.classList.add(openIndex === 0 ? "city" : "out");
       grid.appendChild(areaChip);
     });
-  });
-  map.appendChild(grid);
-  ac.appendChild(map);
+    panel.appendChild(grid);
+    ac.appendChild(panel);
+  }
   var mc = document.getElementById("menuChips"); mc.innerHTML = "";
   if (cafe){
     CAFE_KINDS.forEach(function(k){
