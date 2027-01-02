@@ -93,7 +93,6 @@
   .lunch-icon svg,.coffee-icon svg{width:57px;height:57px;display:block}
   .band-meta{display:flex;align-items:center;gap:10px;margin-top:12px}
   .byline{grid-column:1/-1;margin-top:4px;text-align:center;font-size:11.5px;line-height:1.15;font-weight:600;letter-spacing:.03em;color:var(--sub);opacity:.85}
-  .badge{font-size:13px;font-weight:700;color:var(--band-sub)}
   .share-btn{
     margin-left:auto;appearance:none;cursor:pointer;font:inherit;
     display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 14px;
@@ -422,24 +421,26 @@
   /* 폰 첫 화면: 색상·글씨 크기는 그대로 두고 헤더와 메뉴 카드 높이만 줄여
      동네의 시내권·외곽 버튼까지 뽑기 바 위에 보이게 한다 */
   @media (max-width:640px){
-    .band{padding-bottom:32px}
-    .band::before{height:9px;margin-bottom:6px}
+    .band{padding-bottom:28px}
+    .band::before{height:9px;margin-bottom:4px}
     .place-line{margin-bottom:2px}
     h1{line-height:1.12}
     .lunch-icon,.coffee-icon{width:60px;height:60px}
     .lunch-icon svg,.coffee-icon svg{width:48px;height:48px}
-    .band-meta{margin-top:7px}
-    .share-btn{min-height:32px;padding:4px 13px}
+    .band-meta{margin-top:3px}
+    .share-btn{min-height:30px;padding:3px 13px}
     .tabs{padding:4px}
-    .tab{min-height:43px}
-    .section{padding-top:11px}
-    #menuChips{margin-top:8px;gap:7px}
-    #menuChips .chip{padding:6px 4px 5px;gap:3px}
-    .chip-icon{width:31px;height:31px}
+    .tab{min-height:41px}
+    .section{padding-top:9px}
+    #menuChips{margin-top:7px;gap:6px}
+    #menuChips .chip{padding:5px 4px 4px;gap:3px}
+    .chip-icon{width:30px;height:30px}
     .chip-icon svg{width:24px;height:24px}
-    #areaChips{margin-top:8px}
+    #areaChips{margin-top:7px;gap:7px}
     #areaChips .chip.all{min-height:42px;padding:7px 16px}
-    .area-group-btn{min-height:56px;padding:8px 14px}
+    .area-group-btn{min-height:52px;padding:7px 14px}
+    .drawbar{padding-top:5px}
+    #drawBtn{min-height:50px;margin-top:4px}
   }
   @media (prefers-reduced-motion: reduce){
     .tab:active,.chip:active,#drawBtn:active,.share-btn:active,
@@ -504,7 +505,6 @@
         </svg></span>
     </div>
     <div class="band-meta">
-      <span class="badge" id="countBadge"></span>
       <button class="share-btn" id="shareBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>공유하기</button>
     </div>
   </header>
@@ -1289,7 +1289,7 @@ var FOOD_ICONS = {
   "한식·백반": "<svg viewBox='0 0 48 48' aria-hidden='true'><path d='M7 21h34c0 9.5-7.2 16-17 16S7 30.5 7 21Z' fill='#a44a2c'/><ellipse cx='24' cy='21' rx='17' ry='5.2' fill='#fff8ee'/><circle cx='15' cy='20' r='3.4' fill='#6f9e57'/><circle cx='33' cy='20' r='3.4' fill='#e07b39'/><circle cx='24' cy='18.6' r='3.6' fill='#ffffff'/><circle cx='24' cy='18.6' r='1.9' fill='#f2b33d'/><circle cx='18.5' cy='23' r='2.2' fill='#c94f3d'/><circle cx='29.5' cy='23' r='2.2' fill='#8a5a2e'/><path d='M17 41.5h14' stroke='#8a4a2e' stroke-width='3.2' stroke-linecap='round'/></svg>",
   "국밥·찌개": "<svg viewBox='0 0 48 48' aria-hidden='true'><path d='M18 5c-1.8 2.4 1.8 3.6 0 6M28 5c-1.8 2.4 1.8 3.6 0 6' fill='none' stroke='#c96f4a' stroke-width='2.6' stroke-linecap='round'/><path d='M9 20h30l-2.4 13.5A6 6 0 0 1 30.7 38H17.3a6 6 0 0 1-5.9-4.5Z' fill='#4a3428'/><ellipse cx='24' cy='20' rx='15' ry='4.6' fill='#d95f33'/><circle cx='18' cy='19.4' r='1.8' fill='#f2b33d'/><circle cx='27' cy='21' r='1.6' fill='#7fae5f'/><circle cx='31' cy='18.8' r='1.4' fill='#fff3d6'/><path d='M15 43h18' stroke='#8a4a2e' stroke-width='3.2' stroke-linecap='round'/></svg>",
   "면·분식": "<svg viewBox='0 0 48 48' aria-hidden='true'><path d='M31 5 24 20M38 7 28 20' stroke='#8a5a2e' stroke-width='2.8' stroke-linecap='round'/><path d='M23 13c-2 2.4 2 3.4 0 5.8M28.5 14c-2 2.4 2 3.4 0 5.8' fill='none' stroke='#e8b84b' stroke-width='2.6' stroke-linecap='round'/><path d='M6 24h36c0 8.8-7.6 14.5-18 14.5S6 32.8 6 24Z' fill='#4f7d6a'/><ellipse cx='24' cy='24' rx='18' ry='4.8' fill='#f7dfae'/><path d='M12 23.4c3-2 6 1.4 9-.4s6 1.2 9-.4 4.5.6 6 0' fill='none' stroke='#e8a83d' stroke-width='2.4' stroke-linecap='round'/><circle cx='16' cy='25.6' r='2' fill='#6f9e57'/><path d='M16 42.5h16' stroke='#38604f' stroke-width='3.2' stroke-linecap='round'/></svg>",
-  "중식·일식": "<svg viewBox='0 0 48 48' aria-hidden='true'><ellipse cx='24' cy='37' rx='17' ry='4.4' fill='#e8cf9f'/><path d='M9 34a15.5 13 0 0 1 30 0Z' fill='#fff3d9'/><path d='M15 25.5c1.8-2.6 4.4-2.6 6 0M21.5 23c1.8-2.6 4.4-2.6 6 0M28 25.5c1.8-2.6 4.4-2.6 6 0' fill='none' stroke='#d9a05b' stroke-width='2.6' stroke-linecap='round'/><circle cx='36' cy='15' r='5.5' fill='#33413a'/><circle cx='36' cy='15' r='3.4' fill='#fff8ee'/><circle cx='36' cy='15' r='1.6' fill='#e07b39'/></svg>",
+  "중식·일식": "<svg viewBox='0 0 48 48' aria-hidden='true'><path d='M36 3 25 17M43 6 29 18' stroke='#8a5a2e' stroke-width='2.8' stroke-linecap='round'/><path d='M25 17c-1.6 2 1.6 3 0 5M29 18c-1.6 2 1.6 3 0 5' fill='none' stroke='#e8a83d' stroke-width='2.6' stroke-linecap='round'/><path d='M3 24h31c0 8.4-6.4 13.5-15.5 13.5S3 32.4 3 24Z' fill='#33302c'/><ellipse cx='18.5' cy='24' rx='15.5' ry='4.8' fill='#5a3420'/><path d='M8 23.6c2-2.4 4.8-2.4 6.8 0M16 22.2c2-2.4 4.8-2.4 6.8 0' fill='none' stroke='#f0c05a' stroke-width='2.6' stroke-linecap='round'/><circle cx='11' cy='25.8' r='1.7' fill='#7fae5f'/><circle cx='20.5' cy='26' r='1.7' fill='#7fae5f'/><path d='M11 41.5h13' stroke='#8a4a2e' stroke-width='3.2' stroke-linecap='round'/><rect x='26' y='32' width='18' height='9' rx='4.5' fill='#fff8ee' stroke='#d8b48f' stroke-width='1.6'/><rect x='25' y='27.5' width='20' height='7.5' rx='3.8' fill='#f0764a'/><path d='M30 28.8l2.4 4.8M36 28.8l2.4 4.8M41.5 28.8l2 4' stroke='#ffd9c4' stroke-width='2' stroke-linecap='round'/></svg>",
   "가벼운식사": "<svg viewBox='0 0 48 48' aria-hidden='true'><path d='M9 17a6 6 0 0 1 6-6h18a6 6 0 0 1 6 6v3H9Z' fill='#eec27f'/><path d='M8 23c4-3 7 2 11 0s7 2 11 0 7 2 10 0v4H8Z' fill='#7fae5f'/><path d='M9 29h30v3H9Z' fill='#e07b39'/><path d='M9 34h30a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5Z' fill='#e3aa5e'/><circle cx='18' cy='15' r='1.4' fill='#fff6ea'/><circle cx='26' cy='13.6' r='1.4' fill='#fff6ea'/><circle cx='32' cy='15.6' r='1.4' fill='#fff6ea'/></svg>"
 };
 var CAFE_ICONS = {
@@ -1557,7 +1557,6 @@ function setMode(next){
     document.getElementById("pageTitle").innerHTML = "오늘 커피<br>어디서 마실까?";
     document.getElementById("menuPhrase").textContent = "어떤 카페가 좋아요?";
     document.getElementById("areaPhrase").textContent = "어디서 마실까요?";
-    document.getElementById("countBadge").textContent = "카페 " + CAFES.length + "곳";
     document.getElementById("step2Label").textContent = "종류";
     document.getElementById("step2Hint").textContent = "안 고르면 전체";
     if (lastCafe) showCafe(lastCafe);
@@ -1566,7 +1565,6 @@ function setMode(next){
     document.getElementById("pageTitle").innerHTML = "오늘 점심<br>뭐 먹지?";
     document.getElementById("menuPhrase").textContent = "뭐가 땡겨요?";
     document.getElementById("areaPhrase").textContent = "어디서 먹을까요?";
-    document.getElementById("countBadge").textContent = "식당 " + DATA.length + "곳";
     document.getElementById("step2Label").textContent = "메뉴";
     document.getElementById("step2Hint").textContent = "안 고르면 전체";
     if (lastPick) showResult(lastPick);
@@ -2043,7 +2041,6 @@ document.getElementById("listToggle").addEventListener("click", function(){
   renderList();
 });
 updateVisitedLine();
-document.getElementById("countBadge").textContent = "식당 " + DATA.length + "곳";
 updateFoot();
 renderChips();
 updateBtn();
@@ -2216,6 +2213,5 @@ setEmptyResult();
   document.getElementById("widgetSub").textContent = r[1] + " · " + r[2];
 })();
 </script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(function(){});}</script>
-</body>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(function(){});}</script></body>
 </html>
